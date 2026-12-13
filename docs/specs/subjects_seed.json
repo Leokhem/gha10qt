@@ -1,0 +1,1193 @@
+{
+  "program": {
+    "name_vi": "Logistics và Quản trị chuỗi cung ứng (Chất lượng cao)",
+    "name_en": "Logistics and Supply Chain Management (High-Quality Program)",
+    "program_code": "7510605",
+    "total_credits": 142,
+    "excluded_note": "Đã lược bỏ Giáo dục thể chất (1–4), Giáo dục quốc phòng - an ninh (1–4), Thực tập nghiệp vụ, Thực tập tốt nghiệp và Đồ án tốt nghiệp (HK8)."
+  },
+  "subjects": [
+    {
+      "code": "BS0.003.2",
+      "slug": "giai-tich",
+      "name_vi": "Giải tích",
+      "name_en": "Calculus",
+      "semester": 1,
+      "credits": 2,
+      "block": "DC",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "hybrid",
+      "features": {
+        "has_latex": true,
+        "has_code_block": false,
+        "has_flashcards": false
+      },
+      "exam_config": {
+        "duration_minutes": 50,
+        "max_score": 10,
+        "note": "Bỏ Dạng 1.9 (tích phân suy rộng); Dạng 1.8 gồm 2 câu (1 đổi biến phi tuyến + 1 từng phần)",
+        "sections": [
+          {
+            "id": "part1",
+            "title": "Trắc nghiệm nhiều lựa chọn",
+            "type": "mcq",
+            "count": 40,
+            "points_each": 0.25
+          }
+        ]
+      },
+      "status": "active"
+    },
+    {
+      "code": "PS0.001.3",
+      "slug": "triet-hoc-mac-lenin",
+      "name_vi": "Triết học Mác - Lênin",
+      "name_en": "Philosophy of Marxism–Leninism",
+      "semester": 1,
+      "credits": 3,
+      "block": "DC",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "BS0.102.2",
+      "slug": "dai-so-tuyen-tinh",
+      "name_vi": "Đại số tuyến tính",
+      "name_en": "Linear Algebra",
+      "semester": 1,
+      "credits": 2,
+      "block": "DC",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "hybrid",
+      "features": {
+        "has_latex": true,
+        "has_code_block": false,
+        "has_flashcards": false
+      },
+      "exam_config": {
+        "duration_minutes": 60,
+        "max_score": 10,
+        "note": "Barem tạm tính 2–4–4",
+        "sections": [
+          {
+            "id": "part1",
+            "title": "Phần I: Trắc nghiệm nhiều lựa chọn",
+            "type": "mcq",
+            "count": 8,
+            "points_each": 0.25
+          },
+          {
+            "id": "part2",
+            "title": "Phần II: Trắc nghiệm Đúng / Sai",
+            "type": "true_false",
+            "count": 4,
+            "max_points_each": 1.0,
+            "scoring_mode": "progressive",
+            "progressive_map": {
+              "0": 0,
+              "1": 0.1,
+              "2": 0.25,
+              "3": 0.5,
+              "4": 1.0
+            }
+          },
+          {
+            "id": "part3",
+            "title": "Phần III: Trả lời ngắn",
+            "type": "short_answer",
+            "count": 4,
+            "points_each": 1.0
+          }
+        ]
+      },
+      "status": "active"
+    },
+    {
+      "code": "IT0.002.2",
+      "slug": "tin-hoc-dai-cuong",
+      "name_vi": "Tin học đại cương",
+      "name_en": "Basic Informatics",
+      "semester": 1,
+      "credits": 2,
+      "block": "DC",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": true,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "PS0.002.2",
+      "slug": "kinh-te-chinh-tri-mac-lenin",
+      "name_vi": "Kinh tế chính trị Mác - Lênin",
+      "name_en": "Political Economy of Marxism–Leninism",
+      "semester": 2,
+      "credits": 2,
+      "block": "DC",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "PS0.003.2",
+      "slug": "chu-nghia-xa-hoi-khoa-hoc",
+      "name_vi": "Chủ nghĩa xã hội khoa học",
+      "name_en": "Scientific Socialism",
+      "semester": 2,
+      "credits": 2,
+      "block": "DC",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "BS0.104.2",
+      "slug": "ly-thuyet-xac-suat",
+      "name_vi": "Lý thuyết xác suất",
+      "name_en": "Probability Theory",
+      "semester": 2,
+      "credits": 2,
+      "block": "DC",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "hybrid",
+      "features": {
+        "has_latex": true,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE0.001.3",
+      "slug": "kinh-te-hoc",
+      "name_vi": "Kinh tế học",
+      "name_en": "Economics",
+      "semester": 2,
+      "credits": 3,
+      "block": "CS",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "hybrid",
+      "features": {
+        "has_latex": true,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE0.004.3",
+      "slug": "phap-luat-kinh-te",
+      "name_vi": "Pháp luật kinh tế",
+      "name_en": "Economics Law",
+      "semester": 2,
+      "credits": 3,
+      "block": "CS",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE0.005.2",
+      "slug": "marketing-can-ban",
+      "name_vi": "Marketing căn bản",
+      "name_en": "Basic Marketing",
+      "semester": 2,
+      "credits": 2,
+      "block": "CS",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "BS0.601.4",
+      "slug": "tieng-anh-b1",
+      "name_vi": "Tiếng Anh B1",
+      "name_en": "English B1",
+      "semester": 2,
+      "credits": 4,
+      "block": "DC",
+      "language": "en",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "PS0.005.2",
+      "slug": "tu-tuong-ho-chi-minh",
+      "name_vi": "Tư tưởng Hồ Chí Minh",
+      "name_en": "Ho Chi Minh Ideology",
+      "semester": 3,
+      "credits": 2,
+      "block": "DC",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE0.006.3",
+      "slug": "khoa-hoc-quan-ly",
+      "name_vi": "Khoa học quản lý",
+      "name_en": "Fundamentals of Management",
+      "semester": 3,
+      "credits": 3,
+      "block": "CS",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE0.003.2",
+      "slug": "nguyen-ly-thong-ke",
+      "name_vi": "Nguyên lý thống kê",
+      "name_en": "Principles of Statistics",
+      "semester": 3,
+      "credits": 2,
+      "block": "CS",
+      "language": "en",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "hybrid",
+      "features": {
+        "has_latex": true,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.001.3",
+      "slug": "nhap-mon-nganh-logistics-va-qlccu",
+      "name_vi": "Nhập môn ngành Logistics và QLCCƯ",
+      "name_en": "Introduction to Logistics and SCM",
+      "semester": 3,
+      "credits": 3,
+      "block": "DC",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "IE11.001.3",
+      "slug": "logistics-co-ban",
+      "name_vi": "Logistics cơ bản",
+      "name_en": "Basic Logistics",
+      "semester": 3,
+      "credits": 3,
+      "block": "CMN",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "BS0.603.4",
+      "slug": "tieng-anh-b2",
+      "name_vi": "Tiếng Anh B2",
+      "name_en": "English B2",
+      "semester": 3,
+      "credits": 4,
+      "block": "DC",
+      "language": "en",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.012.2",
+      "slug": "thuong-mai-quoc-te",
+      "name_vi": "Thương mại quốc tế",
+      "name_en": "International Trade",
+      "semester": 3,
+      "credits": 2,
+      "block": "CS",
+      "language": "vi",
+      "is_elective": true,
+      "elective_group": "HK3_OPT1",
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE0.031.2",
+      "slug": "thuong-mai-dien-tu-can-ban",
+      "name_vi": "Thương mại điện tử căn bản",
+      "name_en": "Fundamentals of E-commerce",
+      "semester": 3,
+      "credits": 2,
+      "block": "CS",
+      "language": "en",
+      "is_elective": true,
+      "elective_group": "HK3_OPT1",
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "PS0.004.2",
+      "slug": "lich-su-dang-csvn",
+      "name_vi": "Lịch sử Đảng CSVN",
+      "name_en": "History of Vietnamese Communist Party",
+      "semester": 4,
+      "credits": 2,
+      "block": "DC",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.002.3",
+      "slug": "quan-tri-van-hanh",
+      "name_vi": "Quản trị vận hành",
+      "name_en": "Operations Management",
+      "semester": 4,
+      "credits": 3,
+      "block": "CS",
+      "language": "en",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": "TE0.006.3",
+      "engine_type": "bank",
+      "features": {
+        "has_latex": true,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE0.002.2",
+      "slug": "kinh-te-luong",
+      "name_vi": "Kinh tế lượng",
+      "name_en": "Econometrics",
+      "semester": 4,
+      "credits": 2,
+      "block": "CS",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": "TE0.003.2",
+      "engine_type": "hybrid",
+      "features": {
+        "has_latex": true,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE0.009.2",
+      "slug": "co-so-ha-tang-gtvt-va-logistics",
+      "name_vi": "Cơ sở hạ tầng GTVT và logistics",
+      "name_en": "Transportation and Logistics Infrastructure",
+      "semester": 4,
+      "credits": 2,
+      "block": "CS",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE0.010.2",
+      "slug": "toi-uu-hoa-trong-van-tai-va-logistics",
+      "name_vi": "Tối ưu hóa trong vận tải và logistics",
+      "name_en": "Optimization in Transportation and Logistics",
+      "semester": 4,
+      "credits": 2,
+      "block": "CS",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "hybrid",
+      "features": {
+        "has_latex": true,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.003.2",
+      "slug": "nhap-mon-to-chuc-van-tai",
+      "name_vi": "Nhập môn tổ chức vận tải",
+      "name_en": "Introduction to Transport Organization",
+      "semester": 4,
+      "credits": 2,
+      "block": "CS",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "IE11.002.3",
+      "slug": "tieng-anh-chuyen-nganh",
+      "name_vi": "Tiếng Anh chuyên ngành",
+      "name_en": "English for Logistics & SCM",
+      "semester": 4,
+      "credits": 3,
+      "block": "DC",
+      "language": "en",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE0.007.2",
+      "slug": "nguyen-ly-ke-toan",
+      "name_vi": "Nguyên lý kế toán",
+      "name_en": "Principles of Accounting",
+      "semester": 4,
+      "credits": 2,
+      "block": "CS",
+      "language": "en",
+      "is_elective": true,
+      "elective_group": "HK4_OPT1",
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": true,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE0.304.2",
+      "slug": "chien-luoc-kinh-doanh",
+      "name_vi": "Chiến lược kinh doanh",
+      "name_en": "Business Strategy",
+      "semester": 4,
+      "credits": 2,
+      "block": "CS",
+      "language": "en",
+      "is_elective": true,
+      "elective_group": "HK4_OPT1",
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.007.2",
+      "slug": "co-so-phap-ly-logistics",
+      "name_vi": "Cơ sở pháp lý logistics",
+      "name_en": "Legal Foundations of Logistics",
+      "semester": 5,
+      "credits": 2,
+      "block": "CMN",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "IE11.003.2",
+      "slug": "he-thong-thong-tin-quan-tri-logistics",
+      "name_vi": "Hệ thống thông tin quản trị logistics",
+      "name_en": "Logistics Management Information Systems",
+      "semester": 5,
+      "credits": 2,
+      "block": "CMN",
+      "language": "en",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": true,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.008.3",
+      "slug": "quan-ly-chuoi-cung-ung",
+      "name_vi": "Quản lý chuỗi cung ứng",
+      "name_en": "Supply Chain Management",
+      "semester": 5,
+      "credits": 3,
+      "block": "CMN",
+      "language": "en",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": "IE11.001.3",
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.013.3",
+      "slug": "logistics-van-tai-hang-hoa",
+      "name_vi": "Logistics vận tải hàng hóa",
+      "name_en": "Logistics Freight Transport",
+      "semester": 5,
+      "credits": 3,
+      "block": "CMN",
+      "language": "en",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": "TE7.003.2",
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.022.3",
+      "slug": "quan-ly-va-van-hanh-kho-hang",
+      "name_vi": "Quản lý & vận hành kho hàng",
+      "name_en": "Warehouse Operations and Management",
+      "semester": 5,
+      "credits": 3,
+      "block": "CMN",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.021.3",
+      "slug": "quan-ly-va-van-hanh-dau-moi-van-tai",
+      "name_vi": "Quản lý & vận hành đầu mối vận tải",
+      "name_en": "Port Operations and Management",
+      "semester": 5,
+      "credits": 3,
+      "block": "CMN",
+      "language": "en",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE0.809.2",
+      "slug": "tai-chinh-doanh-nghiep",
+      "name_vi": "Tài chính doanh nghiệp",
+      "name_en": "Corporate Finance",
+      "semester": 5,
+      "credits": 2,
+      "block": "CMN",
+      "language": "vi",
+      "is_elective": true,
+      "elective_group": "HK5_OPT1",
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": true,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.006.2",
+      "slug": "quan-tri-du-tru",
+      "name_vi": "Quản trị dự trữ",
+      "name_en": "Inventory Management",
+      "semester": 5,
+      "credits": 2,
+      "block": "CMN",
+      "language": "vi",
+      "is_elective": true,
+      "elective_group": "HK5_OPT1",
+      "prerequisite_code": null,
+      "engine_type": "hybrid",
+      "features": {
+        "has_latex": true,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.009.3",
+      "slug": "dieu-tra-du-bao-logistics",
+      "name_vi": "Điều tra dự báo logistics",
+      "name_en": "Logistics Survey and Forecasting",
+      "semester": 6,
+      "credits": 3,
+      "block": "CMN",
+      "language": "en",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "hybrid",
+      "features": {
+        "has_latex": true,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.011.3",
+      "slug": "phan-tich-du-lieu-chuoi-cung-ung",
+      "name_vi": "Phân tích dữ liệu chuỗi cung ứng",
+      "name_en": "Supply Chain Data Analysis",
+      "semester": 6,
+      "credits": 3,
+      "block": "CMN",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": "TE0.003.2",
+      "engine_type": "hybrid",
+      "features": {
+        "has_latex": true,
+        "has_code_block": true,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "IE11.006.2",
+      "slug": "quan-tri-mua-hang-va-cung-ung-quoc-te",
+      "name_vi": "Quản trị mua hàng và cung ứng quốc tế",
+      "name_en": "International Procurement and Supply Management",
+      "semester": 6,
+      "credits": 2,
+      "block": "CN",
+      "language": "en",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.016.3",
+      "slug": "nghiep-vu-giao-nhan-hang-hoa-xnk",
+      "name_vi": "Nghiệp vụ giao nhận hàng hóa XNK",
+      "name_en": "Import-Export Freight Forwarding Operations",
+      "semester": 6,
+      "credits": 3,
+      "block": "CN",
+      "language": "en",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": "TE7.007.2",
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.017.3",
+      "slug": "nghiep-vu-hai-quan",
+      "name_vi": "Nghiệp vụ hải quan",
+      "name_en": "Customs Procedures",
+      "semester": 6,
+      "credits": 3,
+      "block": "CN",
+      "language": "en",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "IE11.004.2",
+      "slug": "quan-tri-phan-phoi-va-ban-hang",
+      "name_vi": "Quản trị phân phối và bán hàng",
+      "name_en": "Sales & Distribution Management",
+      "semester": 6,
+      "credits": 2,
+      "block": "CMN",
+      "language": "en",
+      "is_elective": true,
+      "elective_group": "HK6_OPT1",
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "IE11.005.2",
+      "slug": "quan-ly-chat-luong-chuoi-cung-ung-toan-cau",
+      "name_vi": "Quản lý chất lượng chuỗi cung ứng toàn cầu",
+      "name_en": "Global Supply Chain Quality Management",
+      "semester": 6,
+      "credits": 2,
+      "block": "CMN",
+      "language": "en",
+      "is_elective": true,
+      "elective_group": "HK6_OPT1",
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.019.2",
+      "slug": "quan-ly-du-an-logistics",
+      "name_vi": "Quản lý dự án logistics",
+      "name_en": "Logistics Project Management",
+      "semester": 7,
+      "credits": 2,
+      "block": "CN",
+      "language": "en",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.010.3",
+      "slug": "quy-hoach-logistics",
+      "name_vi": "Quy hoạch logistics",
+      "name_en": "Logistics Planning",
+      "semester": 7,
+      "credits": 3,
+      "block": "CMN",
+      "language": "vi",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "IE11.009.3",
+      "slug": "mo-hinh-hoa-va-mo-phong-logistics",
+      "name_vi": "Mô hình hóa và mô phỏng logistics",
+      "name_en": "Logistics Simulation and Modeling",
+      "semester": 7,
+      "credits": 3,
+      "block": "CMN",
+      "language": "en",
+      "is_elective": false,
+      "elective_group": null,
+      "prerequisite_code": null,
+      "engine_type": "hybrid",
+      "features": {
+        "has_latex": true,
+        "has_code_block": true,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.023.2",
+      "slug": "quan-ly-van-tai-quoc-te",
+      "name_vi": "Quản lý vận tải quốc tế",
+      "name_en": "International Freight Forwarding",
+      "semester": 7,
+      "credits": 2,
+      "block": "CN",
+      "language": "en",
+      "is_elective": true,
+      "elective_group": "HK7_OPT1",
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "IE11.007.2",
+      "slug": "quan-ly-gtvt-va-logistics-do-thi",
+      "name_vi": "Quản lý GTVT và logistics đô thị",
+      "name_en": "Urban Logistics and Transport Management",
+      "semester": 7,
+      "credits": 2,
+      "block": "CN",
+      "language": "en",
+      "is_elective": true,
+      "elective_group": "HK7_OPT1",
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.025.3",
+      "slug": "quan-ly-doanh-nghiep-logistics",
+      "name_vi": "Quản lý doanh nghiệp logistics",
+      "name_en": "Logistics Service Enterprise Management",
+      "semester": 7,
+      "credits": 3,
+      "block": "CN",
+      "language": "vi",
+      "is_elective": true,
+      "elective_group": "HK7_OPT2",
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.026.3",
+      "slug": "quan-ly-van-hanh-chuoi-cung-ung",
+      "name_vi": "Quản lý vận hành chuỗi cung ứng",
+      "name_en": "Supply Chain Operations Management",
+      "semester": 7,
+      "credits": 3,
+      "block": "CN",
+      "language": "vi",
+      "is_elective": true,
+      "elective_group": "HK7_OPT2",
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.027.2",
+      "slug": "bao-hiem-trong-van-tai-va-logistics",
+      "name_vi": "Bảo hiểm trong vận tải và logistics",
+      "name_en": "Insurance in Transport and Logistics",
+      "semester": 7,
+      "credits": 2,
+      "block": "CN",
+      "language": "vi",
+      "is_elective": true,
+      "elective_group": "HK7_OPT3",
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.028.2",
+      "slug": "dai-ly-va-moi-gioi-hang-hai",
+      "name_vi": "Đại lý và môi giới hàng hải",
+      "name_en": "Shipping Agency & Brokerage",
+      "semester": 7,
+      "credits": 2,
+      "block": "CN",
+      "language": "vi",
+      "is_elective": true,
+      "elective_group": "HK7_OPT3",
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "TE7.029.2",
+      "slug": "nghiep-vu-thanh-toan",
+      "name_vi": "Nghiệp vụ thanh toán",
+      "name_en": "Payment Operations",
+      "semester": 7,
+      "credits": 2,
+      "block": "CN",
+      "language": "en",
+      "is_elective": true,
+      "elective_group": "HK7_OPT4",
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    },
+    {
+      "code": "IE11.008.2",
+      "slug": "thue-ngoai-va-dau-thau-logistics",
+      "name_vi": "Thuê ngoài và đấu thầu logistics",
+      "name_en": "Logistics Outsourcing & Bidding",
+      "semester": 7,
+      "credits": 2,
+      "block": "CN",
+      "language": "en",
+      "is_elective": true,
+      "elective_group": "HK7_OPT4",
+      "prerequisite_code": null,
+      "engine_type": "bank",
+      "features": {
+        "has_latex": false,
+        "has_code_block": false,
+        "has_flashcards": true
+      },
+      "exam_config": null,
+      "status": "coming_soon"
+    }
+  ]
+}
