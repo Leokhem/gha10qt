@@ -126,6 +126,7 @@ export function ReviewView({ data }: { data: ReviewData }) {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="font-serif text-2xl font-semibold">{data.subject.name}</h1>
+            {data.examLabel && <Badge tone="brand">{data.examLabel}</Badge>}
             {data.isPreview && <Badge tone="warning">Xem trước</Badge>}
             {data.scoringNote && (
               <Badge tone="neutral" className="font-medium">

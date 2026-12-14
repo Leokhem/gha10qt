@@ -140,6 +140,10 @@ export type Database = {
           question_snapshot: Json | null;
           /** Đáp án + lời giải của câu sinh tự động — authenticated KHÔNG có quyền SELECT. */
           answer_snapshot: Json | null;
+          /** "standard" = đề thi thử chuẩn, "chapters" = đề luyện theo chương. */
+          exam_mode: "standard" | "chapters";
+          /** Các chương đã chọn (rỗng với đề chuẩn). */
+          chapter_keys: string[];
         };
         Insert: {
           id?: string;
@@ -157,9 +161,32 @@ export type Database = {
           result?: Json | null;
           question_snapshot?: Json | null;
           answer_snapshot?: Json | null;
+          exam_mode?: "standard" | "chapters";
+          chapter_keys?: string[];
         };
         Update: Partial<Database["public"]["Tables"]["exam_attempts"]["Insert"]>;
         Relationships: [Rel<"exam_attempts_subject_id_fkey", "subject_id", "subjects">];
+      };
+      chat_messages: {
+        Row: {
+          id: string;
+          room: "general" | "giai-tich" | "dai-so-tuyen-tinh";
+          user_id: string;
+          /** Gán bởi trigger từ class_whitelist.full_name — không nhận từ client. */
+          sender_name: string;
+          content: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          room: "general" | "giai-tich" | "dai-so-tuyen-tinh";
+          user_id?: string;
+          sender_name?: string;
+          content: string;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["chat_messages"]["Insert"]>;
+        Relationships: [];
       };
       question_reports: {
         Row: {

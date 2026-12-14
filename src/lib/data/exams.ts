@@ -13,7 +13,9 @@ import "server-only";
  */
 import { notFound, redirect } from "next/navigation";
 import { ENGINE_OVERRIDES } from "@/data/subjects";
+import { examLabelOf } from "@/lib/exam/chapters";
 import { assembleExam, createRng, GeneratorError, getGeneratorSuite, randomSeed } from "@/lib/generators";
+import { buildChapterExamPlan, CHAPTER_EXAM_DUPLICATE_RETRIES, supportsChapterExam } from "@/lib/generators/chapter-exam";
 import { gradeAttempt } from "@/lib/grading/grade";
 import { toPublicQuestion, toUnifiedQuestion } from "@/lib/questions/mapper";
 import {
@@ -77,9 +79,16 @@ function bankIdsOf(questionIds: string[], snapshot: QuestionSnapshotEntry[]): st
 // Bắt đầu làm bài
 // ---------------------------------------------------------------------------
 
-export async function startExam(subjectSlug: string): Promise<string> {
+/**
+ * Bắt đầu một lượt thi. `chapterKeys` rỗng / không truyền = đề thi thử chuẩn;
+ * có giá trị = "Đề luyện theo chương" (chỉ các chương đã chọn).
+ */
+export async function startExam(subjectSlug: string, chapterKeys: readonly string[] = []): Promise<string> {
   const student = await getCurrentStudent();
-  if (isPreviewMode()) return startPreviewExam(subjectSlug);
+  if (chapterKeys.length > 0 && !supportsChapterExam(subjectSlug)) {
+    throw new ExamError("Môn này chưa hỗ trợ đề luyện theo chương.");
+  }
+  if (isPreviewMode()) return startPreviewExam(subjectSlug, chapterKeys);
 
   const supabase = await createSupabaseServerClient();
   const { data: subject } = await supabase
@@ -120,16 +129,27 @@ export async function startExam(subjectSlug: string): Promise<string> {
   }
 
   let assembled;
+  let examBlueprint = blueprint.data;
+  let chapters: string[] = [];
   try {
+    let suite = getGeneratorSuite(subject.slug);
+    if (chapterKeys.length > 0) {
+      // Đề theo chương: blueprint + ma trận riêng, luôn sinh mới toàn bộ bằng generator.
+      const plan = buildChapterExamPlan(subject.slug, blueprint.data, chapterKeys);
+      examBlueprint = plan.blueprint;
+      suite = plan.suite;
+      chapters = plan.chapterKeys;
+    }
     assembled = assembleExam({
       subjectSlug: subject.slug,
-      blueprint: blueprint.data,
-      engine,
-      suite: getGeneratorSuite(subject.slug),
+      blueprint: examBlueprint,
+      engine: chapters.length > 0 ? "generator" : engine,
+      suite,
       bankPool: pool,
       // Seed mới hoàn toàn (crypto.randomBytes) cho mỗi lượt thi.
       rng: createRng(randomSeed()),
       newId: () => crypto.randomUUID(),
+      maxDuplicateRetries: chapters.length > 0 ? CHAPTER_EXAM_DUPLICATE_RETRIES : undefined,
     });
   } catch (error) {
     if (error instanceof GeneratorError) {
@@ -145,7 +165,7 @@ export async function startExam(subjectSlug: string): Promise<string> {
   const snapshot = generated.length > 0 ? toSnapshot(generated) : null;
 
   const startedAt = new Date();
-  const expiresAt = new Date(startedAt.getTime() + blueprint.data.durationMinutes * 60_000);
+  const expiresAt = new Date(startedAt.getTime() + examBlueprint.durationMinutes * 60_000);
   const { data: created, error } = await admin
     .from("exam_attempts")
     .insert({
@@ -157,6 +177,8 @@ export async function startExam(subjectSlug: string): Promise<string> {
       answer_snapshot: snapshot ? (snapshot.answers as unknown as Json) : null,
       started_at: startedAt.toISOString(),
       expires_at: expiresAt.toISOString(),
+      exam_mode: chapters.length > 0 ? "chapters" : "standard",
+      chapter_keys: chapters,
     })
     .select("id")
     .single();
@@ -180,7 +202,7 @@ export async function getExamSession(attemptId: string): Promise<ExamSession> {
   const { data: attempt } = await supabase
     .from("exam_attempts")
     .select(
-      "id, status, sections, question_ids, answers, started_at, expires_at, question_snapshot, subject:subjects(slug, name)",
+      "id, status, sections, question_ids, answers, started_at, expires_at, question_snapshot, exam_mode, chapter_keys, subject:subjects(slug, name)",
     )
     .eq("id", attemptId)
     .maybeSingle();
@@ -214,6 +236,7 @@ export async function getExamSession(attemptId: string): Promise<ExamSession> {
   return {
     attemptId,
     subject,
+    examLabel: examLabelOf(subject.slug, attempt.exam_mode, attempt.chapter_keys),
     startedAt: attempt.started_at,
     expiresAt: attempt.expires_at,
     serverNow: new Date().toISOString(),
@@ -332,7 +355,7 @@ export async function getAttemptReview(attemptId: string): Promise<ReviewData> {
 
   const supabase = await createSupabaseServerClient();
   const select =
-    "id, status, sections, question_ids, answers, started_at, expires_at, submitted_at, result, subject:subjects(slug, name, exam_config)" as const;
+    "id, status, sections, question_ids, answers, started_at, expires_at, submitted_at, result, exam_mode, chapter_keys, subject:subjects(slug, name, exam_config)" as const;
   let { data: attempt } = await supabase.from("exam_attempts").select(select).eq("id", attemptId).maybeSingle();
   if (!attempt) notFound();
 
@@ -366,6 +389,7 @@ export async function getAttemptReview(attemptId: string): Promise<ReviewData> {
   return {
     attemptId,
     subject,
+    examLabel: examLabelOf(subject.slug, attempt.exam_mode, attempt.chapter_keys),
     scoringNote: blueprint.success ? (blueprint.data.scoringNote ?? null) : null,
     startedAt: attempt.started_at,
     submittedAt: attempt.submitted_at ?? attempt.expires_at,
@@ -390,7 +414,9 @@ export async function listMyAttempts(options: { subjectSlug?: string; limit?: nu
   const supabase = await createSupabaseServerClient();
   let query = supabase
     .from("exam_attempts")
-    .select("id, status, started_at, expires_at, submitted_at, score, max_score, subject:subjects!inner(slug, name)")
+    .select(
+      "id, status, started_at, expires_at, submitted_at, score, max_score, exam_mode, chapter_keys, subject:subjects!inner(slug, name)",
+    )
     .order("started_at", { ascending: false })
     .limit(options.limit ?? 20);
   if (options.subjectSlug) query = query.eq("subject.slug", options.subjectSlug);
@@ -402,16 +428,17 @@ export async function listMyAttempts(options: { subjectSlug?: string; limit?: nu
     const remainingMs = Math.max(0, new Date(a.expires_at).getTime() - now);
     return {
       id: a.id,
-    subjectSlug: a.subject.slug,
-    subjectName: a.subject.name,
-    status: a.status,
-    startedAt: a.started_at,
-    expiresAt: a.expires_at,
-    submittedAt: a.submitted_at,
-    score: a.score === null ? null : Number(a.score),
-    maxScore: a.max_score === null ? null : Number(a.max_score),
-    isLive: a.status === "in_progress" && remainingMs > 0,
-    remainingMs,
+      subjectSlug: a.subject.slug,
+      subjectName: a.subject.name,
+      examLabel: examLabelOf(a.subject.slug, a.exam_mode, a.chapter_keys),
+      status: a.status,
+      startedAt: a.started_at,
+      expiresAt: a.expires_at,
+      submittedAt: a.submitted_at,
+      score: a.score === null ? null : Number(a.score),
+      maxScore: a.max_score === null ? null : Number(a.max_score),
+      isLive: a.status === "in_progress" && remainingMs > 0,
+      remainingMs,
     };
   });
 }

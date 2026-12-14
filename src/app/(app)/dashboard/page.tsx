@@ -82,6 +82,7 @@ async function RecentAttempts() {
                     "—"
                   )}
                 </p>
+                {a.examLabel && <p className="mt-1 truncate text-xs font-medium text-brand">{a.examLabel}</p>}
                 <p className="mt-1 text-xs text-ink-soft">{formatDateTime(a.startedAt)}</p>
               </Card>
             </Link>

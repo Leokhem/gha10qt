@@ -17,12 +17,14 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { SAMPLE_QUESTIONS } from "@/data/sample-questions";
 import { SUBJECT_CATALOG } from "@/data/subjects";
+import { examLabelOf, normalizeChapterKeys } from "@/lib/exam/chapters";
 import { assembleExam, createRng, getGeneratorSuite, randomSeed, uuidFromRng } from "@/lib/generators";
+import { buildChapterExamPlan, CHAPTER_EXAM_DUPLICATE_RETRIES } from "@/lib/generators/chapter-exam";
 import { gradeAttempt } from "@/lib/grading/grade";
 import { stripAnswer } from "@/lib/questions/mapper";
 import { fullFromSnapshot, publicFromSnapshot, toSnapshot, type ExamSnapshot } from "@/lib/questions/snapshot";
 import { answerSheetSchema } from "@/lib/schemas";
-import type { AttemptSummary, ExamSection, ExamSession, ReviewData } from "@/lib/types/exam";
+import type { AttemptSummary, ExamBlueprint, ExamSection, ExamSession, ReviewData } from "@/lib/types/exam";
 import type { AnswerSheet, PublicQuestion, QuestionResponse, UnifiedQuestion } from "@/lib/types/question";
 
 export const PREVIEW_PREFIX = "preview-";
@@ -40,6 +42,8 @@ export function isPreviewAttemptId(id: string) {
 // ---------------------------------------------------------------------------
 
 interface PreviewExam {
+  /** Blueprint thực tế của đề (đề theo chương có thời gian / số câu riêng). */
+  blueprint: ExamBlueprint;
   sections: ExamSection[];
   snapshot: ExamSnapshot;
   /** Mọi câu (kèm đáp án) theo đúng thứ tự trong đề — CHỈ dùng ở server. */
@@ -58,25 +62,35 @@ function previewSubject(slug: string) {
   return { ...subject, examConfig: subject.examConfig };
 }
 
-function buildPreviewExam(slug: string, seed: number): PreviewExam {
-  const cacheKey = `${slug}:${seed}`;
+/** Chương hợp lệ của đề xem trước (rỗng = đề chuẩn). */
+function chaptersOf(slug: string, raw: unknown): string[] {
+  if (!Array.isArray(raw) || raw.length === 0 || !raw.every((k) => typeof k === "string")) return [];
+  return normalizeChapterKeys(slug, raw) ?? [];
+}
+
+function buildPreviewExam(slug: string, seed: number, chapters: readonly string[] = []): PreviewExam {
+  const cacheKey = `${slug}:${seed}:${chapters.join(",")}`;
   const cached = examCache.get(cacheKey);
   if (cached) return cached;
 
   const subject = previewSubject(slug);
   const pool = SAMPLE_QUESTIONS.filter((q) => q.subjectSlug === slug);
+  // Đề theo chương: blueprint + ma trận generator riêng (luôn sinh mới toàn bộ).
+  const plan = chapters.length > 0 ? buildChapterExamPlan(slug, subject.examConfig, chapters) : null;
+  const blueprint = plan?.blueprint ?? subject.examConfig;
   // Hai luồng ngẫu nhiên tách biệt: tham số câu hỏi và UUID của câu.
   const rng = createRng(seed);
   const idRng = createRng(seed ^ 0x9e3779b9);
   const { sections, generated } = assembleExam({
     subjectSlug: slug,
-    blueprint: subject.examConfig,
-    engine: subject.engineType,
-    suite: getGeneratorSuite(slug),
+    blueprint,
+    engine: plan ? "generator" : subject.engineType,
+    suite: plan?.suite ?? getGeneratorSuite(slug),
     bankPool: pool,
     rng,
     newId: () => uuidFromRng(idRng),
     bankRandom: null,
+    maxDuplicateRetries: plan ? CHAPTER_EXAM_DUPLICATE_RETRIES : undefined,
   });
 
   const snapshot = toSnapshot(generated);
@@ -89,6 +103,7 @@ function buildPreviewExam(slug: string, seed: number): PreviewExam {
   ]);
   const ids = sections.flatMap((s) => s.questionIds);
   const exam: PreviewExam = {
+    blueprint,
     sections,
     snapshot,
     questions: ids.flatMap((id) => fullById.get(id) ?? []),
@@ -110,6 +125,8 @@ function buildPreviewExam(slug: string, seed: number): PreviewExam {
 interface StartState {
   startedAt: string;
   seed: number;
+  /** Đề luyện theo chương: các chương đã chọn (rỗng / thiếu = đề chuẩn). */
+  chapters?: string[];
   /** Cookie định dạng cũ (không có seed) — chỉ hợp lệ với môn bốc đề từ ngân hàng. */
   legacy?: boolean;
 }
@@ -120,14 +137,14 @@ function encodeStart(state: StartState): string {
   return Buffer.from(JSON.stringify(state)).toString("base64url");
 }
 
-function decodeStart(raw: string | undefined): StartState | null {
+function decodeStart(raw: string | undefined, slug: string): StartState | null {
   if (!raw) return null;
   // Định dạng cũ: chỉ có chuỗi ISO thời điểm bắt đầu (đề cố định) → seed 0.
   if (/^\d{4}-\d{2}-\d{2}T/.test(raw) && !Number.isNaN(Date.parse(raw))) return { startedAt: raw, seed: 0, legacy: true };
   try {
     const data = JSON.parse(Buffer.from(raw, "base64url").toString("utf8"));
     if (typeof data?.startedAt === "string" && !Number.isNaN(Date.parse(data.startedAt)) && isSeed(data.seed)) {
-      return { startedAt: data.startedAt, seed: data.seed };
+      return { startedAt: data.startedAt, seed: data.seed, chapters: chaptersOf(slug, data.chapters) };
     }
   } catch {
     // cookie hỏng
@@ -137,6 +154,7 @@ function decodeStart(raw: string | undefined): StartState | null {
 
 interface ResultState {
   seed: number;
+  chapters: string[];
   startedAt: string;
   submittedAt: string;
   answers: AnswerSheet;
@@ -146,7 +164,14 @@ interface ResultState {
 function encodeResult(state: ResultState, exam: PreviewExam): string {
   const positional: (QuestionResponse | null)[] = exam.questions.map((q) => state.answers[q.id] ?? null);
   while (positional.length && positional[positional.length - 1] === null) positional.pop();
-  const json = JSON.stringify({ v: 2, s: state.seed, t0: state.startedAt, t1: state.submittedAt, a: positional });
+  const json = JSON.stringify({
+    v: 2,
+    s: state.seed,
+    ...(state.chapters.length > 0 ? { c: state.chapters } : {}),
+    t0: state.startedAt,
+    t1: state.submittedAt,
+    a: positional,
+  });
   return deflateRawSync(Buffer.from(json, "utf8")).toString("base64url");
 }
 
@@ -155,12 +180,19 @@ function decodeResult(raw: string, slug: string): ResultState | null {
     const data = JSON.parse(inflateRawSync(Buffer.from(raw, "base64url")).toString("utf8"));
     if (data?.v !== 2 || !isSeed(data.s) || !Array.isArray(data.a)) return null;
     if (typeof data.t0 !== "string" || typeof data.t1 !== "string") return null;
-    const exam = buildPreviewExam(slug, data.s);
+    const chapters = chaptersOf(slug, data.c);
+    const exam = buildPreviewExam(slug, data.s, chapters);
     const sheet: Record<string, unknown> = {};
     exam.questions.forEach((q, i) => {
       if (data.a[i] != null) sheet[q.id] = data.a[i];
     });
-    return { seed: data.s, startedAt: data.t0, submittedAt: data.t1, answers: answerSheetSchema.parse(sheet) };
+    return {
+      seed: data.s,
+      chapters,
+      startedAt: data.t0,
+      submittedAt: data.t1,
+      answers: answerSheetSchema.parse(sheet),
+    };
   } catch {
     return null;
   }
@@ -183,14 +215,19 @@ function requireStart(slug: string, engineType: string, start: StartState | null
   return start;
 }
 
-export async function startPreviewExam(slug: string): Promise<string> {
+export async function startPreviewExam(slug: string, chapterKeys: readonly string[] = []): Promise<string> {
   const attemptId = `${PREVIEW_PREFIX}${slug}`;
   const subject = previewSubject(slug);
-  // Môn có generator: mỗi lần bắt đầu là một đề mới hoàn toàn (seed mới từ crypto.randomBytes).
-  const seed = subject.engineType === "bank" ? 0 : randomSeed();
-  buildPreviewExam(slug, seed); // sinh và kiểm tra đề ngay ở server
+  const chapters = chaptersOf(slug, [...chapterKeys]);
+  // Môn có generator / đề theo chương: mỗi lần bắt đầu là một đề mới hoàn toàn (seed mới).
+  const seed = subject.engineType === "bank" && chapters.length === 0 ? 0 : randomSeed();
+  buildPreviewExam(slug, seed, chapters); // sinh và kiểm tra đề ngay ở server
   const store = await cookies();
-  store.set(startCookie(slug), encodeStart({ startedAt: new Date().toISOString(), seed }), cookieOptions);
+  store.set(
+    startCookie(slug),
+    encodeStart({ startedAt: new Date().toISOString(), seed, ...(chapters.length > 0 ? { chapters } : {}) }),
+    cookieOptions,
+  );
   store.delete(resultCookie(slug));
   return attemptId;
 }
@@ -201,8 +238,10 @@ export async function getPreviewSession(attemptId: string): Promise<ExamSession>
   const subject = previewSubject(slug);
   const store = await cookies();
   const now = new Date();
-  const start = requireStart(slug, subject.engineType, decodeStart(store.get(startCookie(slug))?.value));
-  const durationMs = subject.examConfig.durationMinutes * 60_000;
+  const start = requireStart(slug, subject.engineType, decodeStart(store.get(startCookie(slug))?.value, slug));
+  const chapters = start.chapters ?? [];
+  const exam = buildPreviewExam(slug, start.seed, chapters);
+  const durationMs = exam.blueprint.durationMinutes * 60_000;
 
   let startedAt = new Date(start.startedAt);
   let expiresAt = new Date(startedAt.getTime() + durationMs);
@@ -211,10 +250,10 @@ export async function getPreviewSession(attemptId: string): Promise<ExamSession>
     startedAt = now;
     expiresAt = new Date(now.getTime() + durationMs);
   }
-  const exam = buildPreviewExam(slug, start.seed);
   return {
     attemptId,
     subject: { slug, name: subject.name },
+    examLabel: examLabelOf(slug, chapters.length > 0 ? "chapters" : "standard", chapters),
     startedAt: startedAt.toISOString(),
     expiresAt: expiresAt.toISOString(),
     serverNow: now.toISOString(),
@@ -229,12 +268,14 @@ export async function submitPreviewExam(attemptId: string, answers: AnswerSheet)
   const slug = slugOf(attemptId);
   const subject = previewSubject(slug);
   const store = await cookies();
-  const start = requireStart(slug, subject.engineType, decodeStart(store.get(startCookie(slug))?.value));
+  const start = requireStart(slug, subject.engineType, decodeStart(store.get(startCookie(slug))?.value, slug));
   const seed = start.seed;
-  const exam = buildPreviewExam(slug, seed);
+  const chapters = start.chapters ?? [];
+  const exam = buildPreviewExam(slug, seed, chapters);
   const value = encodeResult(
     {
       seed,
+      chapters,
       startedAt: start.startedAt,
       submittedAt: new Date().toISOString(),
       answers,
@@ -253,10 +294,11 @@ export async function getPreviewReview(attemptId: string): Promise<ReviewData> {
   const parsed = decodeResult(raw, slug);
   if (!parsed) redirect(`/exam/${attemptId}`);
 
-  const exam = buildPreviewExam(slug, parsed.seed);
+  const exam = buildPreviewExam(slug, parsed.seed, parsed.chapters);
   return {
     attemptId,
     subject: { slug, name: subject.name },
+    examLabel: examLabelOf(slug, parsed.chapters.length > 0 ? "chapters" : "standard", parsed.chapters),
     scoringNote: subject.examConfig.scoringNote ?? null,
     startedAt: parsed.startedAt,
     submittedAt: parsed.submittedAt,
@@ -277,12 +319,13 @@ export async function listPreviewAttempts(slug?: string): Promise<AttemptSummary
     if (!raw) continue;
     const parsed = decodeResult(raw, subject.slug);
     if (!parsed) continue; // cookie hỏng: bỏ qua
-    const exam = buildPreviewExam(subject.slug, parsed.seed);
+    const exam = buildPreviewExam(subject.slug, parsed.seed, parsed.chapters);
     const result = gradeAttempt(exam.sections, new Map(exam.questions.map((q) => [q.id, q])), parsed.answers);
     out.push({
       id: `${PREVIEW_PREFIX}${subject.slug}`,
       subjectSlug: subject.slug,
       subjectName: subject.name,
+      examLabel: examLabelOf(subject.slug, parsed.chapters.length > 0 ? "chapters" : "standard", parsed.chapters),
       status: "submitted",
       startedAt: parsed.startedAt,
       expiresAt: parsed.submittedAt,

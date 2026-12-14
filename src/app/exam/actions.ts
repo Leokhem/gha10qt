@@ -14,20 +14,33 @@ import {
   type ReportResult,
   type SaveResult,
 } from "@/lib/data/exams";
+import { EXAM_MODES, MAX_CHAPTER_KEYS, normalizeChapterKeys } from "@/lib/exam/chapters";
 import { answerSheetSchema, questionReportSchema } from "@/lib/schemas";
 
 const attemptIdSchema = z.string().min(1).max(64);
 const slugSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+const examModeSchema = z.enum(EXAM_MODES);
+const chapterKeysSchema = z.array(z.string().regex(/^[0-9]{1,2}$/)).min(1).max(MAX_CHAPTER_KEYS);
 
 export type StartExamState = { error: string } | null;
 
 export async function startExamAction(_prev: StartExamState, formData: FormData): Promise<StartExamState> {
   const slug = slugSchema.safeParse(formData.get("slug"));
   if (!slug.success) return { error: "Môn học không hợp lệ." };
+  const mode = examModeSchema.safeParse(formData.get("mode") ?? "standard");
+  if (!mode.success) return { error: "Chế độ đề không hợp lệ." };
+  let chapters: string[] = [];
+  if (mode.data === "chapters") {
+    const parsed = chapterKeysSchema.safeParse(formData.getAll("chapter"));
+    if (!parsed.success) return { error: "Hãy tích chọn ít nhất 1 chương." };
+    const normalized = normalizeChapterKeys(slug.data, parsed.data);
+    if (!normalized) return { error: "Danh sách chương không hợp lệ." };
+    chapters = normalized;
+  }
 
   let attemptId: string;
   try {
-    attemptId = await startExam(slug.data);
+    attemptId = await startExam(slug.data, chapters);
   } catch (error) {
     if (error instanceof ExamError) return { error: error.message };
     throw error;

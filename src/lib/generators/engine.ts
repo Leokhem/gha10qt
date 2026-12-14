@@ -49,6 +49,11 @@ export interface AssembleOptions {
   /** Số lần thử lại tối đa cho mỗi câu khi generator lỗi. */
   maxAttempts?: number;
   /**
+   * Số lần sinh lại tối đa khi câu vừa sinh trùng stem (mặc định 20). Hết lượt thì
+   * chấp nhận câu cuối cùng — lắp đề không bao giờ treo kể cả khi ma trận rất hẹp.
+   */
+  maxDuplicateRetries?: number;
+  /**
    * Thứ tự câu trong từng Phần: "difficulty" (mặc định) = Dễ → Khó, trộn mọi chương;
    * "plan" = đúng thứ tự ma trận đề (chỉ dùng cho kiểm thử / gỡ lỗi).
    */
