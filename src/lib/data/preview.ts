@@ -110,6 +110,8 @@ function buildPreviewExam(slug: string, seed: number): PreviewExam {
 interface StartState {
   startedAt: string;
   seed: number;
+  /** Cookie định dạng cũ (không có seed) — chỉ hợp lệ với môn bốc đề từ ngân hàng. */
+  legacy?: boolean;
 }
 
 const isSeed = (v: unknown): v is number => typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 0xffffffff;
@@ -121,7 +123,7 @@ function encodeStart(state: StartState): string {
 function decodeStart(raw: string | undefined): StartState | null {
   if (!raw) return null;
   // Định dạng cũ: chỉ có chuỗi ISO thời điểm bắt đầu (đề cố định) → seed 0.
-  if (/^\d{4}-\d{2}-\d{2}T/.test(raw) && !Number.isNaN(Date.parse(raw))) return { startedAt: raw, seed: 0 };
+  if (/^\d{4}-\d{2}-\d{2}T/.test(raw) && !Number.isNaN(Date.parse(raw))) return { startedAt: raw, seed: 0, legacy: true };
   try {
     const data = JSON.parse(Buffer.from(raw, "base64url").toString("utf8"));
     if (typeof data?.startedAt === "string" && !Number.isNaN(Date.parse(data.startedAt)) && isSeed(data.seed)) {
@@ -170,10 +172,21 @@ function decodeResult(raw: string, slug: string): ResultState | null {
 
 const slugOf = (attemptId: string) => attemptId.slice(PREVIEW_PREFIX.length);
 
+/**
+ * Trạng thái bắt đầu hợp lệ của bài xem trước. Môn có generator KHÔNG bao giờ rơi
+ * về seed cố định (đề giống hệt nhau mỗi lần): thiếu cookie / cookie cũ → quay về
+ * trang môn học để bắt đầu một đề mới với seed mới.
+ */
+function requireStart(slug: string, engineType: string, start: StartState | null): StartState {
+  if (engineType === "bank") return start ?? { startedAt: new Date().toISOString(), seed: 0 };
+  if (!start || start.legacy) redirect(`/subjects/${slug}`);
+  return start;
+}
+
 export async function startPreviewExam(slug: string): Promise<string> {
   const attemptId = `${PREVIEW_PREFIX}${slug}`;
   const subject = previewSubject(slug);
-  // Môn có generator: mỗi lần bắt đầu là một đề mới hoàn toàn (seed mới).
+  // Môn có generator: mỗi lần bắt đầu là một đề mới hoàn toàn (seed mới từ crypto.randomBytes).
   const seed = subject.engineType === "bank" ? 0 : randomSeed();
   buildPreviewExam(slug, seed); // sinh và kiểm tra đề ngay ở server
   const store = await cookies();
@@ -188,17 +201,17 @@ export async function getPreviewSession(attemptId: string): Promise<ExamSession>
   const subject = previewSubject(slug);
   const store = await cookies();
   const now = new Date();
-  const start = decodeStart(store.get(startCookie(slug))?.value);
+  const start = requireStart(slug, subject.engineType, decodeStart(store.get(startCookie(slug))?.value));
   const durationMs = subject.examConfig.durationMinutes * 60_000;
 
-  let startedAt = start ? new Date(start.startedAt) : now;
+  let startedAt = new Date(start.startedAt);
   let expiresAt = new Date(startedAt.getTime() + durationMs);
   if (expiresAt <= now) {
     // Bài xem trước đã hết giờ: cho làm lại từ đầu (cùng đề).
     startedAt = now;
     expiresAt = new Date(now.getTime() + durationMs);
   }
-  const exam = buildPreviewExam(slug, start?.seed ?? 0);
+  const exam = buildPreviewExam(slug, start.seed);
   return {
     attemptId,
     subject: { slug, name: subject.name },
@@ -214,15 +227,15 @@ export async function getPreviewSession(attemptId: string): Promise<ExamSession>
 
 export async function submitPreviewExam(attemptId: string, answers: AnswerSheet): Promise<void> {
   const slug = slugOf(attemptId);
-  previewSubject(slug);
+  const subject = previewSubject(slug);
   const store = await cookies();
-  const start = decodeStart(store.get(startCookie(slug))?.value);
-  const seed = start?.seed ?? 0;
+  const start = requireStart(slug, subject.engineType, decodeStart(store.get(startCookie(slug))?.value));
+  const seed = start.seed;
   const exam = buildPreviewExam(slug, seed);
   const value = encodeResult(
     {
       seed,
-      startedAt: start?.startedAt ?? new Date().toISOString(),
+      startedAt: start.startedAt,
       submittedAt: new Date().toISOString(),
       answers,
     },

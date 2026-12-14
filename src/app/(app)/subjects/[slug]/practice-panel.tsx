@@ -176,6 +176,8 @@ export function PracticePanel({ slug, chapters }: { slug: string; chapters: Prac
   const [checked, setChecked] = useState<PracticeCheckPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [stats, setStats] = useState({ done: 0, correct: 0 });
+  // Khóa stem của 5 câu gần nhất: server tự sinh lại nếu câu mới trùng một trong số đó.
+  const [recentStems, setRecentStems] = useState<readonly string[]>([]);
   const [loading, startLoading] = useTransition();
   const [checking, startChecking] = useTransition();
   const areaRef = useRef<HTMLDivElement>(null);
@@ -190,11 +192,12 @@ export function PracticePanel({ slug, chapters }: { slug: string; chapters: Prac
     const previous = current?.ticket.generatorId ?? null;
     setError(null);
     startLoading(async () => {
-      const res = await nextPracticeQuestionAction(slug, ids, previous);
+      const res = await nextPracticeQuestionAction(slug, ids, previous, recentStems);
       if (!res.ok) {
         setError(res.error);
         return;
       }
+      setRecentStems((keys) => [...keys, res.data.stemKey].slice(-5));
       setCurrent(res.data);
       setResponse(emptyResponse(res.data.question));
       setChecked(null);

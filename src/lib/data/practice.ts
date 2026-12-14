@@ -8,15 +8,18 @@ import "server-only";
  * phòng thi rồi mới trả đáp án + lời giải. Hoạt động giống nhau ở chế độ xem
  * trước và khi đã kết nối Supabase (không cần bảng mới).
  */
-import { GeneratorError, randomSeed } from "@/lib/generators";
+import { GeneratorError, randomIndex, randomSeed } from "@/lib/generators";
 import {
+  PRACTICE_SLOTS,
   buildPracticeQuestion,
+  drawPracticeQuestion,
   findPracticeTopic,
   gradePracticeAnswer,
   pickPracticeTopic,
   practiceChapters,
   practiceScoring,
   questionFingerprint,
+  stemKey,
 } from "@/lib/practice/practice";
 import type { PracticeCheckPayload, PracticeQuestionPayload, PracticeTicket } from "@/lib/practice/types";
 import { stripAnswer } from "@/lib/questions/mapper";
@@ -40,20 +43,26 @@ function resolveTopic(slug: string, generatorId: string) {
   return found;
 }
 
+/**
+ * Câu luyện tập tiếp theo. Mỗi lần bấm "Sinh câu mới": seed mới từ
+ * `crypto.randomBytes`, slot ngẫu nhiên (CSPRNG, xoay vòng khi phải sinh lại) để
+ * phủ mọi nhánh `slot % 2` / `slot % 3` của generator, và không trùng stem với
+ * `recentStemKeys` (5 câu gần nhất) — trùng thì tự sinh lại, tối đa 20 lần.
+ */
 export async function nextPracticeQuestion(
   slug: string,
   topicIds: string[],
   previous: string | null,
+  recentStemKeys: readonly string[] = [],
 ): Promise<PracticeQuestionPayload> {
   await practiceSubject(slug);
   for (const id of topicIds) resolveTopic(slug, id);
 
-  const generatorId = pickPracticeTopic(topicIds, previous, Math.random);
+  const generatorId = pickPracticeTopic(topicIds, previous, () => randomIndex(0x100000000) / 0x100000000);
   const { generator, chapter } = resolveTopic(slug, generatorId);
-  const seed = randomSeed();
-  let question;
+  let draw;
   try {
-    question = buildPracticeQuestion(slug, generator, seed);
+    draw = drawPracticeQuestion(slug, generator, recentStemKeys, randomSeed, randomIndex(PRACTICE_SLOTS));
   } catch (error) {
     if (error instanceof GeneratorError) {
       console.error(`[practice] ${slug}/${generatorId}:`, error.message);
@@ -62,9 +71,11 @@ export async function nextPracticeQuestion(
     throw error;
   }
 
+  const { question, seed, slot } = draw;
   return {
     question: stripAnswer(question),
-    ticket: { generatorId, seed, fingerprint: questionFingerprint(question) },
+    ticket: { generatorId, seed, slot, fingerprint: questionFingerprint(question) },
+    stemKey: stemKey(question),
     topic: {
       id: generator.id,
       code: generator.code,
@@ -86,7 +97,7 @@ export async function checkPracticeAnswer(
 
   let question;
   try {
-    question = buildPracticeQuestion(slug, generator, ticket.seed);
+    question = buildPracticeQuestion(slug, generator, ticket.seed, ticket.slot);
   } catch (error) {
     if (error instanceof GeneratorError) throw new PracticeError("Không chấm được câu này. Hãy sinh câu mới.");
     throw error;

@@ -7,7 +7,12 @@
 import { z } from "zod";
 import { checkPracticeAnswer, nextPracticeQuestion, PracticeError } from "@/lib/data/practice";
 import type { PracticeCheckPayload, PracticeQuestionPayload } from "@/lib/practice/types";
-import { practiceTicketSchema, practiceTopicIdsSchema, questionResponseSchema } from "@/lib/schemas";
+import {
+  practiceRecentStemsSchema,
+  practiceTicketSchema,
+  practiceTopicIdsSchema,
+  questionResponseSchema,
+} from "@/lib/schemas";
 
 const slugSchema = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(100);
 const previousSchema = z.string().max(40).nullable();
@@ -27,13 +32,15 @@ export async function nextPracticeQuestionAction(
   slug: unknown,
   topicIds: unknown,
   previous: unknown,
+  recentStemKeys: unknown = [],
 ): Promise<PracticeActionResult<PracticeQuestionPayload>> {
   const s = slugSchema.safeParse(slug);
   if (!s.success) return { ok: false, error: "Môn học không hợp lệ." };
   const ids = practiceTopicIdsSchema.safeParse(topicIds);
   if (!ids.success) return { ok: false, error: "Hãy chọn ít nhất một dạng bài hợp lệ." };
   const prev = previousSchema.catch(null).parse(previous);
-  return run(() => nextPracticeQuestion(s.data, ids.data, prev));
+  const recent = practiceRecentStemsSchema.catch([]).parse(recentStemKeys);
+  return run(() => nextPracticeQuestion(s.data, ids.data, prev, recent));
 }
 
 export async function checkPracticeAnswerAction(

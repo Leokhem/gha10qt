@@ -493,7 +493,13 @@ describe("Đại số tuyến tính — ma trận đề 16 câu", () => {
           ["III", "short_answer", 4],
         ],
       );
-      assert.deepEqual(generated.map((g) => g.generatorId), expectedIds, `seed ${seed}`);
+      // Mỗi Phần đủ đúng các dạng của ma trận (thứ tự trong Phần: Dễ → Khó, trộn dạng).
+      const ids = generated.map((g) => g.generatorId);
+      for (const [from, to] of [[0, 8], [8, 12], [12, 16]]) {
+        assert.deepEqual(ids.slice(from, to).sort(), expectedIds.slice(from, to).sort(), `seed ${seed}`);
+        const levels = generated.slice(from, to).map((g) => g.question.difficulty ?? 2);
+        assert.deepEqual(levels, [...levels].sort((a, b) => a - b), `seed ${seed}: độ khó giảm trong Phần`);
+      }
       assert.deepEqual(
         sections.flatMap((s) => s.questionIds),
         generated.map((g) => g.question.id),

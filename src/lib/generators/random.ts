@@ -1,3 +1,5 @@
+import { randomBytes, randomInt } from "node:crypto";
+
 /**
  * Bộ sinh số ngẫu nhiên có hạt giống (mulberry32) cho generator: cùng seed →
  * cùng đề. Nhờ vậy đề sinh ra có thể tái tạo (chế độ xem trước, kiểm thử).
@@ -60,11 +62,17 @@ export function createRng(seed: number): Rng {
   };
 }
 
-/** Seed ngẫu nhiên 32-bit lấy từ Web Crypto. */
+/**
+ * Seed ngẫu nhiên 32-bit MỚI cho mỗi lần gọi, lấy từ CSPRNG của Node
+ * (`crypto.randomBytes`) — không phụ thuộc thời gian, không dùng chung seed.
+ */
 export function randomSeed(): number {
-  const buffer = new Uint32Array(1);
-  crypto.getRandomValues(buffer);
-  return buffer[0];
+  return randomBytes(4).readUInt32BE(0);
+}
+
+/** Số nguyên ngẫu nhiên an toàn trong [0, n) (CSPRNG). */
+export function randomIndex(n: number): number {
+  return randomInt(n);
 }
 
 /** UUID v4 hợp lệ sinh tất định từ rng (dùng cho chế độ xem trước / kiểm thử). */

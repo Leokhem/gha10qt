@@ -257,11 +257,17 @@ export const attemptResultSchema: z.ZodType<AttemptResult> = z.object({
 
 const generatorId = z.string().regex(/^[a-z]+-[A-Za-z0-9.]+$/).max(40);
 
+const hash32 = z.string().regex(/^[0-9a-f]{8}$/);
+
 export const practiceTicketSchema = z.object({
   generatorId,
   seed: z.number().int().min(0).max(0xffffffff),
-  fingerprint: z.string().regex(/^[0-9a-f]{8}$/),
+  slot: z.number().int().min(0).max(5),
+  fingerprint: hash32,
 });
+
+/** Khóa stem của các câu luyện tập gần nhất (tối đa 5, câu mới nhất đứng cuối). */
+export const practiceRecentStemsSchema = z.array(hash32).max(20).transform((keys) => keys.slice(-5));
 
 /** Danh sách dạng đã chọn (bỏ trùng); giới hạn kích thước để chống payload rác. */
 export const practiceTopicIdsSchema = z

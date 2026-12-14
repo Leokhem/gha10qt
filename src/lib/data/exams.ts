@@ -12,6 +12,7 @@ import "server-only";
  * (đáp án — authenticated không có quyền SELECT cột này).
  */
 import { notFound, redirect } from "next/navigation";
+import { ENGINE_OVERRIDES } from "@/data/subjects";
 import { assembleExam, createRng, GeneratorError, getGeneratorSuite, randomSeed } from "@/lib/generators";
 import { gradeAttempt } from "@/lib/grading/grade";
 import { toPublicQuestion, toUnifiedQuestion } from "@/lib/questions/mapper";
@@ -90,7 +91,9 @@ export async function startExam(subjectSlug: string): Promise<string> {
   if (subject.status !== "active") throw new ExamError("Môn học này chưa mở.");
   const blueprint = examBlueprintSchema.safeParse(subject.exam_config);
   if (!blueprint.success) throw new ExamError("Cấu trúc đề của môn học chưa hợp lệ.");
-  const engine = engineTypeSchema.catch("bank").parse(subject.engine_type);
+  // Môn có ma trận generator phủ 100% blueprint (2 môn Toán) luôn sinh mới toàn bộ
+  // đề — không bao giờ bù câu mẫu từ ngân hàng dù DB còn ghi "hybrid".
+  const engine = ENGINE_OVERRIDES[subject.slug] ?? engineTypeSchema.catch("bank").parse(subject.engine_type);
 
   // Đang có bài làm dở còn hạn → tiếp tục bài đó thay vì tạo bài mới.
   const { data: ongoing } = await supabase
@@ -124,6 +127,7 @@ export async function startExam(subjectSlug: string): Promise<string> {
       engine,
       suite: getGeneratorSuite(subject.slug),
       bankPool: pool,
+      // Seed mới hoàn toàn (crypto.randomBytes) cho mỗi lượt thi.
       rng: createRng(randomSeed()),
       newId: () => crypto.randomUUID(),
     });

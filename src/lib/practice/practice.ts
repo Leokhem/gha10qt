@@ -11,18 +11,25 @@
  * Chỉ gọi ở server: câu sinh ra chứa đáp án và lời giải.
  */
 import { DSTT_GENERATORS } from "../generators/dstt";
-import { generateQuestion } from "../generators/engine";
+import { generateQuestion, MAX_DUPLICATE_RETRIES } from "../generators/engine";
 import { GIAI_TICH_GENERATORS } from "../generators/giai-tich";
 import { createRng, uuidFromRng } from "../generators/random";
 import type { QuestionGenerator } from "../generators/types";
+import { normalizeStem } from "../generators/validate";
 import { gradeQuestion } from "../grading/grade";
 import { toQuestionColumns } from "../questions/mapper";
 import type { ExamBlueprint, QuestionResult, SectionScoring } from "../types/exam";
 import type { QuestionResponse, QuestionType, UnifiedQuestion } from "../types/question";
 import type { PracticeChapter, PracticeTopic } from "./types";
 
-/** Số "slot" để luân phiên biến thể của generator (generator dùng slot % 2 hoặc slot % 3). */
+/**
+ * Số "slot" để luân phiên biến thể của generator (generator rẽ nhánh theo slot % 2
+ * hoặc slot % 3) — 6 = BCNN(2, 3) nên mọi nhánh đều có thể xuất hiện.
+ */
 export const PRACTICE_SLOTS = 6;
+
+/** Số câu gần nhất mà câu luyện tập mới không được trùng stem. */
+export const PRACTICE_RECENT_LIMIT = 5;
 
 interface ChapterDef extends Omit<PracticeChapter, "topics"> {
   generators: QuestionGenerator[];
@@ -89,29 +96,74 @@ export function pickPracticeTopic(topicIds: readonly string[], previous: string 
 }
 
 /**
- * Sinh câu luyện tập tất định: cùng (môn, generator, seed) → cùng câu hỏi, cùng UUID,
- * cùng đáp án. Ném GeneratorError nếu generator không sinh được câu hợp lệ.
+ * Sinh câu luyện tập tất định: cùng (môn, generator, seed, slot) → cùng câu hỏi,
+ * cùng UUID, cùng đáp án. `slot` mặc định suy từ seed (vé cũ chưa có slot).
+ * Ném GeneratorError nếu generator không sinh được câu hợp lệ.
  */
-export function buildPracticeQuestion(subjectSlug: string, generator: QuestionGenerator, seed: number): UnifiedQuestion {
+export function buildPracticeQuestion(
+  subjectSlug: string,
+  generator: QuestionGenerator,
+  seed: number,
+  slot: number = seed % PRACTICE_SLOTS,
+): UnifiedQuestion {
   const rng = createRng(seed);
   const idRng = createRng((seed ^ 0x9e3779b9) >>> 0);
-  return generateQuestion(generator, seed % PRACTICE_SLOTS, {
+  return generateQuestion(generator, slot, {
     rng,
     newId: () => uuidFromRng(idRng),
     subjectSlug,
   });
 }
 
-/** Băm FNV-1a 32 bit (hex) phần public của câu hỏi. */
-export function questionFingerprint(question: UnifiedQuestion): string {
-  const { id, type, content } = toQuestionColumns(question);
-  const source = JSON.stringify([id, type, content]);
+/** Băm FNV-1a 32 bit (hex). */
+function fnv1a(source: string): string {
   let h = 0x811c9dc5;
   for (let i = 0; i < source.length; i++) {
     h ^= source.charCodeAt(i);
     h = Math.imul(h, 0x01000193);
   }
   return (h >>> 0).toString(16).padStart(8, "0");
+}
+
+/** Khóa của stem đã chuẩn hóa — client giữ khóa của các câu gần nhất để server tránh lặp. */
+export function stemKey(question: Pick<UnifiedQuestion, "stem">): string {
+  return fnv1a(normalizeStem(question.stem));
+}
+
+export interface PracticeDraw {
+  question: UnifiedQuestion;
+  seed: number;
+  slot: number;
+}
+
+/**
+ * Sinh câu luyện tập mới không trùng stem với các câu gần nhất (`recentStemKeys`):
+ * mỗi lần trùng thì lấy seed mới và xoay vòng slot, tối đa `maxRetries` lần.
+ * `nextSeed` / `firstSlot` do tầng dữ liệu cấp (CSPRNG) — ở đây vẫn là code thuần.
+ */
+export function drawPracticeQuestion(
+  subjectSlug: string,
+  generator: QuestionGenerator,
+  recentStemKeys: readonly string[],
+  nextSeed: () => number,
+  firstSlot: number,
+  maxRetries = MAX_DUPLICATE_RETRIES,
+): PracticeDraw {
+  const recent = new Set(recentStemKeys);
+  let draw: PracticeDraw | null = null;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    const seed = nextSeed();
+    const slot = (firstSlot + attempt) % PRACTICE_SLOTS;
+    draw = { question: buildPracticeQuestion(subjectSlug, generator, seed, slot), seed, slot };
+    if (!recent.has(stemKey(draw.question))) return draw;
+  }
+  return draw!;
+}
+
+/** Băm FNV-1a 32 bit (hex) phần public của câu hỏi. */
+export function questionFingerprint(question: UnifiedQuestion): string {
+  const { id, type, content } = toQuestionColumns(question);
+  return fnv1a(JSON.stringify([id, type, content]));
 }
 
 /** Cách tính điểm của loại câu này trong đề thi của môn (để chấm Đúng / Đúng một phần như khi thi). */

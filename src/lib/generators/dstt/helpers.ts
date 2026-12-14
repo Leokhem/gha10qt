@@ -78,7 +78,10 @@ interface GeneratorInfo {
   code: string;
   title: string;
   topic: string;
+  /** Độ khó mặc định của dạng. */
   difficulty: 1 | 2 | 3;
+  /** Độ khó riêng của từng biến thể (ghi đè `difficulty`; bản nháp vẫn có thể ghi đè tiếp). */
+  levels?: Readonly<Record<string, 1 | 2 | 3>>;
 }
 
 function chooseVariant(names: readonly string[], ctx: GeneratorContext, variant?: string): string {
@@ -92,7 +95,7 @@ function baseQuestion(info: GeneratorInfo, ctx: GeneratorContext, variant: strin
     id: ctx.id,
     subjectSlug: ctx.subjectSlug,
     topic: info.topic,
-    difficulty: difficulty ?? info.difficulty,
+    difficulty: difficulty ?? info.levels?.[variant] ?? info.difficulty,
     tags: [info.id, `${info.id}:${variant}`],
   };
 }

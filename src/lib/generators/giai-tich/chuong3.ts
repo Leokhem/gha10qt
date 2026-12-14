@@ -3,7 +3,7 @@
  * Dạng 3.1 → 3.6 theo docs/specs/cau_truc_sinh_de_giai_tich_kinh_te.md.
  */
 import { expBody, formatTerm, formatTerms, monomial, normalizeSigns, poly } from "../../math/latexFormat";
-import { Rational, rat } from "../../math/rational";
+import { gcd, Rational, rat, type RationalLike } from "../../math/rational";
 import { defineMcqGenerator, type McqDraft } from "../mcq";
 import type { Rng } from "../random";
 import { arg, combo, cos, frac, m, mono, sin, tex } from "./helpers";
@@ -29,38 +29,53 @@ const TOPIC_ODE2 = "Phương trình vi phân cấp 2";
 // Dạng 3.1 — PTVP cấp 1 tách biến
 // =============================================================================
 
+/** `base^e` (bỏ mũ 1). */
+const powOf = (base: string, e: number) => (e === 1 ? base : `${base}^{${e}}`);
+
 function separableRational(rng: Rng): McqDraft {
-  const a = rng.int(1, 3);
-  const b = rng.int(1, 3);
-  const stem = `Phương trình vi phân ${m(tex`x(y^2 + ${a})\,${DX} = y(x^2 + ${b})\,${DY}`)} có nghiệm tổng quát là`;
+  // p·x(y² + a)dx = q·y(x² + b)dy ⇒ (y² + a)^q = C(x² + b)^p (rút gọn theo ƯCLN của p, q).
+  const a = rng.int(1, 6);
+  const b = rng.int(1, 6);
+  const p = rng.int(1, 3);
+  const q = rng.int(1, 3);
+  const g = gcd(p, q);
+  const [pr, qr] = [p / g, q / g];
+  const X = `(x^2 + ${b})`;
+  const Y = `(y^2 + ${a})`;
+  const lead = (k: number, v: string) => (k === 1 ? v : `${k}${v}`);
+  const stem = `Phương trình vi phân ${m(tex`${lead(p, "x")}(y^2 + ${a})\,${DX} = ${lead(q, "y")}(x^2 + ${b})\,${DY}`)} có nghiệm tổng quát là`;
+  const half = (k: number) => (k === 2 ? "" : tex`\dfrac{${k}}{2}`);
+  const simple = pr === 1 && qr === 1;
+  const correct = simple ? m(`y^2 = C${X} - ${a}`) : m(`${powOf(Y, qr)} = C${powOf(X, pr)}`);
   const solution = [
-    `Tách biến: ${m(tex`\dfrac{x\,${DX}}{x^2 + ${b}} = \dfrac{y\,${DY}}{y^2 + ${a}}`)}.`,
-    `Tích phân hai vế: ${m(tex`\dfrac{1}{2}\ln(x^2 + ${b}) = \dfrac{1}{2}\ln(y^2 + ${a}) + C_1`)}.`,
-    `Khử logarit (hằng số nhân, không phải cộng): ${m(tex`y^2 + ${a} = C(x^2 + ${b})`)}, tức ${m(`y^2 = C(x^2 + ${b}) - ${a}`)}.`,
+    `Tách biến: ${m(tex`\dfrac{${lead(p, "x")}\,${DX}}{x^2 + ${b}} = \dfrac{${lead(q, "y")}\,${DY}}{y^2 + ${a}}`)}.`,
+    `Tích phân hai vế: ${m(tex`${half(p)}\ln(x^2 + ${b}) = ${half(q)}\ln(y^2 + ${a}) + C_1`)}.`,
+    simple
+      ? `Khử logarit (hằng số nhân, không phải cộng): ${m(tex`y^2 + ${a} = C(x^2 + ${b})`)}, tức ${m(`y^2 = C(x^2 + ${b}) - ${a}`)}.`
+      : `Nhân hai vế với ${m(g === 1 ? "2" : tex`\dfrac{2}{${g}}`)} rồi khử logarit (hằng số nhân, không phải cộng): ${m(`${powOf(Y, qr)} = C${powOf(X, pr)}`)}.`,
   ].join("\n\n");
-  return {
-    stem,
-    correct: m(`y^2 = C(x^2 + ${b}) - ${a}`),
-    distractors: [
-      m(`(x^2 + ${b})(y^2 + ${a}) = C`),
-      m(`(x^2 + ${b}) + (y^2 + ${a}) = C`),
-      m(`y^2 + ${a} = (x^2 + ${b}) + C`),
-      m(`y^2 = C(x^2 + ${b}) + ${a}`),
-      ...(a !== b ? [m(`y^2 = C(x^2 + ${a}) - ${b}`)] : []),
-    ],
-    solution,
-  };
+  const distractors = simple
+    ? [
+        m(`${X}${Y} = C`),
+        m(`${X} + ${Y} = C`),
+        m(`y^2 + ${a} = ${X} + C`),
+        m(`y^2 = C${X} + ${a}`),
+        ...(a !== b ? [m(`y^2 = C(x^2 + ${a}) - ${b}`)] : []),
+      ]
+    : [
+        m(`${powOf(Y, pr)} = C${powOf(X, qr)}`),
+        m(`${powOf(X, pr)}${powOf(Y, qr)} = C`),
+        m(`${powOf(Y, qr)} = ${powOf(X, pr)} + C`),
+        m(`y^2 = C${X} - ${a}`),
+        m(`${powOf(Y, qr)} = C${powOf(X, pr)} - ${a}`),
+      ];
+  return { stem, correct, distractors, solution };
 }
 
 function separableExponential(rng: Rng): McqDraft {
-  const [a, b] = rng.pick([
-    [1, 1],
-    [2, 2],
-    [1, 2],
-    [2, 1],
-    [1, 3],
-    [3, 1],
-  ] as const);
+  if (rng.bool(0.4)) return separableExpProduct(rng);
+  const a = rng.int(1, 4);
+  const b = rng.int(1, 4);
   const r = rat(b, a);
   const eAx = expBody(a);
   const eBy = expBody(b, "y");
@@ -90,28 +105,61 @@ function separableExponential(rng: Rng): McqDraft {
   };
 }
 
-function separableInverseTrig(rng: Rng): McqDraft {
-  const a = rng.int(1, 2);
-  const b = rng.int(1, 2);
-  const atan = a === 1 ? tex`\arctan x` : tex`\dfrac{1}{${a}}\arctan\dfrac{x}{${a}}`;
-  const bPre = b === 1 ? "" : String(b);
-  const asin = b === 1 ? tex`\arcsin y` : tex`\arcsin\dfrac{y}{${b}}`;
-  const stem = `Phương trình vi phân ${m(tex`\dfrac{${DX}}{${a * a} + x^2} + \dfrac{${DY}}{\sqrt{${b * b} - y^2}} = 0`)} có nghiệm tổng quát là`;
+/** y' = e^{ax + by} ⇒ e^{-by}dy = e^{ax}dx ⇒ e^{ax}/a + e^{-by}/b = C. */
+function separableExpProduct(rng: Rng): McqDraft {
+  const a = rng.nonZero(-4, 4);
+  const b = rng.nonZero(-4, 4);
+  const eAx = expBody(a);
+  const rel = (u: RationalLike, v: RationalLike, yExp: number) =>
+    m(`${formatTerms([{ coef: u, body: eAx }, { coef: v, body: expBody(yExp, "y") }])} = C`);
+  const correct = rel(rat(1, a), rat(1, b), -b);
+  const stem = `Phương trình vi phân ${m(`y' = e^{${formatTerms([{ coef: a, body: "x" }, { coef: b, body: "y" }])}}`)} có tích phân tổng quát là`;
   const solution = [
-    `Tích phân từng số hạng: ${m(tex`\displaystyle\int \dfrac{${DX}}{${a * a} + x^2} = ${atan}`)} và ${m(tex`\displaystyle\int \dfrac{${DY}}{\sqrt{${b * b} - y^2}} = ${asin}`)}.`,
-    `Tích phân tổng quát: ${m(tex`${atan} + ${asin} = C`)}, tức ${m(tex`${asin} = C - ${atan}`)}.`,
-    `Vậy ${yOpt(tex`${bPre}\sin\left(C - ${atan}\right)`)} (hằng số ${m("C")} nằm TRONG hàm sin).`,
+    `Viết ${m(`y' = ${eAx} \\cdot ${expBody(b, "y")}`)}, tách biến: ${m(tex`${expBody(-b, "y")}\,${DY} = ${eAx}\,${DX}`)}.`,
+    `Tích phân hai vế: ${m(tex`${formatTerm(rat(-1, b), expBody(-b, "y"))} = ${formatTerm(rat(1, a), eAx)} + C_1`)}.`,
+    `Chuyển vế (đặt ${m("C = -C_1")}): ${correct}.`,
   ].join("\n\n");
   return {
     stem,
-    correct: yOpt(tex`${bPre}\sin\left(C - ${atan}\right)`),
+    correct,
     distractors: [
-      yOpt(tex`C - ${bPre}\sin\left(${atan}\right)`),
-      yOpt(tex`${bPre}\sin\left(C + ${atan}\right)`),
-      ...(a !== 1 ? [yOpt(tex`${bPre}\sin\left(C - \arctan x\right)`)] : []),
-      ...(b !== 1 ? [yOpt(tex`\sin\left(C - ${atan}\right)`)] : []),
-      yOpt(tex`${bPre}\sin C - ${atan}`),
-      yOpt(tex`${bPre}\arcsin\left(C - ${atan}\right)`),
+      rel(rat(1, a), rat(-1, b), -b),
+      rel(rat(1, a), rat(1, b), b),
+      rel(a, b, -b),
+      rel(rat(1, a), rat(-1, b), b),
+      rel(1, 1, -b),
+      rel(rat(-1, a), rat(1, b), -b),
+    ],
+    solution,
+  };
+}
+
+function separableInverseTrig(rng: Rng): McqDraft {
+  // dx/(a² + x²) + σ·dy/√(b² - y²) = 0 ⇒ y = b·sin(C - σ·(1/a)arctan(x/a)).
+  const a = rng.int(1, 5);
+  const b = rng.int(1, 5);
+  const s = rng.sign();
+  const atan = a === 1 ? tex`\arctan x` : tex`\dfrac{1}{${a}}\arctan\dfrac{x}{${a}}`;
+  const bPre = b === 1 ? "" : String(b);
+  const asin = b === 1 ? tex`\arcsin y` : tex`\arcsin\dfrac{y}{${b}}`;
+  const op = s > 0 ? "-" : "+";
+  const wrongOp = s > 0 ? "+" : "-";
+  const stem = `Phương trình vi phân ${m(tex`\dfrac{${DX}}{${a * a} + x^2} ${s > 0 ? "+" : "-"} \dfrac{${DY}}{\sqrt{${b * b} - y^2}} = 0`)} có nghiệm tổng quát là`;
+  const solution = [
+    `Tích phân từng số hạng: ${m(tex`\displaystyle\int \dfrac{${DX}}{${a * a} + x^2} = ${atan}`)} và ${m(tex`\displaystyle\int \dfrac{${DY}}{\sqrt{${b * b} - y^2}} = ${asin}`)}.`,
+    `Tích phân tổng quát: ${m(tex`${atan} ${s > 0 ? "+" : "-"} ${asin} = C`)}, tức ${m(tex`${asin} = C ${op} ${atan}`)}${s > 0 ? "" : ` (đổi tên hằng số ${m("-C")} thành ${m("C")})`}.`,
+    `Vậy ${yOpt(tex`${bPre}\sin\left(C ${op} ${atan}\right)`)} (hằng số ${m("C")} nằm TRONG hàm sin).`,
+  ].join("\n\n");
+  return {
+    stem,
+    correct: yOpt(tex`${bPre}\sin\left(C ${op} ${atan}\right)`),
+    distractors: [
+      yOpt(tex`C ${op} ${bPre}\sin\left(${atan}\right)`),
+      yOpt(tex`${bPre}\sin\left(C ${wrongOp} ${atan}\right)`),
+      ...(a !== 1 ? [yOpt(tex`${bPre}\sin\left(C ${op} \arctan x\right)`)] : []),
+      ...(b !== 1 ? [yOpt(tex`\sin\left(C ${op} ${atan}\right)`)] : []),
+      yOpt(tex`${bPre}\sin C ${op} ${atan}`),
+      yOpt(tex`${bPre}\arcsin\left(C ${op} ${atan}\right)`),
     ],
     solution,
   };
@@ -134,8 +182,8 @@ function homogeneousOde(rng: Rng): McqDraft {
   const variant = rng.pick(["linear", "sqrt", "sine"] as const);
 
   if (variant === "linear") {
-    const a = rng.nonZero(-3, 3);
-    const y0 = rng.nonZero(-4, 4);
+    const a = rng.nonZero(-5, 5);
+    const y0 = rng.nonZero(-6, 6);
     const inner = (lnCoef: number, c: string | number, cBody = "") =>
       formatTerms([{ coef: lnCoef, body: tex`\ln x` }, typeof c === "number" ? { coef: c, body: cBody } : { coef: 1, body: c }]);
     const stem = `Phương trình vi phân ${m(`xy' = ${formatTerms([{ coef: 1, body: "y" }, { coef: a, body: "x" }])}`)} với điều kiện ${m(`y(1) = ${y0}`)} có nghiệm là`;
@@ -160,7 +208,7 @@ function homogeneousOde(rng: Rng): McqDraft {
   }
 
   if (variant === "sqrt") {
-    const a = rng.int(1, 3);
+    const a = rng.int(1, 6);
     const S = tex`\sqrt{\dfrac{y}{x}}`;
     const stem = `Phương trình vi phân ${m(tex`xy' = 2y - ${formatTerm(a, tex`\sqrt{xy}`)}`)} có nghiệm tổng quát là`;
     const solution = [
@@ -182,7 +230,7 @@ function homogeneousOde(rng: Rng): McqDraft {
     };
   }
 
-  const k = rng.int(1, 3);
+  const k = rng.int(1, 5);
   const xk = monomial("x", k);
   const stem = `Phương trình vi phân ${m(tex`xy' = y + ${formatTerm(k, "x")}\sin\dfrac{y}{x}`)} với điều kiện ${m(tex`y(1) = \dfrac{\pi}{2}`)} có nghiệm là`;
   const solution = [

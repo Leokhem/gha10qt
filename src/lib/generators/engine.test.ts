@@ -75,7 +75,15 @@ describe("assembleExam — engine generator (Giải tích)", () => {
       generated.map((g) => g.question.id),
       sections[0].questionIds,
     );
-    // Thứ tự câu đúng thứ tự ma trận (Chương 1 → 4).
+    // Đủ đúng ma trận đề (Chương 1 → 4), nhưng thứ tự là Dễ → Khó, trộn chương.
+    const expected = GIAI_TICH_SUITE.plans.mcq!.flatMap((p) => Array(p.count).fill(p.generator.id));
+    assert.deepEqual(generated.map((g) => g.generatorId).sort(), expected.sort());
+    const levels = generated.map((g) => g.question.difficulty ?? 2);
+    assert.deepEqual(levels, [...levels].sort((a, b) => a - b), "độ khó phải không giảm");
+  });
+
+  it('ordering "plan" giữ đúng thứ tự ma trận (gỡ lỗi)', () => {
+    const { generated } = assembleExam(options(42, { ordering: "plan" }));
     const expectedOrder = GIAI_TICH_SUITE.plans.mcq!.flatMap((p) => Array(p.count).fill(p.generator.id));
     assert.deepEqual(
       generated.map((g) => g.generatorId),
@@ -142,7 +150,8 @@ describe("assembleExam — thử lại, slot, hybrid, bank", () => {
       parts: [{ key: "I", title: "TN", type: "mcq", count: 3, scoring: { kind: "per_question", points: 1 } }],
     };
     assembleExam(options(5, { blueprint, suite: suiteOf([g, 3]) }));
-    assert.deepEqual(slots, [0, 1, 2]);
+    // Có thể có lần gọi lại (trùng stem) — slot của mỗi câu vẫn là 0, 1, 2 theo thứ tự.
+    assert.deepEqual([...new Set(slots)], [0, 1, 2]);
   });
 
   it("hybrid: sinh theo ma trận rồi bù phần thiếu từ ngân hàng", () => {
@@ -164,6 +173,7 @@ describe("assembleExam — thử lại, slot, hybrid, bank", () => {
     assert.equal(generated.length, 3);
     assert.equal(sections[0].questionIds.length, 4);
     assert.deepEqual(sections[0].questionIds.slice(0, 3), generated.map((g) => g.question.id));
+    assert.deepEqual(new Set(sections[0].questionIds.slice(0, 3)).size, 3);
     assert.equal(sections[0].questionIds[3], bankPool[0].id);
     assert.deepEqual(sections[1].questionIds, [bankPool[2].id]);
   });
