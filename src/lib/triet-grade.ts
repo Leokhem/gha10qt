@@ -13,6 +13,7 @@
 import { z } from "zod";
 import { getGradingProvider, AiProviderError, type GradingProvider } from "./ai";
 import { buildGradeRequest, getProblemById, trietGradeResultSchema } from "./triet-data";
+import { countWords } from "./triet-essay";
 import { TRIET_SYSTEM_PROMPT } from "./triet-grade-prompt";
 import {
   TRIET_ANTI_CHEAT_FLAGS,
@@ -151,10 +152,8 @@ export function resolveGradeTarget(problemId: string, statement: string): TrietG
 // Tính điểm
 // ===========================================================================
 
-/** Số từ, tách theo khoảng trắng (đặc tả mục 2). */
-export function countWords(text: string): number {
-  return text.split(/\s+/).filter(Boolean).length;
-}
+/** Số từ — dùng chung với giao diện (xem `./triet-essay`). */
+export { countWords };
 
 /** `Math.round(((total_percent / 100) * 8) * 4) / 4` */
 export function toScale8(totalPercent: number): number {

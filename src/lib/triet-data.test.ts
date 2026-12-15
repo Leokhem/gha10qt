@@ -18,7 +18,13 @@ import {
   trietFlashcardsFileSchema,
   trietGradeResultSchema,
 } from "./triet-data";
-import { EMPTY_TRIET_PROGRESS, parseTrietProgress, summarizeTrietProgress } from "./triet-progress";
+import {
+  EMPTY_TRIET_PROGRESS,
+  isEssayPassed,
+  parseTrietProgress,
+  recentEssayAttempts,
+  summarizeTrietProgress,
+} from "./triet-progress";
 
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
@@ -149,14 +155,61 @@ describe("triet-progress", () => {
     const s = summarizeTrietProgress(p, { concepts: 13, keyTerms: 14, cloze: 45, diagrams: 8, essays: 9 });
     assert.deepEqual([s.concepts.done, s.concepts.total], [4, 72]);
     assert.deepEqual([s.diagrams.done, s.diagrams.total], [2, 8]);
-    assert.deepEqual([s.essays.done, s.essays.total], [2, 9]);
+    // vd-10: 6/8 = 75% ≥ 70% → hoàn thành; vd-01: 4.5/8 = 56.25% → chưa.
+    assert.deepEqual([s.essays.done, s.essays.total], [1, 9]);
+    assert.equal(s.essaysAttempted, 2);
+    assert.equal(p.essays["vd-01"].best_percent, 56.25);
+    assert.deepEqual(p.essays["vd-01"].recent, []);
     assert.equal(s.averageBestScore, 5.25);
-    assert.ok(Math.abs(s.overall - (4 / 72 + 2 / 8 + 2 / 9) / 3) < 1e-12);
+    assert.ok(Math.abs(s.overall - (4 / 72 + 2 / 8 + 1 / 9) / 3) < 1e-12);
   });
 
   it("dữ liệu v1 cũ chưa có key_terms_mastered vẫn đọc được", () => {
     const p = parseTrietProgress(JSON.stringify({ version: 1, concepts_mastered: ["p1-kn-01"] }));
     assert.deepEqual(p.key_terms_mastered, []);
     assert.deepEqual(p.concepts_mastered, ["p1-kn-01"]);
+  });
+});
+
+describe("triet-progress: lịch sử chấm Phần 2", () => {
+  it("đọc best_percent, lọc lần chấm hỏng và gộp lịch sử mới nhất trước", () => {
+    const p = parseTrietProgress(
+      JSON.stringify({
+        version: 1,
+        essays: {
+          "vd-03": {
+            attempts: 2,
+            best_score: 5.75,
+            best_percent: 72,
+            last_attempt_at: "2026-12-03T00:00:00Z",
+            recent: [
+              { at: "2026-12-03T00:00:00Z", percent: 72, score: 5.75, anti_cheat_flag: "none", prompt_index: 2 },
+              { at: "bad", percent: "x" },
+              { at: "2026-12-01T00:00:00Z", percent: 8, score: 0.75, anti_cheat_flag: "lạ", prompt_index: -1 },
+            ],
+          },
+          "vd-05": {
+            attempts: 1,
+            best_score: 4,
+            last_attempt_at: "2026-12-02T00:00:00Z",
+            recent: [{ at: "2026-12-02T00:00:00Z", percent: 50, score: 4, anti_cheat_flag: "none", prompt_index: 0 }],
+          },
+        },
+      }),
+    );
+    assert.equal(p.essays["vd-03"].recent.length, 2);
+    assert.equal(p.essays["vd-03"].recent[1].anti_cheat_flag, "none");
+    assert.equal(p.essays["vd-03"].recent[1].prompt_index, 0);
+    assert.equal(isEssayPassed(p.essays["vd-03"]), true);
+    assert.equal(isEssayPassed(p.essays["vd-05"]), false);
+    assert.equal(isEssayPassed(undefined), false);
+    assert.deepEqual(
+      recentEssayAttempts(p).map((a) => [a.problemId, a.at]),
+      [
+        ["vd-03", "2026-12-03T00:00:00Z"],
+        ["vd-05", "2026-12-02T00:00:00Z"],
+        ["vd-03", "2026-12-01T00:00:00Z"],
+      ],
+    );
   });
 });

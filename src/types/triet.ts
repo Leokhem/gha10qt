@@ -257,13 +257,39 @@ export const TRIET_GRADING = {
 /** Khóa localStorage lưu tiến độ ôn Triết. */
 export const TRIET_PROGRESS_STORAGE_KEY = "triet:progress:v1";
 
+/** Một lần chấm bài Phần 2 (lưu gọn để hiện lịch sử). */
+export interface TrietEssayAttempt {
+  /** ISO 8601. */
+  at: string;
+  /** `total_percent` (0–100). */
+  percent: number;
+  /** `score_scale_8`. */
+  score: number;
+  anti_cheat_flag: TrietAntiCheatFlag;
+  /** Vị trí luận điểm trong `sample_prompts` (bắt đầu từ 0). */
+  prompt_index: number;
+}
+
+/** Ngưỡng `total_percent` để coi một vấn đề là đã "hoàn thành". */
+export const TRIET_ESSAY_PASS_PERCENT = 70;
+
+/** Số lần chấm gần nhất giữ lại cho mỗi vấn đề. */
+export const TRIET_ESSAY_RECENT_LIMIT = 5;
+
 /** Lần chấm tốt nhất của một vấn đề Phần 2. */
 export interface TrietEssayProgress {
   attempts: number;
   /** Điểm cao nhất trên thang 8. */
   best_score: number;
+  /**
+   * `total_percent` cao nhất (0–100). Dữ liệu cũ thiếu trường này → suy ra từ
+   * `best_score / 8`.
+   */
+  best_percent: number;
   /** ISO 8601. */
   last_attempt_at: string;
+  /** Các lần chấm gần nhất, mới nhất trước (tối đa {@link TRIET_ESSAY_RECENT_LIMIT}). */
+  recent: TrietEssayAttempt[];
 }
 
 /** Dữ liệu tiến độ lưu trong localStorage (phiên bản 1). */

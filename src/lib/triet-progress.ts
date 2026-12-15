@@ -6,9 +6,16 @@
  * kiểm thử được ngoài trình duyệt.
  */
 import {
+  TRIET_ANTI_CHEAT_FLAGS,
+  TRIET_ESSAY_PASS_PERCENT,
+  TRIET_ESSAY_RECENT_LIMIT,
+  TRIET_GRADING,
   TRIET_PROGRESS_STORAGE_KEY,
+  type TrietAntiCheatFlag,
   type TrietCardCategory,
+  type TrietEssayAttempt,
   type TrietEssayProgress,
+  type TrietGradeResult,
   type TrietProgress,
 } from "@/types/triet";
 
@@ -34,13 +41,46 @@ export const EMPTY_TRIET_PROGRESS: TrietProgress = Object.freeze({
 const stringArray = (v: unknown): string[] =>
   Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === "string"))] : [];
 
+const isFiniteNumber = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+
+function essayAttempt(v: unknown): TrietEssayAttempt | null {
+  if (!v || typeof v !== "object") return null;
+  const a = v as Record<string, unknown>;
+  if (typeof a.at !== "string" || !isFiniteNumber(a.percent) || !isFiniteNumber(a.score)) return null;
+  const flag = TRIET_ANTI_CHEAT_FLAGS.includes(a.anti_cheat_flag as TrietAntiCheatFlag)
+    ? (a.anti_cheat_flag as TrietAntiCheatFlag)
+    : "none";
+  const promptIndex = isFiniteNumber(a.prompt_index) && a.prompt_index >= 0 ? Math.floor(a.prompt_index) : 0;
+  return { at: a.at, percent: a.percent, score: a.score, anti_cheat_flag: flag, prompt_index: promptIndex };
+}
+
+/** `best_score` thang 8 → phần trăm (cho dữ liệu cũ chưa có `best_percent`). */
+const scoreToPercent = (score: number) => (score / TRIET_GRADING.maxScore) * 100;
+
 function essayEntry(v: unknown): TrietEssayProgress | null {
   if (!v || typeof v !== "object") return null;
   const e = v as Record<string, unknown>;
   if (typeof e.attempts !== "number" || typeof e.best_score !== "number" || typeof e.last_attempt_at !== "string") {
     return null;
   }
-  return { attempts: e.attempts, best_score: e.best_score, last_attempt_at: e.last_attempt_at };
+  const recent = Array.isArray(e.recent)
+    ? e.recent
+        .map(essayAttempt)
+        .filter((a): a is TrietEssayAttempt => a !== null)
+        .slice(0, TRIET_ESSAY_RECENT_LIMIT)
+    : [];
+  return {
+    attempts: e.attempts,
+    best_score: e.best_score,
+    best_percent: isFiniteNumber(e.best_percent) ? e.best_percent : scoreToPercent(e.best_score),
+    last_attempt_at: e.last_attempt_at,
+    recent,
+  };
+}
+
+/** Vấn đề đã "hoàn thành" khi lần chấm tốt nhất đạt ≥ 70%. */
+export function isEssayPassed(entry: TrietEssayProgress | undefined): boolean {
+  return !!entry && entry.attempts > 0 && entry.best_percent >= TRIET_ESSAY_PASS_PERCENT;
 }
 
 /** Đọc chuỗi JSON đã lưu; dữ liệu hỏng / sai phiên bản → tiến độ rỗng. */
@@ -84,8 +124,10 @@ export interface TrietProgressSummary {
   concepts: TrietSectionProgress;
   /** Tab 2: sơ đồ đã thuộc. */
   diagrams: TrietSectionProgress;
-  /** Tab 3: vấn đề đã viết và được chấm ít nhất 1 lần. */
+  /** Tab 3: vấn đề đã đạt ≥ 70% ở lần chấm tốt nhất (sẵn sàng đi thi). */
   essays: TrietSectionProgress;
+  /** Số vấn đề đã viết và được chấm ít nhất 1 lần. */
+  essaysAttempted: number;
   /** Trung bình 3 tab (mỗi tab nặng như nhau), 0–1. */
   overall: number;
   /** Điểm Phần 2 cao nhất trung bình trên các vấn đề đã viết (thang 8), `null` nếu chưa viết. */
@@ -105,7 +147,7 @@ export function summarizeTrietProgress(p: TrietProgress, totals: TrietProgressTo
   );
   const diagrams = section(p.diagrams_mastered.length, totals.diagrams);
   const essayEntries = Object.values(p.essays).filter((e) => e.attempts > 0);
-  const essays = section(essayEntries.length, totals.essays);
+  const essays = section(essayEntries.filter(isEssayPassed).length, totals.essays);
   const averageBestScore = essayEntries.length
     ? essayEntries.reduce((n, e) => n + e.best_score, 0) / essayEntries.length
     : null;
@@ -113,6 +155,7 @@ export function summarizeTrietProgress(p: TrietProgress, totals: TrietProgressTo
     concepts,
     diagrams,
     essays,
+    essaysAttempted: essayEntries.length,
     overall: (concepts.ratio + diagrams.ratio + essays.ratio) / 3,
     averageBestScore,
     updatedAt: p.updated_at,
@@ -196,4 +239,48 @@ export function setTrietProgressMember(list: TrietProgressList, id: string, memb
     ...p,
     [list]: member ? [...p[list], id] : p[list].filter((x) => x !== id),
   }));
+}
+
+// ---------------------------------------------------------------------------
+// Lịch sử chấm Phần 2
+// ---------------------------------------------------------------------------
+
+/** Ghi một lần chấm: tăng số lần, giữ điểm cao nhất và {@link TRIET_ESSAY_RECENT_LIMIT} lần gần nhất. */
+export function recordTrietEssayAttempt(
+  problemId: string,
+  result: Pick<TrietGradeResult, "total_percent" | "score_scale_8" | "anti_cheat_flag">,
+  promptIndex: number,
+  at: string = new Date().toISOString(),
+): void {
+  const attempt: TrietEssayAttempt = {
+    at,
+    percent: result.total_percent,
+    score: result.score_scale_8,
+    anti_cheat_flag: result.anti_cheat_flag,
+    prompt_index: promptIndex,
+  };
+  updateTrietProgress((p) => {
+    const prev = p.essays[problemId];
+    const entry: TrietEssayProgress = {
+      attempts: (prev?.attempts ?? 0) + 1,
+      best_score: Math.max(prev?.best_score ?? 0, attempt.score),
+      best_percent: Math.max(prev?.best_percent ?? 0, attempt.percent),
+      last_attempt_at: at,
+      recent: [attempt, ...(prev?.recent ?? [])].slice(0, TRIET_ESSAY_RECENT_LIMIT),
+    };
+    return { ...p, essays: { ...p.essays, [problemId]: entry } };
+  });
+}
+
+/** Một lần chấm kèm id vấn đề, để gộp lịch sử của mọi vấn đề. */
+export interface TrietEssayHistoryItem extends TrietEssayAttempt {
+  problemId: string;
+}
+
+/** Các lần chấm gần nhất của mọi vấn đề, mới nhất trước. */
+export function recentEssayAttempts(p: TrietProgress, limit = 8): TrietEssayHistoryItem[] {
+  return Object.entries(p.essays)
+    .flatMap(([problemId, e]) => e.recent.map((a) => ({ ...a, problemId })))
+    .sort((a, b) => b.at.localeCompare(a.at))
+    .slice(0, limit);
 }

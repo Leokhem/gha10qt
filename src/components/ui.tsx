@@ -87,6 +87,11 @@ const ICONS = {
   list: "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",
   diagram: "M3 5h6v4H3zM15 3h6v4h-6zM15 10h6v4h-6zM15 17h6v4h-6zM9 7h3v10h3M12 12h3",
   bulb: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z",
+  play: "M7 4.5v15l12-7.5-12-7.5Z",
+  pause: "M8 5v14M16 5v14",
+  send: "M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z",
+  pen: "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z",
+  trash: "M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14",
 } as const;
 
 export type IconName = keyof typeof ICONS;
