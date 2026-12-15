@@ -18,6 +18,7 @@ import { assembleExam, createRng, GeneratorError, getGeneratorSuite, randomSeed 
 import { buildChapterExamPlan, CHAPTER_EXAM_DUPLICATE_RETRIES, supportsChapterExam } from "@/lib/generators/chapter-exam";
 import { gradeAttempt } from "@/lib/grading/grade";
 import { toPublicQuestion, toUnifiedQuestion } from "@/lib/questions/mapper";
+import { buildReportSnapshot, type ReportSnapshot } from "@/lib/questions/report-snapshot";
 import {
   fullFromSnapshot,
   parseAnswerSnapshot,
@@ -450,7 +451,7 @@ export async function listMyAttempts(options: { subjectSlug?: string; limit?: nu
 export type ReportResult = { ok: true; preview?: boolean } | { ok: false; message: string };
 
 export async function reportQuestion(input: QuestionReportInput): Promise<ReportResult> {
-  await getCurrentStudent();
+  const student = await getCurrentStudent();
   if (isPreviewMode()) return { ok: true, preview: true };
 
   const supabase = await createSupabaseServerClient();
@@ -472,17 +473,91 @@ export async function reportQuestion(input: QuestionReportInput): Promise<Report
     }
   }
 
+  // Chụp câu hỏi TRƯỚC khi ghi: lỗi dựng snapshot không được làm mất báo lỗi.
+  let snapshot: ReportSnapshot | null = null;
+  try {
+    snapshot = await captureReportSnapshot(student.userId, input, attemptId, generated?.generator ?? null);
+  } catch (error) {
+    console.error("[reportQuestion] không dựng được snapshot:", error);
+  }
+
+  // INSERT bằng client theo phiên: policy RLS kiểm tra câu hỏi thuộc bài thi của mình.
   const common = { attempt_id: attemptId, reason: input.reason, message: input.message };
-  const { error } = await supabase
+  const { data: inserted, error } = await supabase
     .from("question_reports")
     .insert(
       generated
         ? { ...common, generated_question_id: generated.id, generator_id: generated.generator }
         : { ...common, question_id: input.questionId },
-    );
-  if (!error) return { ok: true };
-  if (error.code === "23505") {
-    return { ok: false, message: "Bạn đã báo lỗi câu này rồi, giảng viên đang xem xét." };
+    )
+    .select("id")
+    .single();
+  if (error) {
+    if (error.code === "23505") {
+      return { ok: false, message: "Bạn đã báo lỗi câu này rồi, giảng viên đang xem xét." };
+    }
+    return { ok: false, message: "Không gửi được báo lỗi. Vui lòng thử lại." };
   }
-  return { ok: false, message: "Không gửi được báo lỗi. Vui lòng thử lại." };
+
+  // Snapshot chứa đáp án đúng → sinh viên không có quyền ghi/đọc cột này; ghi bằng service_role.
+  if (snapshot) {
+    const { error: snapError } = await createSupabaseAdminClient()
+      .from("question_reports")
+      .update({ question_snapshot: snapshot as unknown as Json })
+      .eq("id", inserted.id);
+    if (snapError) console.error("[reportQuestion] không lưu được snapshot:", snapError.message);
+  }
+  return { ok: true };
+}
+
+/**
+ * Dựng ảnh chụp câu hỏi cho báo lỗi bằng service_role (cần đáp án đúng). Chỉ đọc
+ * lượt thi của chính `userId`. Đáp án sinh viên: bài đã nộp → bản đã lưu (chính thức);
+ * đang làm → bản trên màn hình (có thể chưa kịp tự lưu), thiếu thì lấy bản đã lưu.
+ */
+async function captureReportSnapshot(
+  userId: string,
+  input: QuestionReportInput,
+  attemptId: string | null,
+  generatorId: string | null,
+): Promise<ReportSnapshot | null> {
+  if (!attemptId) return null;
+  const admin = createSupabaseAdminClient();
+  const { data: attempt, error } = await admin
+    .from("exam_attempts")
+    .select("status, sections, question_ids, answers, question_snapshot, answer_snapshot, subject:subjects(slug, name)")
+    .eq("id", attemptId)
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!attempt || !attempt.question_ids.includes(input.questionId)) return null;
+
+  const subject = subjectOf(attempt.subject);
+  const entries = parseQuestionSnapshot(attempt.question_snapshot).filter((e) => e.id === input.questionId);
+  let question: UnifiedQuestion | undefined;
+  if (entries.length > 0) {
+    question = fullFromSnapshot(entries, parseAnswerSnapshot(attempt.answer_snapshot), subject.slug)[0];
+  } else {
+    const { data: row, error: qError } = await admin
+      .from("questions")
+      .select("id, type, content, answer_key, solution, topic, difficulty, tags")
+      .eq("id", input.questionId)
+      .maybeSingle();
+    if (qError) throw new Error(qError.message);
+    if (row) question = toUnifiedQuestion(row, subject.slug);
+  }
+  if (!question) return null;
+
+  const stored = answerSheetSchema.safeParse(attempt.answers);
+  const saved = stored.success ? stored.data[input.questionId] : undefined;
+  const useClient = attempt.status === "in_progress" && input.response != null;
+  const sections = examSectionsSchema.safeParse(attempt.sections);
+
+  return buildReportSnapshot({
+    question,
+    subject,
+    generatorId,
+    sections: sections.success ? sections.data : [],
+    response: useClient ? { value: input.response, from: "client" } : { value: saved, from: "saved" },
+  });
 }

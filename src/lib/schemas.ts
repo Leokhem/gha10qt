@@ -290,13 +290,36 @@ export const REPORT_REASONS = [
 ] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
 
+export const REPORT_REASON_LABEL: Record<ReportReason, string> = {
+  wrong_answer: "Đáp án / đáp số có vẻ sai",
+  wrong_statement: "Đề bài sai hoặc thiếu dữ kiện",
+  typo: "Lỗi chính tả, câu chữ",
+  latex: "Công thức hiển thị lỗi",
+  unclear: "Đề mơ hồ, khó hiểu",
+  other: "Lý do khác",
+};
+
 export const questionReportSchema = z.object({
   questionId: z.uuid(),
   attemptId: z.string().max(64).nullable(),
   reason: z.enum(REPORT_REASONS),
   message: z.string().trim().max(2000),
+  /**
+   * Đáp án sinh viên đang chọn trên màn hình (có thể chưa kịp lưu). Chỉ dùng để
+   * chụp vào snapshot báo lỗi khi bài chưa nộp; bài đã nộp thì lấy bản đã lưu.
+   */
+  response: questionResponseSchema.nullish(),
 });
 export type QuestionReportInput = z.infer<typeof questionReportSchema>;
+
+export const REPORT_STATUSES = ["pending", "reviewing", "resolved", "rejected"] as const;
+export type ReportStatus = (typeof REPORT_STATUSES)[number];
+
+/** Admin đổi trạng thái báo lỗi. */
+export const reportStatusUpdateSchema = z.object({
+  reportId: z.uuid(),
+  status: z.enum(REPORT_STATUSES),
+});
 
 export const activationSchema = z.object({
   email: z

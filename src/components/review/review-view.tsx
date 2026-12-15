@@ -221,7 +221,7 @@ export function ReviewView({ data }: { data: ReviewData }) {
                       <span className="font-normal text-ink-soft">/{formatScore(r.maxPoints)} đ</span>
                     </span>
                     <div className="ml-auto">
-                      <ReportButton questionId={question.id} attemptId={data.attemptId} label={label} />
+                      <ReportButton questionId={question.id} attemptId={data.attemptId} label={label} response={response} />
                     </div>
                   </header>
 

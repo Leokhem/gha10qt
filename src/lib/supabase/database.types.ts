@@ -200,8 +200,10 @@ export type Database = {
           user_id: string;
           reason: string;
           message: string;
-          status: "open" | "reviewing" | "resolved" | "rejected";
+          status: "pending" | "reviewing" | "resolved" | "rejected";
           admin_note: string | null;
+          /** Ảnh chụp câu hỏi lúc báo lỗi (chứa đáp án đúng — chỉ service_role). */
+          question_snapshot: Json | null;
           created_at: string;
           resolved_at: string | null;
         };
@@ -214,8 +216,9 @@ export type Database = {
           user_id?: string;
           reason: string;
           message?: string;
-          status?: "open" | "reviewing" | "resolved" | "rejected";
+          status?: "pending" | "reviewing" | "resolved" | "rejected";
           admin_note?: string | null;
+          question_snapshot?: Json | null;
           created_at?: string;
           resolved_at?: string | null;
         };

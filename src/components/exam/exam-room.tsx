@@ -336,7 +336,7 @@ export function ExamRoom({ session, initialRemainingMs }: { session: ExamSession
                   <Icon name="flag" />
                   {isFlagged ? "Đã đánh dấu" : "Đánh dấu"}
                 </button>
-                <ReportButton questionId={question.id} attemptId={attemptId} label={questionLabel} />
+                <ReportButton questionId={question.id} attemptId={attemptId} label={questionLabel} response={response} />
               </div>
             </header>
 
