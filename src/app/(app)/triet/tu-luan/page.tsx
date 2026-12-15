@@ -8,6 +8,7 @@ export default function TrietEssaysPage() {
   const prompts = TRIET_PROBLEMS.reduce((n, p) => n + p.sample_prompts.length, 0);
   return (
     <TabShell
+      wip
       title="Phần 2: Luyện viết 9 vấn đề"
       description="Viết bài luận theo đề mẫu, được chấm theo rubric và nhận góp ý chi tiết từng ý."
       stats={[

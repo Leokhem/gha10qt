@@ -271,6 +271,8 @@ export interface TrietProgress {
   version: 1;
   /** Id thẻ `part1_concept` đã thuộc. */
   concepts_mastered: string[];
+  /** Id thẻ `part2_key_term` đã thuộc (thiếu trong dữ liệu cũ → `[]`). */
+  key_terms_mastered: string[];
   /** Id câu `cloze_bank` đã điền đúng hết. */
   cloze_correct: string[];
   /** Id thẻ `part1_diagram` đã thuộc. */

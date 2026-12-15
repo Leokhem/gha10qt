@@ -7,6 +7,7 @@
  */
 import {
   TRIET_PROGRESS_STORAGE_KEY,
+  type TrietCardCategory,
   type TrietEssayProgress,
   type TrietProgress,
 } from "@/types/triet";
@@ -14,6 +15,7 @@ import {
 /** Mẫu số từng phần (lấy từ `TRIET_TOTALS` ở server rồi truyền xuống). */
 export interface TrietProgressTotals {
   concepts: number;
+  keyTerms: number;
   cloze: number;
   diagrams: number;
   essays: number;
@@ -22,6 +24,7 @@ export interface TrietProgressTotals {
 export const EMPTY_TRIET_PROGRESS: TrietProgress = Object.freeze({
   version: 1,
   concepts_mastered: [],
+  key_terms_mastered: [],
   cloze_correct: [],
   diagrams_mastered: [],
   essays: {},
@@ -61,6 +64,7 @@ export function parseTrietProgress(raw: string | null): TrietProgress {
   return {
     version: 1,
     concepts_mastered: stringArray(d.concepts_mastered),
+    key_terms_mastered: stringArray(d.key_terms_mastered),
     cloze_correct: stringArray(d.cloze_correct),
     diagrams_mastered: stringArray(d.diagrams_mastered),
     essays,
@@ -76,7 +80,7 @@ export interface TrietSectionProgress {
 }
 
 export interface TrietProgressSummary {
-  /** Tab 1: thẻ khái niệm đã thuộc + câu điền từ đã đúng. */
+  /** Tab 1: thẻ khái niệm + thuật ngữ đã thuộc + câu điền từ đã đúng. */
   concepts: TrietSectionProgress;
   /** Tab 2: sơ đồ đã thuộc. */
   diagrams: TrietSectionProgress;
@@ -95,7 +99,10 @@ function section(done: number, total: number): TrietSectionProgress {
 }
 
 export function summarizeTrietProgress(p: TrietProgress, totals: TrietProgressTotals): TrietProgressSummary {
-  const concepts = section(p.concepts_mastered.length + p.cloze_correct.length, totals.concepts + totals.cloze);
+  const concepts = section(
+    p.concepts_mastered.length + p.key_terms_mastered.length + p.cloze_correct.length,
+    totals.concepts + totals.keyTerms + totals.cloze,
+  );
   const diagrams = section(p.diagrams_mastered.length, totals.diagrams);
   const essayEntries = Object.values(p.essays).filter((e) => e.attempts > 0);
   const essays = section(essayEntries.length, totals.essays);
@@ -166,4 +173,27 @@ export function updateTrietProgress(update: (current: TrietProgress) => TrietPro
     return;
   }
   window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+// ---------------------------------------------------------------------------
+// Danh sách "đã thuộc / đã đúng"
+// ---------------------------------------------------------------------------
+
+export type TrietProgressList = "concepts_mastered" | "key_terms_mastered" | "diagrams_mastered" | "cloze_correct";
+
+/** Danh sách lưu trạng thái "Đã thuộc" của một loại thẻ. */
+export const MASTERY_LIST: Readonly<Record<TrietCardCategory, TrietProgressList>> = {
+  part1_concept: "concepts_mastered",
+  part2_key_term: "key_terms_mastered",
+  part1_diagram: "diagrams_mastered",
+};
+
+/** Thêm / bỏ `id` khỏi một danh sách tiến độ (không đổi gì nếu đã đúng trạng thái). */
+export function setTrietProgressMember(list: TrietProgressList, id: string, member: boolean): void {
+  const current = getTrietProgressSnapshot()[list];
+  if (current.includes(id) === member) return;
+  updateTrietProgress((p) => ({
+    ...p,
+    [list]: member ? [...p[list], id] : p[list].filter((x) => x !== id),
+  }));
 }

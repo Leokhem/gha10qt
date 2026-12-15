@@ -40,7 +40,7 @@ describe("triet-data: nạp dữ liệu", () => {
     assert.equal(TRIET_KEY_TERM_CARDS.length, 14);
     assert.equal(TRIET_CARDS.length, 35);
     assert.equal(TRIET_CLOZE_BANK.length, 45);
-    assert.deepEqual(TRIET_TOTALS, { concepts: 13, cloze: 45, diagrams: 8, essays: 9 });
+    assert.deepEqual(TRIET_TOTALS, { concepts: 13, keyTerms: 14, cloze: 45, diagrams: 8, essays: 9 });
     assert.ok(TRIET_DIAGRAM_CARDS.every((c) => c.mermaid_code.startsWith("flowchart")));
     assert.ok(getClozeBySourceCard("p1-kn-01").length > 0);
   });
@@ -135,6 +135,7 @@ describe("triet-progress", () => {
       JSON.stringify({
         version: 1,
         concepts_mastered: ["p1-kn-01", "p1-kn-01", 3],
+        key_terms_mastered: ["p2-kt-01"],
         cloze_correct: ["clz-01", "clz-02"],
         diagrams_mastered: ["p1-sd-01", "p1-sd-02"],
         essays: {
@@ -145,11 +146,17 @@ describe("triet-progress", () => {
         updated_at: "2026-12-02T00:00:00Z",
       }),
     );
-    const s = summarizeTrietProgress(p, { concepts: 13, cloze: 45, diagrams: 8, essays: 9 });
-    assert.deepEqual([s.concepts.done, s.concepts.total], [3, 58]);
+    const s = summarizeTrietProgress(p, { concepts: 13, keyTerms: 14, cloze: 45, diagrams: 8, essays: 9 });
+    assert.deepEqual([s.concepts.done, s.concepts.total], [4, 72]);
     assert.deepEqual([s.diagrams.done, s.diagrams.total], [2, 8]);
     assert.deepEqual([s.essays.done, s.essays.total], [2, 9]);
     assert.equal(s.averageBestScore, 5.25);
-    assert.ok(Math.abs(s.overall - (3 / 58 + 2 / 8 + 2 / 9) / 3) < 1e-12);
+    assert.ok(Math.abs(s.overall - (4 / 72 + 2 / 8 + 2 / 9) / 3) < 1e-12);
+  });
+
+  it("dữ liệu v1 cũ chưa có key_terms_mastered vẫn đọc được", () => {
+    const p = parseTrietProgress(JSON.stringify({ version: 1, concepts_mastered: ["p1-kn-01"] }));
+    assert.deepEqual(p.key_terms_mastered, []);
+    assert.deepEqual(p.concepts_mastered, ["p1-kn-01"]);
   });
 });

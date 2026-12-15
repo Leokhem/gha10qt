@@ -8,17 +8,20 @@ export interface TabStat {
 
 /**
  * Khung chung của nội dung một tab /triet: tiêu đề, mô tả, các con số chính và
- * vùng nội dung. Logic chi tiết của từng tab sẽ thay vùng `children`.
+ * vùng nội dung.
  */
 export function TabShell({
   title,
   description,
   stats,
+  wip = false,
   children,
 }: {
   title: string;
   description: string;
   stats: TabStat[];
+  /** Hiện nhãn "Đang xây dựng". */
+  wip?: boolean;
   children?: ReactNode;
 }) {
   return (
@@ -27,7 +30,7 @@ export function TabShell({
         <div className="max-w-2xl">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-lg font-bold text-ink">{title}</h2>
-            <Badge tone="warning">Đang xây dựng</Badge>
+            {wip && <Badge tone="warning">Đang xây dựng</Badge>}
           </div>
           <p className="mt-1 text-sm text-ink-soft">{description}</p>
         </div>

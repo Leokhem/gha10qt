@@ -325,6 +325,7 @@ export const TRIET_CLOZE_BANK: readonly TrietClozeBankItem[] = flashcards.cloze_
 /** Mẫu số để tính tiến độ ôn tập của từng tab. */
 export const TRIET_TOTALS = {
   concepts: TRIET_CONCEPT_CARDS.length,
+  keyTerms: TRIET_KEY_TERM_CARDS.length,
   cloze: TRIET_CLOZE_BANK.length,
   diagrams: TRIET_DIAGRAM_CARDS.length,
   essays: TRIET_PROBLEMS.length,
