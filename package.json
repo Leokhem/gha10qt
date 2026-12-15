@@ -9,7 +9,8 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "tsx --test src/**/*.test.ts",
-    "db:seed:generate": "tsx --conditions=react-server scripts/generate-seed.ts"
+    "db:seed:generate": "tsx --conditions=react-server scripts/generate-seed.ts",
+    "test:triet-grade": "tsx scripts/test-triet-grader.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
