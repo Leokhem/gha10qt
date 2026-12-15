@@ -8,6 +8,8 @@ import { getCurrentStudent } from "@/lib/data/auth";
 import { listMyAttempts } from "@/lib/data/exams";
 import { getSubjects } from "@/lib/data/subjects";
 import { formatDateTime, formatScore } from "@/lib/exam/format";
+import { TRIET_HREF, TRIET_SLUG, type DedicatedSubjectRoute } from "@/lib/subject-routes";
+import { TRIET_META, TRIET_TOTALS } from "@/lib/triet-data";
 import { SubjectBrowser } from "./subject-browser";
 
 export const metadata: Metadata = { title: "Dashboard" };
@@ -96,5 +98,18 @@ async function RecentAttempts() {
 async function Subjects() {
   await connection();
   const subjects = await getSubjects();
-  return <SubjectBrowser subjects={subjects} program={{ name: PROGRAM.name, code: PROGRAM.code }} />;
+  const dedicatedRoutes: Record<string, DedicatedSubjectRoute> = {
+    [TRIET_SLUG]: {
+      href: TRIET_HREF,
+      summary: `${TRIET_META.examFormat.duration_minutes} phút · Tự luận`,
+      description: `Thẻ khái niệm, điền từ, ${TRIET_TOTALS.diagrams} sơ đồ tổng quan và luyện viết ${TRIET_TOTALS.essays} vấn đề tự luận.`,
+    },
+  };
+  return (
+    <SubjectBrowser
+      subjects={subjects}
+      program={{ name: PROGRAM.name, code: PROGRAM.code }}
+      dedicatedRoutes={dedicatedRoutes}
+    />
+  );
 }

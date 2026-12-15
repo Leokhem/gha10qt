@@ -1,0 +1,1766 @@
+{
+  "meta": {
+    "course": "Triết học Mác - Lênin (3 tín chỉ)",
+    "lecturer": "TS. Nguyễn Trung Thành",
+    "part1_notes": [
+      "Khái niệm phải trình bày đầy đủ, chính xác theo giáo trình.",
+      "Các phần ý phụ (kết cấu, phân loại, sự đối lập, yếu tố cấu thành, đặc điểm, đối tượng...) nêu tên các ý ngắn gọn, không cần phân tích quá dài.",
+      "Khi vẽ sơ đồ trong bài thi KHÔNG cần đóng khung để tiết kiệm thời gian."
+    ],
+    "counts": {
+      "part1_concept": 13,
+      "part1_diagram": 8,
+      "part2_key_term": 14,
+      "total": 35,
+      "cloze_bank_count": 45
+    }
+  },
+  "cards": [
+    {
+      "id": "p1-kn-01",
+      "category": "part1_concept",
+      "order": 1,
+      "chapter": 1,
+      "front": "Khái niệm “Triết học” và các điều kiện ra đời của triết học",
+      "back": "• Khái niệm “Triết học”: Là hệ thống tri thức lý luận tổng quát, bao quát về toàn bộ tổng thể thế giới (tự nhiên, xã hội, con người), toàn bộ tổng thể các tồn tại (sự vật, hiện tượng) và về vị trí, vai trò của con người trong thế giới.\n• 2 điều kiện cần và đủ ra đời của triết học:\n  1. Điều kiện nhận thức: Năng lực nhận thức, tư duy trừu tượng phát triển đến mức cho phép hình dung thế giới trong tính tổng thể và khái quát qua hệ thống ngôn ngữ.\n  2. Điều kiện xã hội: Chế độ chiếm hữu nô lệ xuất hiện phân công lao động chân tay – lao động trí óc, hình thành nhóm người chuyên suy tư, giải thích thế giới (các triết gia).",
+      "key_terms": [
+        "hệ thống tri thức lý luận tổng quát",
+        "tự nhiên, xã hội, con người",
+        "điều kiện nhận thức",
+        "tư duy trừu tượng",
+        "điều kiện xã hội",
+        "chiếm hữu nô lệ",
+        "phân công lao động"
+      ],
+      "cloze": {
+        "prompt": "Triết học là hệ thống tri thức [___1___] tổng quát, bao quát về toàn bộ tổng thể thế giới (tự nhiên, xã hội, con người)... Triết học ra đời gắn liền với 2 điều kiện cần và đủ là: [___2___] và [___3___] (dưới chế độ [___4___]).",
+        "answers": [
+          "lý luận",
+          "điều kiện nhận thức",
+          "điều kiện xã hội",
+          "chiếm hữu nô lệ"
+        ]
+      },
+      "exam_tip": "Viết đầy đủ, chính xác khái niệm; phần 2 điều kiện nêu rõ tên và ý chính ngắn gọn."
+    },
+    {
+      "id": "p1-kn-02",
+      "category": "part1_concept",
+      "order": 2,
+      "chapter": 1,
+      "front": "Khái niệm “Triết học” và đối tượng nghiên cứu của triết học",
+      "back": "• Khái niệm “Triết học”: Là hệ thống tri thức lý luận tổng quát, bao quát về toàn bộ tổng thể thế giới (tự nhiên, xã hội, con người), toàn bộ tổng thể các tồn tại (sự vật, hiện tượng) và về vị trí, vai trò của con người trong thế giới.\n• Đối tượng nghiên cứu của triết học: Nghiên cứu toàn bộ tổng thể thế giới (tự nhiên, xã hội, con người); toàn bộ tổng thể các mối liên hệ, quan hệ hiện thực của thế giới; toàn bộ các thuộc tính, đặc điểm, quy luật vốn có của bản thân thế giới.\n• Diễn biến đối tượng nghiên cứu qua 4 thời kỳ: Cổ đại (Triết học tự nhiên), Trung đại (Triết học kinh viện), Khai sáng/Cận đại (Triết học phản tư), Hiện đại (Triết học hiện sinh).",
+      "key_terms": [
+        "toàn bộ tổng thể thế giới",
+        "mối liên hệ, quan hệ hiện thực",
+        "thuộc tính, đặc điểm, quy luật",
+        "Cổ đại",
+        "Trung đại",
+        "Khai sáng",
+        "Hiện đại"
+      ],
+      "cloze": {
+        "prompt": "Triết học nghiên cứu toàn bộ tổng thể thế giới, các mối liên hệ hiện thực và các thuộc tính, đặc điểm, [___1___] vốn có của thế giới. Diễn biến qua 4 thời kỳ: [___2___], [___3___], [___4___], Hiện đại.",
+        "answers": [
+          "quy luật",
+          "Cổ đại",
+          "Trung đại",
+          "Khai sáng"
+        ]
+      },
+      "exam_tip": "Theo đúng ảnh mẫu của thầy: ghi đủ khái niệm, đối tượng nghiên cứu và gạch 1 dòng liệt kê 4 thời kỳ diễn biến."
+    },
+    {
+      "id": "p1-kn-03",
+      "category": "part1_concept",
+      "order": 3,
+      "chapter": 1,
+      "front": "Vấn đề cơ bản của triết học và các mặt của nó",
+      "back": "• Vấn đề cơ bản của triết học: Là vấn đề quan hệ giữa tồn tại vật chất và tồn tại tư duy (giữa những hiện tượng vật chất bên ngoài bộ óc người và những hiện tượng tinh thần, tư duy bên trong bộ óc người). Ph. Ăngghen viết: “Vấn đề cơ bản lớn của mọi triết học, nhất là của triết học hiện đại, là vấn đề quan hệ giữa tư duy và tồn tại”.\n• Gồm 2 mặt:\n  1. Mặt bản thể luận: Nguồn gốc của thế giới; Bản chất của thế giới; Khuynh hướng của thế giới.\n  2. Mặt nhận thức luận: Nguồn gốc của nhận thức; Khả năng nhận thức; Giá trị của nhận thức.",
+      "key_terms": [
+        "tồn tại vật chất",
+        "tồn tại tư duy",
+        "Ph. Ăngghen",
+        "mặt bản thể luận",
+        "mặt nhận thức luận",
+        "nguồn gốc",
+        "bản chất",
+        "khuynh hướng",
+        "khả năng",
+        "giá trị"
+      ],
+      "cloze": {
+        "prompt": "Vấn đề cơ bản của triết học là vấn đề quan hệ giữa [___1___] và [___2___]. Nó gồm 2 mặt: [___3___] và [___4___].",
+        "answers": [
+          "tồn tại vật chất",
+          "tồn tại tư duy",
+          "Bản thể luận",
+          "Nhận thức luận"
+        ]
+      },
+      "exam_tip": "Nhớ trích câu của Ph. Ăngghen và liệt kê đủ 3 ý con dưới mỗi mặt."
+    },
+    {
+      "id": "p1-kn-04",
+      "category": "part1_concept",
+      "order": 4,
+      "chapter": 1,
+      "front": "“Phương pháp nghiên cứu của triết học” và sự đối lập giữa 2 phương pháp nghiên cứu của triết học",
+      "back": "• Phương pháp nghiên cứu của triết học: Là cách thức, biện pháp, quy trình, thao tác được triết học sử dụng để nhận thức, nắm bắt toàn bộ tổng thể thế giới, toàn bộ tổng thể các tồn tại (bằng các thao tác tư duy như trực giác và suy luận, phân tích và tổng hợp, quy nạp và diễn dịch, trừu tượng hóa và khái quát hóa...).\n• Sự đối lập giữa 2 phương pháp nghiên cứu:\n  1. Phương pháp siêu hình: Xem xét sự vật cô lập, tách biệt, không liên hệ ràng buộc; đồng nhất tuyệt đối không có mâu thuẫn bên trong; bất biến, tĩnh tại, ngưng trệ (“chỉ thấy cây mà không thấy rừng”).\n  2. Phương pháp biện chứng: Xem xét sự vật trong mối liên hệ, ràng buộc, tác động qua lại; trong sự thống nhất và đấu tranh của các mặt đối lập; trong trạng thái vận động, biến đổi, chuyển hóa không ngừng (tư duy mềm dẻo linh hoạt).",
+      "key_terms": [
+        "cách thức, biện pháp, quy trình, thao tác",
+        "phương pháp siêu hình",
+        "phương pháp biện chứng",
+        "cô lập, bất biến",
+        "liên hệ, mâu thuẫn, vận động"
+      ],
+      "cloze": {
+        "prompt": "Phương pháp nghiên cứu của triết học là cách thức, biện pháp, quy trình, thao tác nhận thức thế giới. Trong lịch sử có 2 phương pháp đối lập: [___1___] (tuyệt đối hóa tính bất biến, cô lập) và [___2___] (xem xét trong mối liên hệ, mâu thuẫn và [___3___]).",
+        "answers": [
+          "Phương pháp siêu hình",
+          "Phương pháp biện chứng",
+          "vận động, biến đổi"
+        ]
+      },
+      "exam_tip": "Khái niệm nêu đầy đủ; phần đối lập chỉ cần đối chiếu ngắn gọn 3 cặp ý (liên hệ, mâu thuẫn, vận động)."
+    },
+    {
+      "id": "p1-kn-05",
+      "category": "part1_concept",
+      "order": 5,
+      "chapter": 2,
+      "front": "Khái niệm “Ý thức” và kết cấu của ý thức",
+      "back": "• Khái niệm “Ý thức”: Là phạm trù triết học dùng để chỉ thực tại chủ quan hay thực tại tư duy tồn tại trong bộ óc người, như một đối lập, tương phản với thực tại khách quan hay thực tại vật chất tồn tại bên ngoài bộ óc người, bên ngoài con người.\n• Kết cấu của ý thức:\n  - Theo chiều ngang: Tri thức, tình cảm, niềm tin, ý chí.\n  - Theo chiều dọc: Tự ý thức, tiềm thức, vô thức.",
+      "key_terms": [
+        "thực tại chủ quan",
+        "thực tại tư duy",
+        "bộ óc người",
+        "tri thức, tình cảm, niềm tin, ý chí",
+        "tự ý thức, tiềm thức, vô thức"
+      ],
+      "cloze": {
+        "prompt": "Ý thức là phạm trù triết học chỉ [___1___] tồn tại trong bộ óc người. Kết cấu theo chiều ngang gồm: [___2___]; theo chiều dọc gồm: [___3___].",
+        "answers": [
+          "thực tại chủ quan",
+          "tri thức, tình cảm, niềm tin, ý chí",
+          "tự ý thức, tiềm thức, vô thức"
+        ]
+      },
+      "exam_tip": "Rất ngắn và dễ ăn trọn 2 điểm — không nhầm lẫn giữa chiều ngang (4 yếu tố) và chiều dọc (3 yếu tố)."
+    },
+    {
+      "id": "p1-kn-06",
+      "category": "part1_concept",
+      "order": 6,
+      "chapter": 2,
+      "front": "Khái niệm “Nguyên lý” và sự phân loại của nguyên lý",
+      "back": "• Khái niệm “Nguyên lý”: Là hệ thống lý luận căn bản của một học thuyết khoa học làm nền tảng cho học thuyết khoa học đó; là hệ thống lý luận phản ánh nhận thức tổng quát về phạm vi, lĩnh vực mà khoa học đó nghiên cứu, được quan niệm như những chân lý chắc chắn, thực hiện chức năng nhận thức, giải thích thế giới và định hướng hoạt động của con người.\n• Phân loại nguyên lý (2 loại):\n  1. Nguyên lý riêng (đặc thù): Của các khoa học cụ thể, chuyên ngành; giá trị giới hạn trong phạm vi khoa học đó.\n  2. Nguyên lý phổ biến (phổ quát): Của triết học; giá trị phổ quát, giải thích toàn bộ tổng thể thế giới.",
+      "key_terms": [
+        "hệ thống lý luận căn bản",
+        "nền tảng",
+        "chân lý chắc chắn",
+        "nguyên lý riêng (đặc thù)",
+        "nguyên lý phổ biến (phổ quát)"
+      ],
+      "cloze": {
+        "prompt": "Nguyên lý là hệ thống lý luận [___1___] làm nền tảng cho học thuyết khoa học, được quan niệm như những [___2___]. Phân loại gồm: [___3___] và [___4___].",
+        "answers": [
+          "căn bản",
+          "chân lý chắc chắn",
+          "Nguyên lý riêng (đặc thù)",
+          "Nguyên lý phổ biến (phổ quát)"
+        ]
+      },
+      "exam_tip": "Phân loại chỉ cần nêu tên 2 loại và 1 câu ngắn phân biệt phạm vi áp dụng."
+    },
+    {
+      "id": "p1-kn-07",
+      "category": "part1_concept",
+      "order": 7,
+      "chapter": 2,
+      "front": "Định nghĩa “Phạm trù” và sự phân loại của phạm trù",
+      "back": "• Định nghĩa “Phạm trù”: Là một khái niệm dùng để phản ánh những thuộc tính, đặc điểm, mối liên hệ căn bản, chung nhất và phổ biến nhất của một lĩnh vực hiện thực (đối với phạm trù khoa học chuyên ngành) hoặc của toàn bộ thế giới (đối với phạm trù triết học).\n• Phân loại phạm trù (2 loại):\n  1. Phạm trù khoa học (chuyên ngành).\n  2. Phạm trù triết học.",
+      "key_terms": [
+        "khái niệm",
+        "thuộc tính, đặc điểm, mối liên hệ căn bản",
+        "chung nhất và phổ biến nhất",
+        "phạm trù khoa học",
+        "phạm trù triết học"
+      ],
+      "cloze": {
+        "prompt": "Phạm trù là một [___1___] dùng để phản ánh những thuộc tính, đặc điểm, mối liên hệ [___2___], chung nhất và phổ biến nhất. Gồm 2 loại: [___3___] và [___4___].",
+        "answers": [
+          "khái niệm",
+          "căn bản",
+          "Phạm trù khoa học",
+          "Phạm trù triết học"
+        ]
+      },
+      "exam_tip": "Chú ý từ khóa cốt lõi: 'một khái niệm' + 'căn bản, chung nhất và phổ biến nhất'."
+    },
+    {
+      "id": "p1-kn-08",
+      "category": "part1_concept",
+      "order": 8,
+      "chapter": 2,
+      "front": "Khái niệm “Quy luật” và đặc điểm của Quy luật",
+      "back": "• Khái niệm “Quy luật”: Là khái niệm triết học dùng để chỉ những mối liên hệ bản chất, tất yếu, phổ biến, ổn định, lặp đi lặp lại giữa các sự vật hiện tượng hoặc giữa các mặt, các thuộc tính, các yếu tố bộ phận, các giai đoạn quá trình của sự vật hiện tượng.\n• 3 đặc điểm của quy luật:\n  1. Tính khách quan.\n  2. Tính phổ biến.\n  3. Tính phong phú, đa dạng.",
+      "key_terms": [
+        "bản chất",
+        "tất yếu",
+        "phổ biến",
+        "ổn định",
+        "lặp đi lặp lại",
+        "tính khách quan",
+        "tính phổ biến",
+        "tính phong phú, đa dạng"
+      ],
+      "cloze": {
+        "prompt": "Quy luật chỉ những mối liên hệ [___1___], [___2___], phổ biến, [___3___], lặp đi lặp lại. Đặc điểm của quy luật gồm: tính khách quan, tính phổ biến và [___4___].",
+        "answers": [
+          "bản chất",
+          "tất yếu",
+          "ổn định",
+          "tính phong phú, đa dạng"
+        ]
+      },
+      "exam_tip": "Thuộc lòng bộ 5 tính từ trong khái niệm: bản chất – tất yếu – phổ biến – ổn định – lặp đi lặp lại."
+    },
+    {
+      "id": "p1-kn-09",
+      "category": "part1_concept",
+      "order": 9,
+      "chapter": 4,
+      "front": "Khái niệm “Nhận thức” và các yếu tố cấu thành của nhận thức",
+      "back": "• Khái niệm “Nhận thức”: Là khái niệm triết học dùng để chỉ hành động trí não của con người nhằm vào thế giới; hành động tìm hiểu, khám phá, nắm bắt và khái quát thế giới của con người nảy sinh trong quá trình tác động qua lại giữa con người với thế giới vật chất bên ngoài.\n• 2 yếu tố cấu thành của nhận thức:\n  1. Chủ thể nhận thức: Cá nhân, nhóm người, cộng đồng người tiến hành nhận thức (gồm khả năng, nhu cầu, ý hướng nhận thức...).\n  2. Khách thể nhận thức: Miền sự vật, hiện tượng được chủ thể xác định để tìm hiểu, khám phá (gồm phạm vi lĩnh vực, thuộc tính đặc điểm, mối liên hệ bản chất, quy luật).",
+      "key_terms": [
+        "hành động trí não",
+        "tìm hiểu, khám phá, nắm bắt, khái quát",
+        "chủ thể nhận thức",
+        "khách thể nhận thức"
+      ],
+      "cloze": {
+        "prompt": "Nhận thức là [___1___] của con người nhằm vào thế giới, nảy sinh trong quá trình tác động qua lại với thế giới vật chất bên ngoài. Gồm 2 yếu tố cấu thành: [___2___] và [___3___].",
+        "answers": [
+          "hành động trí não",
+          "Chủ thể nhận thức",
+          "Khách thể nhận thức"
+        ]
+      },
+      "exam_tip": "Nhớ phân biệt ngắn gọn Chủ thể (con người/cộng đồng) và Khách thể (miền sự vật, hiện tượng được hướng tới)."
+    },
+    {
+      "id": "p1-kn-10",
+      "category": "part1_concept",
+      "order": 10,
+      "chapter": 3,
+      "front": "Khái niệm “Quy luật xã hội” và đặc điểm của quy luật xã hội",
+      "back": "• Khái niệm “Quy luật xã hội”: Là khái niệm triết học dùng để chỉ những mối liên hệ bản chất, tất yếu, phổ biến, ổn định, lặp đi lặp lại giữa các phạm vi, lĩnh vực, các hiện tượng, các quá trình khác nhau của đời sống xã hội.\n• 4 đặc điểm của quy luật xã hội:\n  1. Tính khách quan.\n  2. Tính phổ biến.\n  3. Tính khuynh hướng, xu hướng.\n  4. Tính lịch sử, thời đại.",
+      "key_terms": [
+        "mối liên hệ bản chất, tất yếu, phổ biến, ổn định, lặp đi lặp lại",
+        "đời sống xã hội",
+        "tính khách quan",
+        "tính phổ biến",
+        "tính khuynh hướng, xu hướng",
+        "tính lịch sử, thời đại"
+      ],
+      "cloze": {
+        "prompt": "Quy luật xã hội chỉ mối liên hệ bản chất, tất yếu, phổ biến, ổn định, lặp đi lặp lại trong [___1___]. Gồm 4 đặc điểm: tính khách quan, tính phổ biến, [___2___] và [___3___].",
+        "answers": [
+          "đời sống xã hội",
+          "tính khuynh hướng, xu hướng",
+          "tính lịch sử, thời đại"
+        ]
+      },
+      "exam_tip": "Khác với Quy luật nói chung (3 đặc điểm), Quy luật xã hội có 4 đặc điểm — chú ý 2 ý riêng là 'khuynh hướng, xu hướng' và 'lịch sử, thời đại'."
+    },
+    {
+      "id": "p1-kn-11",
+      "category": "part1_concept",
+      "order": 11,
+      "chapter": 3,
+      "front": "Khái niệm “Tồn tại xã hội”, “Ý thức xã hội” và kết cấu của chúng",
+      "back": "• Tồn tại xã hội: Là phạm trù triết học chỉ toàn bộ đời sống vật chất, toàn bộ những điều kiện sinh hoạt vật chất của xã hội (tổng thể quan hệ giữa con người với tự nhiên và giữa người với người trong sản xuất vật chất).\n  - Kết cấu TTXH: Hoàn cảnh địa lý; Dân cư – Dân số; Phương thức sản xuất (quan trọng nhất).\n• Ý thức xã hội: Là phạm trù triết học chỉ toàn bộ đời sống tinh thần, toàn bộ quá trình sinh hoạt tinh thần của xã hội (tổng thể các quan hệ, giá trị chuẩn mực tinh thần nảy sinh trong sinh hoạt vật chất).\n  - Kết cấu YTXH: Các hình thái YTXH (chính trị, pháp quyền, đạo đức, thẩm mỹ, khoa học, tôn giáo); Ý thức thông thường và ý thức khoa học; Tâm lý xã hội và hệ tư tưởng xã hội.",
+      "key_terms": [
+        "đời sống vật chất",
+        "Hoàn cảnh địa lý",
+        "Dân cư - Dân số",
+        "Phương thức sản xuất",
+        "đời sống tinh thần",
+        "6 hình thái YTXH",
+        "tâm lý xã hội",
+        "hệ tư tưởng xã hội"
+      ],
+      "cloze": {
+        "prompt": "Tồn tại xã hội chỉ toàn bộ [___1___] của xã hội, kết cấu gồm hoàn cảnh địa lý, dân cư - dân số và [___2___] (quan trọng nhất). Ý thức xã hội chỉ toàn bộ [___3___] của xã hội.",
+        "answers": [
+          "đời sống vật chất",
+          "phương thức sản xuất",
+          "đời sống tinh thần"
+        ]
+      },
+      "exam_tip": "Nêu đủ cả 2 khái niệm và liệt kê tên ngắn gọn các thành phần kết cấu, nhớ nhấn mạnh PTSX là quan trọng nhất."
+    },
+    {
+      "id": "p1-kn-12",
+      "category": "part1_concept",
+      "order": 12,
+      "chapter": 3,
+      "front": "Khái niệm “Lực lượng sản xuất”, “Quan hệ sản xuất” và kết cấu của chúng",
+      "back": "• Lực lượng sản xuất: Là phạm trù triết học chỉ toàn bộ các nhân tố vật chất - kỹ thuật và các sức mạnh hiện thực của con người trong quá trình tác động vào giới tự nhiên bên ngoài để sản xuất ra của cải vật chất duy trì đời sống.\n  - Kết cấu LLSX: Tư liệu sản xuất (Tư liệu lao động, Đối tượng lao động) và Con người sản xuất / người lao động (khả năng, nhu cầu, tri thức, kinh nghiệm lao động).\n• Quan hệ sản xuất: Là phạm trù triết học chỉ toàn bộ các quan hệ kinh tế - vật chất hiện thực giữa con người và con người được hình thành, tồn tại trong quá trình sản xuất vật chất.\n  - Kết cấu QHSX (3 mặt): Quan hệ về sở hữu đối với tư liệu sản xuất (quyết định); Quan hệ về tổ chức, quản lý sản xuất; Quan hệ về phân phối sản phẩm lao động.",
+      "key_terms": [
+        "nhân tố vật chất - kỹ thuật",
+        "tư liệu sản xuất",
+        "người lao động",
+        "quan hệ kinh tế - vật chất",
+        "sở hữu TLSX",
+        "tổ chức, quản lý",
+        "phân phối sản phẩm"
+      ],
+      "cloze": {
+        "prompt": "LLSX gồm [___1___] (tư liệu lao động, đối tượng lao động) và [___2___]. QHSX là quan hệ kinh tế - vật chất giữa người với người, gồm 3 mặt: sở hữu TLSX, [___3___] và [___4___].",
+        "answers": [
+          "tư liệu sản xuất",
+          "người lao động",
+          "tổ chức, quản lý sản xuất",
+          "phân phối sản phẩm lao động"
+        ]
+      },
+      "exam_tip": "Chỉ cần liệt kê đủ thành phần kết cấu của cả LLSX và QHSX, không phân tích dài."
+    },
+    {
+      "id": "p1-kn-13",
+      "category": "part1_concept",
+      "order": 13,
+      "chapter": 3,
+      "front": "Khái niệm “Hình thái kinh tế - xã hội” và kết cấu của nó",
+      "back": "• Khái niệm “Hình thái kinh tế - xã hội”: Là một phạm trù của chủ nghĩa duy vật lịch sử dùng để chỉ xã hội ở từng giai đoạn lịch sử nhất định, với một kiểu quan hệ sản xuất đặc trưng cho xã hội đó phù hợp với một trình độ nhất định của lực lượng sản xuất và với một kiến trúc thượng tầng tương ứng được xây dựng trên những quan hệ sản xuất ấy.\n• Kết cấu (cấu trúc) của hình thái KT-XH:\n  - 3 yếu tố cơ bản: Lực lượng sản xuất (nền tảng vật chất); Quan hệ sản xuất / Cơ sở hạ tầng (tiêu chuẩn phân biệt bản chất chế độ xã hội); Kiến trúc thượng tầng (bộ mặt tinh thần).\n  - Các quan hệ xã hội khác: gia đình, dân tộc...",
+      "key_terms": [
+        "từng giai đoạn lịch sử nhất định",
+        "kiểu QHSX đặc trưng",
+        "trình độ nhất định của LLSX",
+        "KTTT tương ứng",
+        "LLSX",
+        "QHSX",
+        "KTTT"
+      ],
+      "cloze": {
+        "prompt": "Hình thái kinh tế - xã hội chỉ xã hội ở từng [___1___], với một kiểu [___2___] đặc trưng phù hợp trình độ nhất định của [___3___] và một [___4___] tương ứng.",
+        "answers": [
+          "giai đoạn lịch sử nhất định",
+          "quan hệ sản xuất",
+          "lực lượng sản xuất",
+          "kiến trúc thượng tầng"
+        ]
+      },
+      "exam_tip": "Ghi chuẩn xác định nghĩa rồi nêu tên 3 yếu tố cơ bản (+ gia đình, dân tộc) ngắn gọn."
+    },
+    {
+      "id": "p1-sd-01",
+      "category": "part1_diagram",
+      "order": 1,
+      "chapter": 1,
+      "front": "Lập tổng quan sơ đồ: Triết học và vai trò của triết học trong đời sống xã hội (Chương 1)",
+      "back": "TRIẾT HỌC VÀ VAI TRÒ CỦA TRIẾT HỌC TRONG ĐỜI SỐNG XÃ HỘI\n├── 1. Triết học\n│   ├── Triết học -> Khái niệm “Triết học”; Điều kiện ra đời của Triết học\n│   ├── Đối tượng nghiên cứu -> Đối tượng nghiên cứu của Triết học; Diễn biến của đối tượng nghiên cứu\n│   └── Phương pháp nghiên cứu -> Phương pháp nghiên cứu; Hai phương pháp nghiên cứu\n├── 2. Vấn đề cơ bản của triết học và các trường phái triết học\n│   ├── Vấn đề cơ bản của triết học\n│   │   ├── Mặt bản thể luận -> Nguồn gốc, Bản chất, Khuynh hướng của thế giới\n│   │   └── Mặt nhận thức luận -> Nguồn gốc, Khả năng, Giá trị của nhận thức\n│   └── Các trường phái triết học\n│       ├── Nhất nguyên luận -> Nhất nguyên luận duy vật; Nhất nguyên luận duy tâm\n│       ├── Đa nguyên luận -> Nhị nguyên luận; Đa nguyên luận\n│       ├── Bất khả tri luận -> Hoài nghi luận; Phê phán luận\n│       └── Khả tri luận -> Khả tri luận duy vật; Khả tri luận duy tâm\n└── 3. Vai trò của triết học trong đời sống xã hội\n    ├── Chức năng nhận thức -> Thế giới quan; Phương pháp luận\n    ├── Chức năng giáo dục -> Giáo dục tri thức; Giáo dục phương pháp\n    └── Chức năng thẩm mỹ -> Giáo dục ý thức thẩm mỹ; Giáo dục lý tưởng thẩm mỹ",
+      "key_terms": [
+        "Triết học",
+        "Vấn đề cơ bản và các trường phái",
+        "Vai trò trong đời sống xã hội",
+        "Chức năng nhận thức",
+        "Chức năng giáo dục",
+        "Chức năng thẩm mỹ"
+      ],
+      "exam_tip": "Lưu ý của thầy: Khi vẽ sơ đồ trong bài thi KHÔNG cần đóng khung để tiết kiệm thời gian, chỉ cần kẻ nhánh/mũi tên rõ ràng theo cấp bậc.",
+      "mermaid_code": "flowchart LR\n  R[\"TRIẾT HỌC VÀ VAI TRÒ CỦA TRIẾT HỌC TRONG ĐỜI SỐNG XÃ HỘI\"]\n  R --> B1[\"1. Triết học\"]\n  R --> B2[\"2. Vấn đề cơ bản của triết học và các trường phái triết học\"]\n  R --> B3[\"3. Vai trò của triết học trong đời sống xã hội\"]\n\n  B1 --> B1_1[\"Triết học\"]\n  B1_1 --> B1_1a[\"Khái niệm “Triết học”\"]\n  B1_1 --> B1_1b[\"Điều kiện ra đời của Triết học\"]\n  B1 --> B1_2[\"Đối tượng nghiên cứu\"]\n  B1_2 --> B1_2a[\"Đối tượng nghiên cứu của Triết học\"]\n  B1_2 --> B1_2b[\"Diễn biến của đối tượng nghiên cứu\"]\n  B1 --> B1_3[\"Phương pháp nghiên cứu\"]\n  B1_3 --> B1_3a[\"Phương pháp nghiên cứu\"]\n  B1_3 --> B1_3b[\"Hai phương pháp nghiên cứu\"]\n\n  B2 --> B2_1[\"Vấn đề cơ bản của triết học\"]\n  B2_1 --> B2_1a[\"Mặt bản thể luận\"]\n  B2_1a --> B2_1a1[\"Nguồn gốc, Bản chất, Khuynh hướng của thế giới\"]\n  B2_1 --> B2_1b[\"Mặt nhận thức luận\"]\n  B2_1b --> B2_1b1[\"Nguồn gốc, Khả năng, Giá trị của nhận thức\"]\n\n  B2 --> B2_2[\"Các trường phái triết học\"]\n  B2_2 --> B2_2a[\"Nhất nguyên luận\"]\n  B2_2a --> B2_2a1[\"Nhất nguyên luận duy vật\"]\n  B2_2a --> B2_2a2[\"Nhất nguyên luận duy tâm\"]\n  B2_2 --> B2_2b[\"Đa nguyên luận\"]\n  B2_2b --> B2_2b1[\"Nhị nguyên luận\"]\n  B2_2b --> B2_2b2[\"Đa nguyên luận\"]\n  B2_2 --> B2_2c[\"Bất khả tri luận\"]\n  B2_2c --> B2_2c1[\"Hoài nghi luận\"]\n  B2_2c --> B2_2c2[\"Phê phán luận\"]\n  B2_2 --> B2_2d[\"Khả tri luận\"]\n  B2_2d --> B2_2d1[\"Khả tri luận duy vật\"]\n  B2_2d --> B2_2d2[\"Khả tri luận duy tâm\"]\n\n  B3 --> B3_1[\"Chức năng nhận thức\"]\n  B3_1 --> B3_1a[\"Thế giới quan\"]\n  B3_1 --> B3_1b[\"Phương pháp luận\"]\n  B3 --> B3_2[\"Chức năng giáo dục\"]\n  B3_2 --> B3_2a[\"Giáo dục tri thức\"]\n  B3_2 --> B3_2b[\"Giáo dục phương pháp\"]\n  B3 --> B3_3[\"Chức năng thẩm mỹ\"]\n  B3_3 --> B3_3a[\"Giáo dục ý thức thẩm mỹ\"]\n  B3_3 --> B3_3b[\"Giáo dục lý tưởng thẩm mỹ\"]"
+    },
+    {
+      "id": "p1-sd-02",
+      "category": "part1_diagram",
+      "order": 2,
+      "chapter": 1,
+      "front": "Lập tổng quan sơ đồ: Vấn đề cơ bản của triết học (Chương 1)",
+      "back": "VẤN ĐỀ CƠ BẢN CỦA TRIẾT HỌC VÀ CÁC HỌC THUYẾT TRẢ LỜI\n├── 1. Mặt bản thể luận (Nguồn gốc – Bản chất – Khuynh hướng của thế giới)\n│   ├── Nhất nguyên luận\n│   │   ├── Nhất nguyên luận duy vật -> Cổ đại (trực quan); TK XVII-XVIII (siêu hình); TK XIX-XX (biện chứng)\n│   │   └── Nhất nguyên luận duy tâm -> Duy tâm luận khách quan; Duy tâm luận chủ quan\n│   └── Đa nguyên luận\n│       ├── Nhị nguyên luận -> Học thuyết của Đề-Các; Học thuyết của Kant\n│       └── Đa nguyên luận -> Học thuyết của Lebnis; Học thuyết của Russel\n└── 2. Mặt nhận thức luận (Nguồn gốc – Khả năng – Giá trị của nhận thức)\n    ├── Khả tri luận\n    │   ├── Khả tri luận duy vật -> Duy vật luận biện chứng; Kinh nghiệm luận duy vật; Cảm giác luận duy vật\n    │   └── Khả tri luận duy tâm -> Kinh nghiệm luận duy tâm; Cảm giác luận duy tâm; Ý niệm luận duy tâm\n    └── Bất khả tri luận\n        ├── Phê phán luận -> Phê phán luận của Kant\n        └── Hoài nghi luận -> Hoài nghi luận tuyệt đối; Hoài nghi luận tương đối",
+      "key_terms": [
+        "Mặt bản thể luận",
+        "Mặt nhận thức luận",
+        "Nhất nguyên luận",
+        "Đa nguyên luận",
+        "Khả tri luận",
+        "Bất khả tri luận"
+      ],
+      "exam_tip": "Vẽ theo đúng 2 nhánh lớn Bản thể luận và Nhận thức luận, không cần đóng khung.",
+      "mermaid_code": "flowchart LR\n  R[\"VẤN ĐỀ CƠ BẢN CỦA TRIẾT HỌC VÀ CÁC HỌC THUYẾT TRẢ LỜI\"]\n  R --> M1[\"1. Mặt bản thể luận (Nguồn gốc – Bản chất – Khuynh hướng của thế giới)\"]\n  R --> M2[\"2. Mặt nhận thức luận (Nguồn gốc – Khả năng – Giá trị của nhận thức)\"]\n\n  M1 --> NNL[\"Nhất nguyên luận\"]\n  NNL --> NNLDV[\"Nhất nguyên luận duy vật\"]\n  NNLDV --> DV1[\"Cổ đại (trực quan)\"]\n  NNLDV --> DV2[\"TK XVII-XVIII (siêu hình)\"]\n  NNLDV --> DV3[\"TK XIX-XX (biện chứng)\"]\n  NNL --> NNLDT[\"Nhất nguyên luận duy tâm\"]\n  NNLDT --> DT1[\"Duy tâm luận khách quan\"]\n  NNLDT --> DT2[\"Duy tâm luận chủ quan\"]\n\n  M1 --> DNL[\"Đa nguyên luận\"]\n  DNL --> NHNL[\"Nhị nguyên luận\"]\n  NHNL --> NH1[\"Học thuyết của Đề-Các\"]\n  NHNL --> NH2[\"Học thuyết của Kant\"]\n  DNL --> DNL2[\"Đa nguyên luận\"]\n  DNL2 --> DN1[\"Học thuyết của Lebnis\"]\n  DNL2 --> DN2[\"Học thuyết của Russel\"]\n\n  M2 --> KTL[\"Khả tri luận\"]\n  KTL --> KTLDV[\"Khả tri luận duy vật\"]\n  KTLDV --> KDV1[\"Duy vật luận biện chứng\"]\n  KTLDV --> KDV2[\"Kinh nghiệm luận duy vật\"]\n  KTLDV --> KDV3[\"Cảm giác luận duy vật\"]\n  KTL --> KTLDT[\"Khả tri luận duy tâm\"]\n  KTLDT --> KDT1[\"Kinh nghiệm luận duy tâm\"]\n  KTLDT --> KDT2[\"Cảm giác luận duy tâm\"]\n  KTLDT --> KDT3[\"Ý niệm luận duy tâm\"]\n\n  M2 --> BKTL[\"Bất khả tri luận\"]\n  BKTL --> PPL[\"Phê phán luận\"]\n  PPL --> PP1[\"Phê phán luận của Kant\"]\n  BKTL --> HNL[\"Hoài nghi luận\"]\n  HNL --> HN1[\"Hoài nghi luận tuyệt đối\"]\n  HNL --> HN2[\"Hoài nghi luận tương đối\"]"
+    },
+    {
+      "id": "p1-sd-03",
+      "category": "part1_diagram",
+      "order": 3,
+      "chapter": 2,
+      "front": "Lập tổng quan sơ đồ: Triết học về tự nhiên (Chương 2)",
+      "back": "TRIẾT HỌC VỀ TỰ NHIÊN (PHÉP BIỆN CHỨNG DUY VẬT)\n├── 1. Những nguyên lý xuất phát (2)\n│   ├── Nguyên lý về mối liên hệ phổ biến\n│   └── Nguyên lý về sự phát triển\n├── 2. Những cặp phạm trù cơ bản (7)\n│   ├── Vật chất – Ý thức\n│   ├── Cái riêng – Cái chung\n│   ├── Tất nhiên – Ngẫu nhiên\n│   ├── Nguyên nhân – Kết quả\n│   ├── Nội dung – Hình thức\n│   ├── Bản chất – Hiện tượng\n│   └── Khả năng – Hiện thực\n└── 3. Những quy luật cơ bản (3)\n    ├── Quy luật Mâu thuẫn (Nguồn gốc, động lực)\n    ├── Quy luật Lượng – Chất (Cách thức)\n    └── Quy luật Phủ định của phủ định (Khuynh hướng)",
+      "key_terms": [
+        "2 nguyên lý",
+        "7 cặp phạm trù",
+        "3 quy luật cơ bản",
+        "Phép biện chứng duy vật"
+      ],
+      "exam_tip": "Nhớ bộ số 2 – 7 – 3 (2 nguyên lý, 7 cặp phạm trù — chú ý thầy gộp cả Vật chất – Ý thức vào 7 cặp phạm trù trong sơ đồ này, 3 quy luật). Không cần đóng khung.",
+      "mermaid_code": "flowchart LR\n  R[\"TRIẾT HỌC VỀ TỰ NHIÊN (PHÉP BIỆN CHỨNG DUY VẬT)\"]\n  R --> N1[\"1. Những nguyên lý xuất phát (2)\"]\n  R --> N2[\"2. Những cặp phạm trù cơ bản (7)\"]\n  R --> N3[\"3. Những quy luật cơ bản (3)\"]\n\n  N1 --> NL1[\"Nguyên lý về mối liên hệ phổ biến\"]\n  N1 --> NL2[\"Nguyên lý về sự phát triển\"]\n\n  N2 --> PT1[\"Vật chất – Ý thức\"]\n  N2 --> PT2[\"Cái riêng – Cái chung\"]\n  N2 --> PT3[\"Tất nhiên – Ngẫu nhiên\"]\n  N2 --> PT4[\"Nguyên nhân – Kết quả\"]\n  N2 --> PT5[\"Nội dung – Hình thức\"]\n  N2 --> PT6[\"Bản chất – Hiện tượng\"]\n  N2 --> PT7[\"Khả năng – Hiện thực\"]\n\n  N3 --> QL1[\"Quy luật Mâu thuẫn (Nguồn gốc, động lực)\"]\n  N3 --> QL2[\"Quy luật Lượng – Chất (Cách thức)\"]\n  N3 --> QL3[\"Quy luật Phủ định của phủ định (Khuynh hướng)\"]"
+    },
+    {
+      "id": "p1-sd-04",
+      "category": "part1_diagram",
+      "order": 4,
+      "chapter": 2,
+      "front": "Lập tổng quan sơ đồ: Mối quan hệ giữa Vật chất và Ý thức (Chương 2)",
+      "back": "MỐI QUAN HỆ BIỆN CHỨNG GIỮA VẬT CHẤT VÀ Ý THỨC\n• Trục trái: VẬT CHẤT (Thực tại khách quan) gồm 3 mặt:\n  1. Tồn tại khách quan\n  2. Liên hệ khách quan\n  3. Vận động khách quan\n• Trục phải: Ý THỨC (Thực tại chủ quan) gồm 3 mặt tương ứng:\n  1. Hình thành, xuất hiện\n  2. Nội dung phản ánh\n  3. Khuynh hướng vận động\n• Mũi tên chiều trên (Trái -> Phải): QUYẾT ĐỊNH\n  (Tồn tại KQ -> Hình thành, xuất hiện; Liên hệ KQ -> Nội dung phản ánh; Vận động KQ -> Khuynh hướng vận động)\n• Mũi tên chiều dưới (Phải -> Trái): TÁC ĐỘNG, CHI PHỐI, ẢNH HƯỞNG",
+      "key_terms": [
+        "Thực tại khách quan",
+        "Tồn tại KQ",
+        "Liên hệ KQ",
+        "Vận động KQ",
+        "Quyết định",
+        "Thực tại chủ quan",
+        "Hình thành xuất hiện",
+        "Nội dung phản ánh",
+        "Khuynh hướng vận động",
+        "Tác động, chi phối, ảnh hưởng"
+      ],
+      "exam_tip": "Sơ đồ đối xứng 2 cột trái–phải, 2 mũi tên vòng trên (Quyết định) và vòng dưới (Tác động, chi phối, ảnh hưởng). Không cần đóng khung.",
+      "mermaid_code": "flowchart LR\n  subgraph VC[\"VẬT CHẤT (Thực tại khách quan)\"]\n    direction TB\n    VC1[\"1. Tồn tại khách quan\"]\n    VC2[\"2. Liên hệ khách quan\"]\n    VC3[\"3. Vận động khách quan\"]\n  end\n\n  subgraph YT[\"Ý THỨC (Thực tại chủ quan)\"]\n    direction TB\n    YT1[\"1. Hình thành, xuất hiện\"]\n    YT2[\"2. Nội dung phản ánh\"]\n    YT3[\"3. Khuynh hướng vận động\"]\n  end\n\n  VC1 -->|\"Quyết định\"| YT1\n  VC2 -->|\"Quyết định\"| YT2\n  VC3 -->|\"Quyết định\"| YT3\n\n  VC -->|\"QUYẾT ĐỊNH\"| YT\n  YT -->|\"TÁC ĐỘNG, CHI PHỐI, ẢNH HƯỞNG\"| VC"
+    },
+    {
+      "id": "p1-sd-05",
+      "category": "part1_diagram",
+      "order": 5,
+      "chapter": 3,
+      "front": "Lập tổng quan sơ đồ: Triết học về xã hội (Chương 3)",
+      "back": "TRIẾT HỌC VỀ XÃ HỘI\n├── 1. Những nguyên lý xuất phát (4)\n│   ├── Nguyên lý về sự tồn tại của xã hội\n│   ├── Nguyên lý về cơ sở tồn tại của xã hội\n│   ├── Nguyên lý về sự vận động của xã hội\n│   └── Nguyên lý về vai trò của con người\n├── 2. Các quy luật phổ biến của xã hội (3)\n│   ├── Quy luật về mối liên hệ và sự tác động qua lại giữa TTXH và YTXH\n│   ├── Quy luật về mối liên hệ và sự tác động qua lại giữa LLSX và QHSX\n│   └── Quy luật về sự biến đổi, thay thế lẫn nhau của các hình thái KT-XH\n└── 3. Tiến bộ xã hội (2)\n    ├── Tiêu chuẩn của sự tiến bộ xã hội\n    └── Các kiểu tiến bộ xã hội",
+      "key_terms": [
+        "4 nguyên lý xuất phát",
+        "3 quy luật phổ biến của xã hội",
+        "Tiến bộ xã hội"
+      ],
+      "exam_tip": "Nhớ bộ số 4 – 3 – 2 (4 nguyên lý xuất phát, 3 quy luật phổ biến, 2 mục Tiến bộ xã hội). Không cần đóng khung.",
+      "mermaid_code": "flowchart LR\n  R[\"TRIẾT HỌC VỀ XÃ HỘI\"]\n  R --> N1[\"1. Những nguyên lý xuất phát (4)\"]\n  R --> N2[\"2. Các quy luật phổ biến của xã hội (3)\"]\n  R --> N3[\"3. Tiến bộ xã hội (2)\"]\n\n  N1 --> NL1[\"Nguyên lý về sự tồn tại của xã hội\"]\n  N1 --> NL2[\"Nguyên lý về cơ sở tồn tại của xã hội\"]\n  N1 --> NL3[\"Nguyên lý về sự vận động của xã hội\"]\n  N1 --> NL4[\"Nguyên lý về vai trò của con người\"]\n\n  N2 --> QL1[\"Quy luật về mối liên hệ và sự tác động qua lại giữa TTXH và YTXH\"]\n  N2 --> QL2[\"Quy luật về mối liên hệ và sự tác động qua lại giữa LLSX và QHSX\"]\n  N2 --> QL3[\"Quy luật về sự biến đổi, thay thế lẫn nhau của các hình thái KT-XH\"]\n\n  N3 --> TB1[\"Tiêu chuẩn của sự tiến bộ xã hội\"]\n  N3 --> TB2[\"Các kiểu tiến bộ xã hội\"]"
+    },
+    {
+      "id": "p1-sd-06",
+      "category": "part1_diagram",
+      "order": 6,
+      "chapter": 3,
+      "front": "Lập tổng quan sơ đồ: Mối quan hệ giữa Tồn tại xã hội và Ý thức xã hội (Chương 3)",
+      "back": "MỐI QUAN HỆ GIỮA TỒN TẠI XÃ HỘI VÀ Ý THỨC XÃ HỘI\n• Trục trái: TỒN TẠI XÃ HỘI (Đời sống vật chất) từ dưới lên:\n  Hoàn cảnh địa lý -> Dân cư, dân số -> Phương thức sản xuất\n• Trục phải: Ý THỨC XÃ HỘI (Đời sống tinh thần) từ dưới lên:\n  Ý thức thông thường / Ý thức khoa học -> Tâm lý xã hội / Hệ tư tưởng xã hội\n• Khối giữa (tương tác 2 chiều):\n  - Chiều trên (Trái -> Phải): QUYẾT ĐỊNH\n    (1. Nguồn gốc hình thành của YTXH; 2. Nội dung phản ánh của YTXH; 3. Khuynh hướng vận động của YTXH)\n  - Chiều dưới (Phải -> Trái): TÁC ĐỘNG, CHI PHỐI, ẢNH HƯỞNG\n    (1. Tính độc lập tương đối của YTXH đối với TTXH; 2. Sự tác động trở lại của YTXH đối với TTXH)",
+      "key_terms": [
+        "Tồn tại xã hội",
+        "Hoàn cảnh địa lý",
+        "Dân cư dân số",
+        "Phương thức sản xuất",
+        "Ý thức xã hội",
+        "Quyết định",
+        "Tính độc lập tương đối",
+        "Tác động trở lại"
+      ],
+      "exam_tip": "Vẽ 3 cột (TTXH bên trái – Quan hệ ở giữa – YTXH bên phải) cùng 2 mũi tên vòng trên/dưới. Không cần đóng khung.",
+      "mermaid_code": "flowchart LR\n  subgraph TTXH[\"TỒN TẠI XÃ HỘI (Đời sống vật chất)\"]\n    direction BT\n    TT1[\"Hoàn cảnh địa lý\"] --> TT2[\"Dân cư, dân số\"] --> TT3[\"Phương thức sản xuất\"]\n  end\n\n  subgraph MID[\"TƯƠNG TÁC HAI CHIỀU\"]\n    direction TB\n    QD[\"QUYẾT ĐỊNH: 1. Nguồn gốc hình thành của YTXH; 2. Nội dung phản ánh của YTXH; 3. Khuynh hướng vận động của YTXH\"]\n    TD[\"TÁC ĐỘNG, CHI PHỐI, ẢNH HƯỞNG: 1. Tính độc lập tương đối của YTXH đối với TTXH; 2. Sự tác động trở lại của YTXH đối với TTXH\"]\n  end\n\n  subgraph YTXH[\"Ý THỨC XÃ HỘI (Đời sống tinh thần)\"]\n    direction BT\n    YT1[\"Ý thức thông thường / Ý thức khoa học\"] --> YT2[\"Tâm lý xã hội / Hệ tư tưởng xã hội\"]\n  end\n\n  TTXH -->|\"QUYẾT ĐỊNH\"| QD\n  QD --> YTXH\n  YTXH -->|\"TÁC ĐỘNG, CHI PHỐI, ẢNH HƯỞNG\"| TD\n  TD --> TTXH"
+    },
+    {
+      "id": "p1-sd-07",
+      "category": "part1_diagram",
+      "order": 7,
+      "chapter": 3,
+      "front": "Lập tổng quan sơ đồ: Mối quan hệ giữa Lực lượng sản xuất và Quan hệ sản xuất (Chương 3)",
+      "back": "MỐI QUAN HỆ GIỮA LỰC LƯỢNG SẢN XUẤT VÀ QUAN HỆ SẢN XUẤT\n• Trục trái: LỰC LƯỢNG SẢN XUẤT\n  - Con người sản xuất (người lao động): Kinh nghiệm lao động, Tri thức lao động, Nhu cầu lao động, Khả năng lao động\n  - Tư liệu sản xuất: Đối tượng lao động, Tư liệu lao động\n• Trục phải: QUAN HỆ SẢN XUẤT\n  - Quan hệ về sở hữu đối với TLSX\n  - Quan hệ về tổ chức, quản lý sản xuất\n  - Quan hệ phân phối sản phẩm lao động\n• Khối giữa (diễn tiến từ dưới lên):\n  Sự thống nhất giữa LLSX và QHSX -> Sự đấu tranh giữa LLSX và QHSX -> Sự thay đổi của phương thức sản xuất\n• Mũi tên vòng trên (Trái -> Phải): QUYẾT ĐỊNH\n• Mũi tên vòng dưới (Phải -> Trái): TÁC ĐỘNG, CHI PHỐI, ẢNH HƯỞNG",
+      "key_terms": [
+        "Lực lượng sản xuất",
+        "Con người sản xuất",
+        "Tư liệu sản xuất",
+        "Quan hệ sản xuất",
+        "Sở hữu TLSX",
+        "Tổ chức quản lý",
+        "Phân phối",
+        "Thống nhất -> Đấu tranh -> Thay đổi PTSX"
+      ],
+      "exam_tip": "Cấu trúc 3 cột giống sơ đồ TTXH – YTXH; nhớ 4 yếu tố của người lao động và 3 nấc đi lên ở cột giữa. Không cần đóng khung.",
+      "mermaid_code": "flowchart LR\n  subgraph LLSX[\"LỰC LƯỢNG SẢN XUẤT\"]\n    direction TB\n    NL[\"Con người sản xuất (người lao động)\"]\n    NL --> NL1[\"Kinh nghiệm lao động\"]\n    NL --> NL2[\"Tri thức lao động\"]\n    NL --> NL3[\"Nhu cầu lao động\"]\n    NL --> NL4[\"Khả năng lao động\"]\n    TLSX[\"Tư liệu sản xuất\"]\n    TLSX --> TL1[\"Đối tượng lao động\"]\n    TLSX --> TL2[\"Tư liệu lao động\"]\n  end\n\n  subgraph MID[\"DIỄN TIẾN TỪ DƯỚI LÊN\"]\n    direction BT\n    M1[\"Sự thống nhất giữa LLSX và QHSX\"] --> M2[\"Sự đấu tranh giữa LLSX và QHSX\"] --> M3[\"Sự thay đổi của phương thức sản xuất\"]\n  end\n\n  subgraph QHSX[\"QUAN HỆ SẢN XUẤT\"]\n    direction TB\n    QH1[\"Quan hệ về sở hữu đối với TLSX\"]\n    QH2[\"Quan hệ về tổ chức, quản lý sản xuất\"]\n    QH3[\"Quan hệ phân phối sản phẩm lao động\"]\n  end\n\n  LLSX -->|\"QUYẾT ĐỊNH\"| MID\n  MID -->|\"QUYẾT ĐỊNH\"| QHSX\n  QHSX -->|\"TÁC ĐỘNG, CHI PHỐI, ẢNH HƯỞNG\"| MID\n  MID -->|\"TÁC ĐỘNG, CHI PHỐI, ẢNH HƯỞNG\"| LLSX"
+    },
+    {
+      "id": "p1-sd-08",
+      "category": "part1_diagram",
+      "order": 8,
+      "chapter": 4,
+      "front": "Lập tổng quan sơ đồ: Triết học về nhận thức (Chương 4)",
+      "back": "TRIẾT HỌC VỀ NHẬN THỨC (gắn liền với THỰC TIỄN)\n├── 1. Những nguyên lý xuất phát về nhận thức (4)\n│   ├── Nguyên lý về nguồn gốc của nhận thức\n│   ├── Nguyên lý về khả năng nhận thức\n│   ├── Nguyên lý về thực tiễn\n│   └── Nguyên lý về chân lý\n├── 2. Con đường biện chứng của nhận thức (2 giai đoạn)\n│   ├── Giai đoạn hình thành tri thức (Từ Trực quan sinh động đến Tư duy trừu tượng)\n│   └── Giai đoạn xác minh, kiểm nghiệm tri thức (Từ Tư duy trừu tượng đến Thực tiễn)\n├── 3. Chân lý (3)\n│   ├── Khái niệm “chân lý”\n│   ├── Các tính chất của chân lý\n│   └── Tiêu chuẩn của chân lý\n└── Vòng xoáy ốc nhận thức (VK1 -> VK2 -> VK3 -> ... -> VKn):\n    Thực tiễn -> Trực quan sinh động (cảm tính) -> Tư duy trừu tượng (lý tính) -> Lý luận -> Xác minh, kiểm tra tri thức -> Thực tiễn mới (cao hơn).",
+      "key_terms": [
+        "4 nguyên lý nhận thức",
+        "Con đường biện chứng",
+        "Chân lý",
+        "Thực tiễn",
+        "Vòng xoáy ốc VK1..VKn"
+      ],
+      "exam_tip": "Nhớ vẽ cả 3 nhánh lý thuyết (đều quy tụ về Thực tiễn) kèm hình vòng xoáy ốc đi lên bên cạnh. Không cần đóng khung.",
+      "mermaid_code": "flowchart LR\n  subgraph LT[\"TRIẾT HỌC VỀ NHẬN THỨC (gắn liền với THỰC TIỄN)\"]\n    direction LR\n    R[\"TRIẾT HỌC VỀ NHẬN THỨC\"]\n    R --> N1[\"1. Những nguyên lý xuất phát về nhận thức (4)\"]\n    N1 --> NL1[\"Nguyên lý về nguồn gốc của nhận thức\"]\n    N1 --> NL2[\"Nguyên lý về khả năng nhận thức\"]\n    N1 --> NL3[\"Nguyên lý về thực tiễn\"]\n    N1 --> NL4[\"Nguyên lý về chân lý\"]\n\n    R --> N2[\"2. Con đường biện chứng của nhận thức (2 giai đoạn)\"]\n    N2 --> GD1[\"Giai đoạn hình thành tri thức (Từ Trực quan sinh động đến Tư duy trừu tượng)\"]\n    N2 --> GD2[\"Giai đoạn xác minh, kiểm nghiệm tri thức (Từ Tư duy trừu tượng đến Thực tiễn)\"]\n\n    R --> N3[\"3. Chân lý (3)\"]\n    N3 --> CL1[\"Khái niệm “chân lý”\"]\n    N3 --> CL2[\"Các tính chất của chân lý\"]\n    N3 --> CL3[\"Tiêu chuẩn của chân lý\"]\n\n    N1 --> TT[\"THỰC TIỄN\"]\n    N2 --> TT\n    N3 --> TT\n  end\n\n  subgraph VX[\"Vòng xoáy ốc nhận thức (VK1 -> VK2 -> VK3 -> ... -> VKn)\"]\n    direction LR\n    V1[\"Thực tiễn\"] --> V2[\"Trực quan sinh động (cảm tính)\"]\n    V2 --> V3[\"Tư duy trừu tượng (lý tính)\"]\n    V3 --> V4[\"Lý luận\"]\n    V4 --> V5[\"Xác minh, kiểm tra tri thức\"]\n    V5 --> V6[\"Thực tiễn mới (cao hơn)\"]\n    V6 -->|\"Vòng khâu tiếp theo\"| V2\n  end\n\n  TT --> V1"
+    },
+    {
+      "id": "p2-kt-01",
+      "category": "part2_key_term",
+      "order": 1,
+      "chapter": 1,
+      "front": "Thế giới quan là gì? Cấu trúc của thế giới quan?",
+      "back": "• Khái niệm: Toàn bộ các quan điểm, quan niệm tổng quát của con người về thế giới (tự nhiên, xã hội, tư duy) hình thành trong quá trình chinh phục và cải tạo thế giới.\n• Cấu trúc: Hòa quyện của tri thức (cơ sở, nền móng), niềm tin và lý tưởng sống. Triết học là hạt nhân lý luận của thế giới quan.",
+      "key_terms": [
+        "tri thức",
+        "niềm tin",
+        "lý tưởng sống",
+        "hạt nhân lý luận"
+      ]
+    },
+    {
+      "id": "p2-kt-02",
+      "category": "part2_key_term",
+      "order": 2,
+      "chapter": 1,
+      "front": "Phương pháp luận là gì? 3 hình thái tồn tại của phương pháp luận?",
+      "back": "• Khái niệm: Lý luận về phương pháp — xác định nội dung, bản chất, giới hạn và giá trị của các phương pháp nghiên cứu khoa học.\n• 3 hình thái: (1) PPL chuyên ngành; (2) PPL khoa học chung; (3) PPL khoa học tổng quát (của triết học).",
+      "key_terms": [
+        "lý luận về phương pháp",
+        "chuyên ngành",
+        "khoa học chung",
+        "tổng quát"
+      ]
+    },
+    {
+      "id": "p2-kt-03",
+      "category": "part2_key_term",
+      "order": 3,
+      "chapter": 2,
+      "front": "Phân biệt Nội hàm và Ngoại diên của khái niệm?",
+      "back": "• Nội hàm: Tri thức hàm chứa bên trong khái niệm, khái quát những thuộc tính, đặc điểm cơ bản, chủ yếu của sự vật.\n• Ngoại diên: Phạm vi biểu đạt hay miền xác định, biên giới tập hợp các sự vật có cùng thuộc tính được nội hàm biểu đạt.",
+      "key_terms": [
+        "nội hàm",
+        "ngoại diên",
+        "thuộc tính cơ bản",
+        "miền xác định"
+      ]
+    },
+    {
+      "id": "p2-kt-04",
+      "category": "part2_key_term",
+      "order": 4,
+      "chapter": 2,
+      "front": "Định nghĩa Vật chất của V.I. Lênin (nguyên văn)",
+      "back": "“Vật chất là một phạm trù triết học dùng để chỉ thực tại khách quan được đem lại cho con người trong cảm giác, được cảm giác của chúng ta chép lại, chụp lại, phản ánh và tồn tại không lệ thuộc vào cảm giác.”",
+      "key_terms": [
+        "phạm trù triết học",
+        "thực tại khách quan",
+        "cảm giác",
+        "chép lại, chụp lại, phản ánh",
+        "không lệ thuộc"
+      ]
+    },
+    {
+      "id": "p2-kt-05",
+      "category": "part2_key_term",
+      "order": 5,
+      "chapter": 2,
+      "front": "Nguồn gốc tự nhiên và Nguồn gốc xã hội của ý thức gồm những gì?",
+      "back": "• Nguồn gốc tự nhiên (tiến hóa phản ánh): Phản ánh cơ – lý – hóa (vô cơ) -> Phản ánh sinh học (kích thích -> cảm ứng -> tâm lý động vật bậc cao) -> Phản ánh của bộ óc người (tri thức cảm tính, lý tính).\n• Nguồn gốc xã hội: Quá trình tiến hóa từ vượn thành người nhờ Lao động và Ngôn ngữ -> Con người hiện đại (chủ thể nhận thức và thực tiễn).",
+      "key_terms": [
+        "bộ óc người",
+        "phản ánh",
+        "lao động",
+        "ngôn ngữ"
+      ]
+    },
+    {
+      "id": "p2-kt-06",
+      "category": "part2_key_term",
+      "order": 6,
+      "chapter": 2,
+      "front": "Phân biệt Nguyên nhân, Nguyên cớ và Điều kiện?",
+      "back": "• Nguyên nhân: Sự tác động qua lại giữa các mặt/sự vật trực tiếp gây ra biến đổi (kết quả).\n• Nguyên cớ: Sự vật xuất hiện đồng thời nhưng chỉ là quan hệ bề ngoài, ngẫu nhiên, không sinh ra kết quả.\n• Điều kiện: Môi trường, hoàn cảnh giúp nguyên nhân dẫn đến kết quả nhưng không trực tiếp sinh ra kết quả.",
+      "key_terms": [
+        "trực tiếp gây ra",
+        "bề ngoài, ngẫu nhiên",
+        "môi trường, hoàn cảnh"
+      ]
+    },
+    {
+      "id": "p2-kt-07",
+      "category": "part2_key_term",
+      "order": 7,
+      "chapter": 2,
+      "front": "Công thức Tính quy luật và vai trò của 3 quy luật cơ bản của PBCDV?",
+      "back": "• Tính quy luật = (Số đặc tính) / (Tổng các đặc tính) — biểu thị mức độ xác suất của 5 đặc tính (bản chất, tất yếu, phổ biến, ổn định, lặp đi lặp lại).\n• Vai trò 3 quy luật: Mâu thuẫn -> Nguồn gốc, động lực; Lượng – Chất -> Cách thức; Phủ định của phủ định -> Khuynh hướng.",
+      "key_terms": [
+        "xác suất",
+        "nguồn gốc, động lực",
+        "cách thức",
+        "khuynh hướng"
+      ]
+    },
+    {
+      "id": "p2-kt-10",
+      "category": "part2_key_term",
+      "order": 8,
+      "chapter": 2,
+      "front": "3 giai đoạn đấu tranh của các mặt đối lập & tính chất của thống nhất vs đấu tranh?",
+      "back": "• 3 giai đoạn: (1) Hình thành mâu thuẫn (khác nhau -> khác nhau căn bản); (2) Phát triển mâu thuẫn (xung đột -> đối lập tuyệt đối); (3) Giải quyết mâu thuẫn (chín muồi -> tự chuyển hóa).\n• Tính chất: Thống nhất là tạm thời, thoáng qua, tương đối; Đấu tranh là tuyệt đối; Chuyển hóa là kết quả của đấu tranh.",
+      "key_terms": [
+        "hình thành",
+        "phát triển",
+        "giải quyết",
+        "thống nhất tương đối",
+        "đấu tranh tuyệt đối"
+      ]
+    },
+    {
+      "id": "p2-kt-11",
+      "category": "part2_key_term",
+      "order": 9,
+      "chapter": 3,
+      "front": "4 biểu hiện Tính độc lập tương đối của Ý thức xã hội đối với Tồn tại xã hội?",
+      "back": "1. Tính lạc hậu, bảo thủ.\n2. Tính tiên phong (dự báo, vượt trước).\n3. Tính kế thừa, phát huy.\n4. Tính logic nội tại, tương tác nội tại và vận động tự thân.",
+      "key_terms": [
+        "lạc hậu bảo thủ",
+        "tiên phong",
+        "kế thừa",
+        "logic nội tại"
+      ]
+    },
+    {
+      "id": "p2-kt-12",
+      "category": "part2_key_term",
+      "order": 10,
+      "chapter": 3,
+      "front": "Khái niệm và kết cấu Cơ sở hạ tầng (CSHT)?",
+      "back": "• Khái niệm: Toàn bộ những QHSX hợp thành cơ cấu kinh tế của một xã hội nhất định, trong đó có một kiểu QHSX đặc trưng.\n• Kết cấu (3 bộ phận): QHSX thống trị; QHSX tàn dư của xã hội cũ; QHSX mầm mống của xã hội tương lai.",
+      "key_terms": [
+        "cơ cấu kinh tế",
+        "QHSX thống trị",
+        "QHSX tàn dư",
+        "QHSX mầm mống"
+      ]
+    },
+    {
+      "id": "p2-kt-13",
+      "category": "part2_key_term",
+      "order": 11,
+      "chapter": 3,
+      "front": "Khái niệm và cấu trúc Kiến trúc thượng tầng (KTTT)?",
+      "back": "• Khái niệm: Toàn bộ những quan điểm chính trị, pháp quyền, triết học, đạo đức, tôn giáo, nghệ thuật... cùng những thiết chế xã hội tương ứng (nhà nước, đảng phái, giáo hội, đoàn thể...) được hình thành trên một CSHT nhất định.\n• Cấu trúc (2 bộ phận): (1) Các quan điểm tư tưởng; (2) Các thiết chế xã hội tương ứng.",
+      "key_terms": [
+        "quan điểm tư tưởng",
+        "thiết chế xã hội tương ứng",
+        "nhà nước"
+      ]
+    },
+    {
+      "id": "p2-kt-14",
+      "category": "part2_key_term",
+      "order": 12,
+      "chapter": 4,
+      "front": "Khái niệm Thực tiễn, 3 hình thức cơ bản và 4 vai trò đối với nhận thức?",
+      "back": "• Thực tiễn: Toàn bộ hoạt động vật chất có tính lịch sử - xã hội nhằm cải tạo thế giới khách quan phục vụ nhu cầu tồn tại, phát triển của con người.\n• 3 hình thức: Sản xuất vật chất; Chính trị - xã hội; Thực nghiệm khoa học.\n• 4 vai trò: Cơ sở (điểm xuất phát); Mục đích; Động lực; Tiêu chuẩn của nhận thức.",
+      "key_terms": [
+        "hoạt động vật chất",
+        "sản xuất vật chất",
+        "chính trị xã hội",
+        "thực nghiệm khoa học",
+        "cơ sở, mục đích, động lực, tiêu chuẩn"
+      ]
+    },
+    {
+      "id": "p2-kt-15",
+      "category": "part2_key_term",
+      "order": 13,
+      "chapter": 4,
+      "front": "3 cấp độ của Nhận thức cảm tính và 3 cấp độ kết quả của Nhận thức lý tính?",
+      "back": "• Nhận thức cảm tính (trực tiếp bằng giác quan): Cảm giác -> Tri giác -> Biểu tượng (chủ yếu phản ánh bề ngoài, hiện tượng).\n• Nhận thức lý tính (gián tiếp trong bộ não qua phân tích, tổng hợp, trừu tượng hóa, khái quát hóa, phán đoán, suy luận): Hình ảnh về mối liên hệ -> Hình ảnh về bản chất -> Hình ảnh về quy luật.",
+      "key_terms": [
+        "cảm giác, tri giác, biểu tượng",
+        "mối liên hệ, bản chất, quy luật"
+      ]
+    },
+    {
+      "id": "p2-kt-16",
+      "category": "part2_key_term",
+      "order": 14,
+      "chapter": 4,
+      "front": "Luận điểm kinh điển của V.I. Lênin về con đường biện chứng của nhận thức & 2 khuynh hướng sai lầm cần tránh?",
+      "back": "• Luận điểm: “Từ trực quan sinh động đến tư duy trừu tượng, và từ tư duy trừu tượng đến thực tiễn - đó là con đường biện chứng của sự nhận thức chân lý, nhận thức hiện thực khách quan.”\n• 2 sai lầm cần tránh: Đề cao cảm tính -> Chủ nghĩa duy giác, duy cảm; Đề cao lý tính -> Chủ nghĩa duy lý (cùng với bệnh chủ quan, giáo điều, rập khuôn).",
+      "key_terms": [
+        "trực quan sinh động",
+        "tư duy trừu tượng",
+        "thực tiễn",
+        "duy giác, duy cảm",
+        "duy lý",
+        "giáo điều"
+      ]
+    }
+  ],
+  "cloze_bank": [
+    {
+      "id": "clz-01",
+      "source_card_id": "p1-kn-01",
+      "chapter": 1,
+      "difficulty": "easy",
+      "prompt": "Triết học là hệ thống tri thức [___1___] tổng quát, bao quát về toàn bộ tổng thể thế giới ([___2___], xã hội, con người) và về vị trí, vai trò của con người trong thế giới.",
+      "answers": [
+        "lý luận",
+        "tự nhiên"
+      ],
+      "acceptable_variants": [
+        [
+          "lí luận",
+          "lý luận tổng quát"
+        ],
+        [
+          "tự nhiên, xã hội, con người"
+        ]
+      ]
+    },
+    {
+      "id": "clz-02",
+      "source_card_id": "p1-kn-01",
+      "chapter": 1,
+      "difficulty": "medium",
+      "prompt": "Hai điều kiện cần và đủ ra đời của triết học gồm: [___1___] (năng lực [___2___] phát triển) và [___3___] (chế độ [___4___] xuất hiện phân công lao động chân tay – lao động trí óc).",
+      "answers": [
+        "điều kiện nhận thức",
+        "tư duy trừu tượng",
+        "điều kiện xã hội",
+        "chiếm hữu nô lệ"
+      ],
+      "acceptable_variants": [
+        [
+          "nhận thức"
+        ],
+        [
+          "tư duy trừu tượng hóa"
+        ],
+        [
+          "xã hội"
+        ],
+        [
+          "xã hội chiếm hữu nô lệ"
+        ]
+      ]
+    },
+    {
+      "id": "clz-03",
+      "source_card_id": "p1-kn-02",
+      "chapter": 1,
+      "difficulty": "medium",
+      "prompt": "Đối tượng nghiên cứu của triết học là toàn bộ tổng thể thế giới, toàn bộ tổng thể các [___1___] hiện thực của thế giới và toàn bộ các thuộc tính, đặc điểm, [___2___] vốn có của bản thân thế giới.",
+      "answers": [
+        "mối liên hệ, quan hệ",
+        "quy luật"
+      ],
+      "acceptable_variants": [
+        [
+          "mối liên hệ",
+          "quan hệ"
+        ],
+        [
+          "các quy luật"
+        ]
+      ]
+    },
+    {
+      "id": "clz-04",
+      "source_card_id": "p1-kn-02",
+      "chapter": 1,
+      "difficulty": "hard",
+      "prompt": "Diễn biến đối tượng nghiên cứu của triết học qua 4 thời kỳ: Cổ đại (Triết học [___1___]), Trung đại (Triết học [___2___]), Khai sáng/Cận đại (Triết học [___3___]), Hiện đại (Triết học [___4___]).",
+      "answers": [
+        "tự nhiên",
+        "kinh viện",
+        "phản tư",
+        "hiện sinh"
+      ],
+      "acceptable_variants": [
+        [
+          "triết học tự nhiên"
+        ],
+        [
+          "triết học kinh viện"
+        ],
+        [
+          "triết học phản tư"
+        ],
+        [
+          "triết học hiện sinh"
+        ]
+      ]
+    },
+    {
+      "id": "clz-05",
+      "source_card_id": "p1-kn-03",
+      "chapter": 1,
+      "difficulty": "easy",
+      "prompt": "Theo Ph. Ăngghen, vấn đề cơ bản lớn của mọi triết học là vấn đề quan hệ giữa [___1___] và [___2___], gồm 2 mặt: [___3___] và [___4___].",
+      "answers": [
+        "tư duy",
+        "tồn tại",
+        "mặt bản thể luận",
+        "mặt nhận thức luận"
+      ],
+      "acceptable_variants": [
+        [
+          "tồn tại tư duy"
+        ],
+        [
+          "tồn tại vật chất"
+        ],
+        [
+          "bản thể luận"
+        ],
+        [
+          "nhận thức luận"
+        ]
+      ]
+    },
+    {
+      "id": "clz-06",
+      "source_card_id": "p1-kn-03",
+      "chapter": 1,
+      "difficulty": "hard",
+      "prompt": "Mặt bản thể luận giải quyết: Nguồn gốc, [___1___] và [___2___] của thế giới. Mặt nhận thức luận giải quyết: Nguồn gốc, [___3___] và [___4___] của nhận thức.",
+      "answers": [
+        "bản chất",
+        "khuynh hướng",
+        "khả năng",
+        "giá trị"
+      ],
+      "acceptable_variants": [
+        [
+          "bản chất của thế giới"
+        ],
+        [
+          "khuynh hướng của thế giới"
+        ],
+        [
+          "khả năng nhận thức"
+        ],
+        [
+          "giá trị của nhận thức"
+        ]
+      ]
+    },
+    {
+      "id": "clz-07",
+      "source_card_id": "p1-kn-04",
+      "chapter": 1,
+      "difficulty": "medium",
+      "prompt": "Phương pháp nghiên cứu của triết học là cách thức, [___1___], quy trình, [___2___] được triết học sử dụng để nhận thức, nắm bắt toàn bộ tổng thể thế giới.",
+      "answers": [
+        "biện pháp",
+        "thao tác"
+      ],
+      "acceptable_variants": [
+        [
+          "các biện pháp"
+        ],
+        [
+          "thao tác tư duy"
+        ]
+      ]
+    },
+    {
+      "id": "clz-08",
+      "source_card_id": "p1-kn-04",
+      "chapter": 1,
+      "difficulty": "medium",
+      "prompt": "Phương pháp [___1___] xem xét sự vật cô lập, đồng nhất tuyệt đối và bất biến; ngược lại, phương pháp [___2___] xem xét sự vật trong mối liên hệ, sự thống nhất và đấu tranh của các [___3___] và trạng thái vận động không ngừng.",
+      "answers": [
+        "siêu hình",
+        "biện chứng",
+        "mặt đối lập"
+      ],
+      "acceptable_variants": [
+        [
+          "phương pháp siêu hình"
+        ],
+        [
+          "phương pháp biện chứng"
+        ],
+        [
+          "các mặt đối lập"
+        ]
+      ]
+    },
+    {
+      "id": "clz-09",
+      "source_card_id": "p1-kn-05",
+      "chapter": 2,
+      "difficulty": "easy",
+      "prompt": "Ý thức là phạm trù triết học dùng để chỉ [___1___] hay thực tại tư duy tồn tại trong [___2___], đối lập với [___3___] tồn tại bên ngoài con người.",
+      "answers": [
+        "thực tại chủ quan",
+        "bộ óc người",
+        "thực tại khách quan"
+      ],
+      "acceptable_variants": [
+        [
+          "thực tại tư duy"
+        ],
+        [
+          "bộ óc con người",
+          "não người"
+        ],
+        [
+          "thực tại vật chất"
+        ]
+      ]
+    },
+    {
+      "id": "clz-10",
+      "source_card_id": "p1-kn-05",
+      "chapter": 2,
+      "difficulty": "easy",
+      "prompt": "Kết cấu của ý thức theo chiều ngang gồm: tri thức, [___1___], niềm tin, [___2___]; theo chiều dọc gồm: [___3___], tiềm thức và [___4___].",
+      "answers": [
+        "tình cảm",
+        "ý chí",
+        "tự ý thức",
+        "vô thức"
+      ],
+      "acceptable_variants": [
+        [
+          "cảm xúc"
+        ],
+        [
+          "ý chí nghị lực"
+        ],
+        [
+          "tự ý thức của chủ thể"
+        ],
+        [
+          "vô thức tâm lý"
+        ]
+      ]
+    },
+    {
+      "id": "clz-11",
+      "source_card_id": "p1-kn-06",
+      "chapter": 2,
+      "difficulty": "medium",
+      "prompt": "Nguyên lý là hệ thống lý luận [___1___] của một học thuyết khoa học làm [___2___] cho học thuyết đó, được quan niệm như những [___3___].",
+      "answers": [
+        "căn bản",
+        "nền tảng",
+        "chân lý chắc chắn"
+      ],
+      "acceptable_variants": [
+        [
+          "cơ bản"
+        ],
+        [
+          "cơ sở nền tảng"
+        ],
+        [
+          "chân lý"
+        ]
+      ]
+    },
+    {
+      "id": "clz-12",
+      "source_card_id": "p1-kn-06",
+      "chapter": 2,
+      "difficulty": "easy",
+      "prompt": "Phân loại nguyên lý gồm 2 loại: [___1___] (của các khoa học cụ thể, chuyên ngành) và [___2___] (của triết học, giải thích toàn bộ tổng thể thế giới).",
+      "answers": [
+        "nguyên lý riêng",
+        "nguyên lý phổ biến"
+      ],
+      "acceptable_variants": [
+        [
+          "nguyên lý riêng (đặc thù)",
+          "nguyên lý đặc thù"
+        ],
+        [
+          "nguyên lý phổ biến (phổ quát)",
+          "nguyên lý phổ quát"
+        ]
+      ]
+    },
+    {
+      "id": "clz-13",
+      "source_card_id": "p1-kn-07",
+      "chapter": 2,
+      "difficulty": "easy",
+      "prompt": "Phạm trù là một [___1___] dùng để phản ánh những thuộc tính, đặc điểm, mối liên hệ [___2___], chung nhất và [___3___] nhất.",
+      "answers": [
+        "khái niệm",
+        "căn bản",
+        "phổ biến"
+      ],
+      "acceptable_variants": [
+        [
+          "khái niệm rộng nhất"
+        ],
+        [
+          "cơ bản"
+        ],
+        [
+          "phổ biến nhất"
+        ]
+      ]
+    },
+    {
+      "id": "clz-14",
+      "source_card_id": "p1-kn-07",
+      "chapter": 2,
+      "difficulty": "easy",
+      "prompt": "Phân loại phạm trù gồm 2 loại: [___1___] (phản ánh một lĩnh vực hiện thực) và [___2___] (phản ánh toàn bộ thế giới).",
+      "answers": [
+        "phạm trù khoa học",
+        "phạm trù triết học"
+      ],
+      "acceptable_variants": [
+        [
+          "phạm trù khoa học (chuyên ngành)",
+          "phạm trù chuyên ngành"
+        ],
+        [
+          "triết học"
+        ]
+      ]
+    },
+    {
+      "id": "clz-15",
+      "source_card_id": "p1-kn-08",
+      "chapter": 2,
+      "difficulty": "medium",
+      "prompt": "Quy luật là khái niệm triết học chỉ những mối liên hệ [___1___], [___2___], phổ biến, [___3___], [___4___] giữa các sự vật, hiện tượng.",
+      "answers": [
+        "bản chất",
+        "tất yếu",
+        "ổn định",
+        "lặp đi lặp lại"
+      ],
+      "acceptable_variants": [
+        [
+          "có tính bản chất"
+        ],
+        [
+          "tất nhiên"
+        ],
+        [
+          "bền vững, ổn định"
+        ],
+        [
+          "lặp lại"
+        ]
+      ]
+    },
+    {
+      "id": "clz-16",
+      "source_card_id": "p1-kn-08",
+      "chapter": 2,
+      "difficulty": "easy",
+      "prompt": "Quy luật nói chung có 3 đặc điểm cơ bản là: [___1___], [___2___] và [___3___].",
+      "answers": [
+        "tính khách quan",
+        "tính phổ biến",
+        "tính phong phú, đa dạng"
+      ],
+      "acceptable_variants": [
+        [
+          "khách quan"
+        ],
+        [
+          "phổ biến"
+        ],
+        [
+          "phong phú, đa dạng",
+          "tính đa dạng"
+        ]
+      ]
+    },
+    {
+      "id": "clz-17",
+      "source_card_id": "p1-kn-09",
+      "chapter": 4,
+      "difficulty": "medium",
+      "prompt": "Nhận thức là [___1___] của con người nhằm vào thế giới; hành động tìm hiểu, [___2___], nắm bắt và [___3___] thế giới trong quá trình tác động qua lại với thế giới vật chất bên ngoài.",
+      "answers": [
+        "hành động trí não",
+        "khám phá",
+        "khái quát"
+      ],
+      "acceptable_variants": [
+        [
+          "hoạt động trí não"
+        ],
+        [
+          "tìm hiểu, khám phá"
+        ],
+        [
+          "khái quát hóa"
+        ]
+      ]
+    },
+    {
+      "id": "clz-18",
+      "source_card_id": "p1-kn-09",
+      "chapter": 4,
+      "difficulty": "easy",
+      "prompt": "Hai yếu tố cấu thành của nhận thức là [___1___] (cá nhân, nhóm người, cộng đồng tiến hành nhận thức) và [___2___] (miền sự vật, hiện tượng được xác định để tìm hiểu, khám phá).",
+      "answers": [
+        "chủ thể nhận thức",
+        "khách thể nhận thức"
+      ],
+      "acceptable_variants": [
+        [
+          "chủ thể"
+        ],
+        [
+          "khách thể"
+        ]
+      ]
+    },
+    {
+      "id": "clz-19",
+      "source_card_id": "p1-kn-10",
+      "chapter": 3,
+      "difficulty": "medium",
+      "prompt": "Quy luật xã hội chỉ những mối liên hệ bản chất, tất yếu, phổ biến, ổn định, lặp đi lặp lại giữa các phạm vi, lĩnh vực, hiện tượng, quá trình của [___1___].",
+      "answers": [
+        "đời sống xã hội"
+      ],
+      "acceptable_variants": [
+        [
+          "xã hội"
+        ]
+      ]
+    },
+    {
+      "id": "clz-20",
+      "source_card_id": "p1-kn-10",
+      "chapter": 3,
+      "difficulty": "hard",
+      "prompt": "Bốn đặc điểm của quy luật xã hội gồm: tính khách quan, tính phổ biến, [___1___] và [___2___].",
+      "answers": [
+        "tính khuynh hướng, xu hướng",
+        "tính lịch sử, thời đại"
+      ],
+      "acceptable_variants": [
+        [
+          "tính khuynh hướng",
+          "khuynh hướng, xu hướng"
+        ],
+        [
+          "tính lịch sử",
+          "lịch sử, thời đại"
+        ]
+      ]
+    },
+    {
+      "id": "clz-21",
+      "source_card_id": "p1-kn-11",
+      "chapter": 3,
+      "difficulty": "easy",
+      "prompt": "Tồn tại xã hội chỉ toàn bộ [___1___] của xã hội; kết cấu gồm: [___2___], dân cư – dân số và [___3___] (yếu tố quan trọng nhất).",
+      "answers": [
+        "đời sống vật chất",
+        "hoàn cảnh địa lý",
+        "phương thức sản xuất"
+      ],
+      "acceptable_variants": [
+        [
+          "điều kiện sinh hoạt vật chất"
+        ],
+        [
+          "điều kiện địa lý",
+          "hoàn cảnh địa lí"
+        ],
+        [
+          "PTSX"
+        ]
+      ]
+    },
+    {
+      "id": "clz-22",
+      "source_card_id": "p1-kn-11",
+      "chapter": 3,
+      "difficulty": "hard",
+      "prompt": "Ý thức xã hội chỉ toàn bộ [___1___] của xã hội; kết cấu gồm 6 hình thái YTXH (chính trị, pháp quyền, đạo đức, thẩm mỹ, khoa học, tôn giáo), ý thức thông thường và [___2___], [___3___] và [___4___].",
+      "answers": [
+        "đời sống tinh thần",
+        "ý thức khoa học",
+        "tâm lý xã hội",
+        "hệ tư tưởng xã hội"
+      ],
+      "acceptable_variants": [
+        [
+          "quá trình sinh hoạt tinh thần"
+        ],
+        [
+          "khoa học"
+        ],
+        [
+          "tâm lí xã hội"
+        ],
+        [
+          "hệ tư tưởng"
+        ]
+      ]
+    },
+    {
+      "id": "clz-23",
+      "source_card_id": "p1-kn-12",
+      "chapter": 3,
+      "difficulty": "medium",
+      "prompt": "Lực lượng sản xuất gồm [___1___] (bao gồm [___2___] và đối tượng lao động) và [___3___] (với khả năng, nhu cầu, tri thức, kinh nghiệm lao động).",
+      "answers": [
+        "tư liệu sản xuất",
+        "tư liệu lao động",
+        "người lao động"
+      ],
+      "acceptable_variants": [
+        [
+          "TLSX"
+        ],
+        [
+          "TLLĐ"
+        ],
+        [
+          "con người sản xuất"
+        ]
+      ]
+    },
+    {
+      "id": "clz-24",
+      "source_card_id": "p1-kn-12",
+      "chapter": 3,
+      "difficulty": "medium",
+      "prompt": "Quan hệ sản xuất là toàn bộ các quan hệ [___1___] giữa người với người trong sản xuất vật chất, gồm 3 mặt: quan hệ [___2___] (quyết định), quan hệ [___3___] và quan hệ [___4___].",
+      "answers": [
+        "kinh tế - vật chất",
+        "sở hữu đối với tư liệu sản xuất",
+        "tổ chức, quản lý sản xuất",
+        "phân phối sản phẩm lao động"
+      ],
+      "acceptable_variants": [
+        [
+          "kinh tế vật chất"
+        ],
+        [
+          "sở hữu TLSX",
+          "sở hữu tư liệu sản xuất"
+        ],
+        [
+          "tổ chức quản lý",
+          "tổ chức, quản lý"
+        ],
+        [
+          "phân phối sản phẩm",
+          "phân phối"
+        ]
+      ]
+    },
+    {
+      "id": "clz-25",
+      "source_card_id": "p1-kn-13",
+      "chapter": 3,
+      "difficulty": "medium",
+      "prompt": "Hình thái kinh tế - xã hội là phạm trù của [___1___] dùng để chỉ xã hội ở từng [___2___], với một kiểu [___3___] đặc trưng phù hợp với trình độ nhất định của LLSX và một [___4___] tương ứng.",
+      "answers": [
+        "chủ nghĩa duy vật lịch sử",
+        "giai đoạn lịch sử nhất định",
+        "quan hệ sản xuất",
+        "kiến trúc thượng tầng"
+      ],
+      "acceptable_variants": [
+        [
+          "CNDVLS"
+        ],
+        [
+          "giai đoạn lịch sử"
+        ],
+        [
+          "QHSX"
+        ],
+        [
+          "KTTT"
+        ]
+      ]
+    },
+    {
+      "id": "clz-26",
+      "source_card_id": "p1-kn-13",
+      "chapter": 3,
+      "difficulty": "hard",
+      "prompt": "Trong 3 yếu tố cơ bản của hình thái KT-XH: Lực lượng sản xuất là [___1___], Quan hệ sản xuất là [___2___] phân biệt bản chất chế độ xã hội, còn Kiến trúc thượng tầng là [___3___].",
+      "answers": [
+        "nền tảng vật chất",
+        "tiêu chuẩn",
+        "bộ mặt tinh thần"
+      ],
+      "acceptable_variants": [
+        [
+          "nền tảng vật chất - kỹ thuật"
+        ],
+        [
+          "tiêu chuẩn phân biệt"
+        ],
+        [
+          "đời sống tinh thần"
+        ]
+      ]
+    },
+    {
+      "id": "clz-27",
+      "source_card_id": "p2-kt-01",
+      "chapter": 1,
+      "difficulty": "easy",
+      "prompt": "Thế giới quan là toàn bộ các quan điểm, quan niệm tổng quát của con người về thế giới; cấu trúc là sự hòa quyện của [___1___] (cơ sở, nền móng), [___2___] và [___3___].",
+      "answers": [
+        "tri thức",
+        "niềm tin",
+        "lý tưởng sống"
+      ],
+      "acceptable_variants": [
+        [
+          "tri thức khoa học"
+        ],
+        [
+          "niềm tin sống"
+        ],
+        [
+          "lí tưởng sống",
+          "lý tưởng"
+        ]
+      ]
+    },
+    {
+      "id": "clz-28",
+      "source_card_id": "p2-kt-01",
+      "chapter": 1,
+      "difficulty": "easy",
+      "prompt": "Trong cấu trúc của thế giới quan, triết học giữ vai trò là [___1___] của thế giới quan.",
+      "answers": [
+        "hạt nhân lý luận"
+      ],
+      "acceptable_variants": [
+        [
+          "hạt nhân lí luận",
+          "hạt nhân"
+        ]
+      ]
+    },
+    {
+      "id": "clz-29",
+      "source_card_id": "p2-kt-02",
+      "chapter": 1,
+      "difficulty": "medium",
+      "prompt": "Phương pháp luận là [___1___], tồn tại dưới 3 hình thái: PPL [___2___], PPL [___3___] và PPL [___4___] (của triết học).",
+      "answers": [
+        "lý luận về phương pháp",
+        "chuyên ngành",
+        "khoa học chung",
+        "khoa học tổng quát"
+      ],
+      "acceptable_variants": [
+        [
+          "lí luận về phương pháp"
+        ],
+        [
+          "PPL chuyên ngành"
+        ],
+        [
+          "PPL khoa học chung"
+        ],
+        [
+          "tổng quát",
+          "PPL tổng quát"
+        ]
+      ]
+    },
+    {
+      "id": "clz-30",
+      "source_card_id": "p2-kt-03",
+      "chapter": 2,
+      "difficulty": "hard",
+      "prompt": "Trong logic khái niệm, [___1___] là tri thức hàm chứa bên trong khái niệm khái quát các thuộc tính cơ bản của sự vật, còn [___2___] là phạm vi biểu đạt hay [___3___] tập hợp các sự vật có cùng thuộc tính đó.",
+      "answers": [
+        "nội hàm",
+        "ngoại diên",
+        "miền xác định"
+      ],
+      "acceptable_variants": [
+        [
+          "nội hàm của khái niệm"
+        ],
+        [
+          "ngoại diên của khái niệm"
+        ],
+        [
+          "biên giới tập hợp"
+        ]
+      ]
+    },
+    {
+      "id": "clz-31",
+      "source_card_id": "p2-kt-04",
+      "chapter": 2,
+      "difficulty": "easy",
+      "prompt": "Theo V.I. Lênin: “Vật chất là một [___1___] dùng để chỉ [___2___] được đem lại cho con người trong [___3___]...”",
+      "answers": [
+        "phạm trù triết học",
+        "thực tại khách quan",
+        "cảm giác"
+      ],
+      "acceptable_variants": [
+        [
+          "phạm trù"
+        ],
+        [
+          "thực tại khách quan bên ngoài"
+        ],
+        [
+          "cảm giác con người"
+        ]
+      ]
+    },
+    {
+      "id": "clz-32",
+      "source_card_id": "p2-kt-04",
+      "chapter": 2,
+      "difficulty": "medium",
+      "prompt": "Hoàn thành phần sau định nghĩa vật chất của V.I. Lênin: “...được cảm giác của chúng ta [___1___], [___2___], [___3___] và tồn tại [___4___] vào cảm giác.”",
+      "answers": [
+        "chép lại",
+        "chụp lại",
+        "phản ánh",
+        "không lệ thuộc"
+      ],
+      "acceptable_variants": [
+        [
+          "sao chép lại"
+        ],
+        [
+          "chụp"
+        ],
+        [
+          "phản ảnh"
+        ],
+        [
+          "không phụ thuộc"
+        ]
+      ]
+    },
+    {
+      "id": "clz-33",
+      "source_card_id": "p2-kt-05",
+      "chapter": 2,
+      "difficulty": "medium",
+      "prompt": "Nguồn gốc tự nhiên của ý thức trải qua tiến hóa phản ánh: phản ánh cơ – lý – hóa (vô cơ) -> phản ánh [___1___] (kích thích -> cảm ứng -> tâm lý động vật bậc cao) -> phản ánh của [___2___].",
+      "answers": [
+        "sinh học",
+        "bộ óc người"
+      ],
+      "acceptable_variants": [
+        [
+          "phản ánh sinh học"
+        ],
+        [
+          "bộ óc con người",
+          "não người"
+        ]
+      ]
+    },
+    {
+      "id": "clz-34",
+      "source_card_id": "p2-kt-05",
+      "chapter": 2,
+      "difficulty": "easy",
+      "prompt": "Nguồn gốc xã hội của ý thức gắn liền với quá trình tiến hóa từ vượn thành người nhờ hai nhân tố quyết định là [___1___] và [___2___].",
+      "answers": [
+        "lao động",
+        "ngôn ngữ"
+      ],
+      "acceptable_variants": [
+        [
+          "hoạt động lao động"
+        ],
+        [
+          "tiếng nói, ngôn ngữ"
+        ]
+      ]
+    },
+    {
+      "id": "clz-35",
+      "source_card_id": "p2-kt-06",
+      "chapter": 2,
+      "difficulty": "medium",
+      "prompt": "[___1___] là sự tác động qua lại trực tiếp gây ra biến đổi; [___2___] xuất hiện đồng thời nhưng chỉ là quan hệ bề ngoài, ngẫu nhiên; còn [___3___] là môi trường, hoàn cảnh giúp nguyên nhân dẫn đến kết quả.",
+      "answers": [
+        "nguyên nhân",
+        "nguyên cớ",
+        "điều kiện"
+      ],
+      "acceptable_variants": [
+        [
+          "Nguyên nhân"
+        ],
+        [
+          "Nguyên cớ"
+        ],
+        [
+          "Điều kiện"
+        ]
+      ]
+    },
+    {
+      "id": "clz-36",
+      "source_card_id": "p2-kt-07",
+      "chapter": 2,
+      "difficulty": "hard",
+      "prompt": "Tính quy luật bằng tỷ số giữa [___1___] trên tổng các đặc tính, biểu thị mức độ [___2___] của 5 đặc tính (bản chất, tất yếu, phổ biến, ổn định, lặp đi lặp lại).",
+      "answers": [
+        "số đặc tính",
+        "xác suất"
+      ],
+      "acceptable_variants": [
+        [
+          "số đặc tính đạt được"
+        ],
+        [
+          "mức độ xác suất"
+        ]
+      ]
+    },
+    {
+      "id": "clz-37",
+      "source_card_id": "p2-kt-07",
+      "chapter": 2,
+      "difficulty": "easy",
+      "prompt": "Vai trò 3 quy luật cơ bản của phép biện chứng duy vật: Quy luật Mâu thuẫn chỉ ra [___1___]; Quy luật Lượng – Chất chỉ ra [___2___]; Quy luật Phủ định của phủ định chỉ ra [___3___].",
+      "answers": [
+        "nguồn gốc, động lực",
+        "cách thức",
+        "khuynh hướng"
+      ],
+      "acceptable_variants": [
+        [
+          "nguồn gốc và động lực"
+        ],
+        [
+          "cách thức vận động, phát triển"
+        ],
+        [
+          "khuynh hướng phát triển"
+        ]
+      ]
+    },
+    {
+      "id": "clz-38",
+      "source_card_id": "p2-kt-10",
+      "chapter": 2,
+      "difficulty": "medium",
+      "prompt": "Quá trình đấu tranh của các mặt đối lập diễn ra qua 3 giai đoạn: (1) [___1___] mâu thuẫn, (2) [___2___] mâu thuẫn và (3) [___3___] mâu thuẫn.",
+      "answers": [
+        "hình thành",
+        "phát triển",
+        "giải quyết"
+      ],
+      "acceptable_variants": [
+        [
+          "hình thành mâu thuẫn"
+        ],
+        [
+          "phát triển mâu thuẫn"
+        ],
+        [
+          "giải quyết mâu thuẫn"
+        ]
+      ]
+    },
+    {
+      "id": "clz-39",
+      "source_card_id": "p2-kt-10",
+      "chapter": 2,
+      "difficulty": "medium",
+      "prompt": "Trong quy luật mâu thuẫn, sự thống nhất của các mặt đối lập là tạm thời, thoáng qua, [___1___]; sự đấu tranh là [___2___]; còn sự [___3___] là kết quả của đấu tranh.",
+      "answers": [
+        "tương đối",
+        "tuyệt đối",
+        "chuyển hóa"
+      ],
+      "acceptable_variants": [
+        [
+          "mang tính tương đối"
+        ],
+        [
+          "mang tính tuyệt đối"
+        ],
+        [
+          "chuyển hóa của các mặt đối lập"
+        ]
+      ]
+    },
+    {
+      "id": "clz-40",
+      "source_card_id": "p2-kt-11",
+      "chapter": 3,
+      "difficulty": "medium",
+      "prompt": "Bốn biểu hiện tính độc lập tương đối của YTXH đối với TTXH gồm: tính [___1___], tính [___2___] (dự báo, vượt trước), tính [___3___] và tính [___4___].",
+      "answers": [
+        "lạc hậu, bảo thủ",
+        "tiên phong",
+        "kế thừa, phát huy",
+        "logic nội tại"
+      ],
+      "acceptable_variants": [
+        [
+          "lạc hậu bảo thủ",
+          "lạc hậu"
+        ],
+        [
+          "vượt trước"
+        ],
+        [
+          "kế thừa"
+        ],
+        [
+          "logic nội tại, tương tác nội tại và vận động tự thân"
+        ]
+      ]
+    },
+    {
+      "id": "clz-41",
+      "source_card_id": "p2-kt-12",
+      "chapter": 3,
+      "difficulty": "medium",
+      "prompt": "Cơ sở hạ tầng là toàn bộ những QHSX hợp thành [___1___] của một xã hội nhất định, gồm 3 bộ phận: QHSX [___2___], QHSX [___3___] và QHSX [___4___].",
+      "answers": [
+        "cơ cấu kinh tế",
+        "thống trị",
+        "tàn dư",
+        "mầm mống"
+      ],
+      "acceptable_variants": [
+        [
+          "cơ cấu kinh tế của xã hội"
+        ],
+        [
+          "QHSX thống trị"
+        ],
+        [
+          "tàn dư của xã hội cũ",
+          "QHSX tàn dư"
+        ],
+        [
+          "mầm mống của xã hội tương lai",
+          "QHSX mầm mống"
+        ]
+      ]
+    },
+    {
+      "id": "clz-42",
+      "source_card_id": "p2-kt-13",
+      "chapter": 3,
+      "difficulty": "easy",
+      "prompt": "Kiến trúc thượng tầng hình thành trên một cơ sở hạ tầng nhất định, có cấu trúc gồm 2 bộ phận: các [___1___] (chính trị, pháp quyền, triết học, đạo đức...) và các [___2___] (nhà nước, đảng phái, giáo hội, đoàn thể...).",
+      "answers": [
+        "quan điểm tư tưởng",
+        "thiết chế xã hội tương ứng"
+      ],
+      "acceptable_variants": [
+        [
+          "hệ thống quan điểm tư tưởng",
+          "quan điểm"
+        ],
+        [
+          "thiết chế xã hội",
+          "các thiết chế xã hội"
+        ]
+      ]
+    },
+    {
+      "id": "clz-43",
+      "source_card_id": "p2-kt-14",
+      "chapter": 4,
+      "difficulty": "medium",
+      "prompt": "Thực tiễn là toàn bộ [___1___] có tính lịch sử - xã hội cải tạo thế giới khách quan, gồm 3 hình thức (sản xuất vật chất, [___2___], [___3___]) và 4 vai trò (cơ sở, mục đích, động lực, [___4___] của nhận thức).",
+      "answers": [
+        "hoạt động vật chất",
+        "chính trị - xã hội",
+        "thực nghiệm khoa học",
+        "tiêu chuẩn"
+      ],
+      "acceptable_variants": [
+        [
+          "những hoạt động vật chất"
+        ],
+        [
+          "chính trị xã hội"
+        ],
+        [
+          "hoạt động thực nghiệm khoa học"
+        ],
+        [
+          "tiêu chuẩn của chân lý"
+        ]
+      ]
+    },
+    {
+      "id": "clz-44",
+      "source_card_id": "p2-kt-15",
+      "chapter": 4,
+      "difficulty": "medium",
+      "prompt": "Nhận thức cảm tính gồm 3 cấp độ: [___1___] -> tri giác -> [___2___]. Nhận thức lý tính gồm 3 cấp độ kết quả: hình ảnh về [___3___] -> bản chất -> [___4___].",
+      "answers": [
+        "cảm giác",
+        "biểu tượng",
+        "mối liên hệ",
+        "quy luật"
+      ],
+      "acceptable_variants": [
+        [
+          "Cảm giác"
+        ],
+        [
+          "Biểu tượng"
+        ],
+        [
+          "các mối liên hệ"
+        ],
+        [
+          "hình ảnh về quy luật"
+        ]
+      ]
+    },
+    {
+      "id": "clz-45",
+      "source_card_id": "p2-kt-16",
+      "chapter": 4,
+      "difficulty": "hard",
+      "prompt": "Theo V.I. Lênin: “Từ [___1___] đến [___2___], và từ tư duy trừu tượng đến thực tiễn...” Cần tránh 2 khuynh hướng sai lầm: đề cao cảm tính rơi vào [___3___], đề cao lý tính rơi vào [___4___].",
+      "answers": [
+        "trực quan sinh động",
+        "tư duy trừu tượng",
+        "chủ nghĩa duy giác, duy cảm",
+        "chủ nghĩa duy lý"
+      ],
+      "acceptable_variants": [
+        [
+          "nhận thức cảm tính"
+        ],
+        [
+          "nhận thức lý tính"
+        ],
+        [
+          "duy giác, duy cảm",
+          "chủ nghĩa duy cảm"
+        ],
+        [
+          "duy lý"
+        ]
+      ]
+    }
+  ]
+}

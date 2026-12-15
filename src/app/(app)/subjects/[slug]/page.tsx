@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { Badge, Card, Icon, Skeleton, buttonClass } from "@/components/ui";
@@ -11,6 +11,7 @@ import { examChaptersOf } from "@/lib/exam/chapters";
 import { formatDateTime, formatDuration, formatScore } from "@/lib/exam/format";
 import { chapterExamSummaries, supportsChapterExam } from "@/lib/generators/chapter-exam";
 import { practiceChapters } from "@/lib/practice/practice";
+import { DEDICATED_SUBJECT_HREFS } from "@/lib/subject-routes";
 import type { BlueprintPart, EngineType, Subject } from "@/lib/types/exam";
 import { PracticePanel } from "./practice-panel";
 import { StartExamForm } from "./start-exam-form";
@@ -56,6 +57,9 @@ export default function SubjectPage({ params }: PageProps<"/subjects/[slug]">) {
 async function SubjectDetail({ params }: { params: Promise<{ slug: string }> }) {
   await connection();
   const { slug } = await params;
+  // Môn có trang ôn tập riêng (vd. Triết) không dùng luồng đề trắc nghiệm.
+  const dedicatedHref = DEDICATED_SUBJECT_HREFS[slug];
+  if (dedicatedHref) redirect(dedicatedHref);
   const subject = await getSubjectBySlug(slug);
   if (!subject) notFound();
 

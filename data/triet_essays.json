@@ -1,0 +1,1105 @@
+{
+  "meta": {
+    "course": "Triết học Mác - Lênin (3 tín chỉ)",
+    "lecturer": "TS. Nguyễn Trung Thành",
+    "exam_format": {
+      "duration_minutes": 75,
+      "mode": "Tự luận đề đóng (không sử dụng tài liệu)",
+      "part1_points": 2,
+      "part2_points": 8,
+      "part2_requirements": [
+        "Trình bày nhận thức, hiểu biết về 1 vấn đề phải đảm bảo: (1) Các khái niệm, kết cấu (nếu có); (2) Nội dung hoặc mối quan hệ biện chứng; (3) Ý nghĩa phương pháp luận (riêng Vấn đề 3 là Giá trị khoa học của định nghĩa).",
+        "Vận dụng lý luận đã trình bày để phân tích, đánh giá luận điểm/quan điểm được nêu trong đề thi."
+      ]
+    },
+    "total_problems": 9,
+    "excluded_problems": [
+      2,
+      7,
+      9,
+      12
+    ]
+  },
+  "problems": [
+    {
+      "id": "vd-01",
+      "number": 1,
+      "chapter": 2,
+      "chapter_name": "Chương 2: Triết học về tự nhiên",
+      "title": "Nguyên lý về mối liên hệ phổ biến",
+      "sample_prompts": [
+        {
+          "statement": "Mọi sự vật, hiện tượng trong thế giới tồn tại độc lập, tách biệt nhau, cái này bên cạnh cái kia mà không có mối liên hệ ràng buộc lẫn nhau.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về nguyên lý về mối liên hệ phổ biến theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm trên sai lầm, mang tính siêu hình, phiến diện. Theo phép biện chứng duy vật, không có sự vật nào tồn tại cô lập ngoài mối liên hệ; mọi sự vật đều ràng buộc, quy định, tác động qua lại nhau trên cơ sở tính thống nhất vật chất của thế giới. Cần vận dụng nguyên tắc liên hệ, toàn diện và lịch sử - cụ thể để bác bỏ."
+        },
+        {
+          "statement": "Khi xem xét, giải quyết một vấn đề chỉ cần chú ý đến một yếu tố duy nhất, không cần quan tâm đến hoàn cảnh hay các yếu tố liên quan khác.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về nguyên lý về mối liên hệ phổ biến theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm vì vi phạm nguyên tắc toàn diện và nguyên tắc lịch sử - cụ thể; cần xem xét tổng hòa các mối liên hệ trong không gian, thời gian cụ thể."
+        },
+        {
+          "statement": "Mối liên hệ giữa các sự vật, hiện tượng không phải là cái vốn có của thế giới tự nhiên mà do ý chí, tư duy chủ quan của con người gán ghép vào để dễ nhận thức.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về nguyên lý về mối liên hệ phổ biến theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, mang tính duy tâm chủ quan. Mối liên hệ có tính khách quan, là thuộc tính vốn có của bản thân thế giới vật chất, tồn tại độc lập với ý thức con người trên cơ sở tính thống nhất vật chất của thế giới; con người chỉ phát hiện và nhận thức mối liên hệ chứ không tự gán ghép."
+        },
+        {
+          "statement": "Các sự vật, hiện tượng trong thế giới có liên hệ với nhau, nhưng đó chỉ là sự tác động một chiều từ sự vật này sang sự vật khác chứ không có sự quy định, ảnh hưởng ngược trở lại.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về nguyên lý về mối liên hệ phổ biến theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm nửa đúng nửa sai, mang tính phiến diện. Đúng ở chỗ thừa nhận sự tồn tại của mối liên hệ, nhưng sai khi cắt xén thành tác động một chiều; theo phép biện chứng duy vật, mối liên hệ là sự ràng buộc, quy định, phụ thuộc và tác động qua lại lẫn nhau giữa các sự vật, hiện tượng."
+        },
+        {
+          "statement": "Trong học tập đại học hiện nay, sinh viên chỉ cần tập trung học thật giỏi các môn chuyên ngành và sử dụng thành thạo công cụ AI là đủ thành công, không cần quan tâm đến các môn đại cương, kỹ năng mềm hay bối cảnh thị trường lao động.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về nguyên lý về mối liên hệ phổ biến theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, phiến diện trong thực tiễn học tập hiện đại. Vi phạm nguyên tắc toàn diện và nguyên tắc lịch sử - cụ thể: năng lực nghề nghiệp là kết quả tổng hòa của nhiều mối liên hệ (nền tảng tư duy đại cương, kiến thức chuyên ngành, công cụ công nghệ, kỹ năng xã hội và nhu cầu cụ thể của thị trường lao động)."
+        },
+        {
+          "statement": "Trong thời đại toàn cầu hóa, khi xây dựng chiến lược phát triển cho một doanh nghiệp trong nước, chỉ cần sao chép nguyên mẫu mô hình thành công từ nước ngoài mà không cần tính đến điều kiện văn hóa, pháp lý và nguồn lực cụ thể ở địa phương.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về nguyên lý về mối liên hệ phổ biến theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm vì vi phạm nguyên tắc lịch sử - cụ thể và bỏ qua tính phong phú, đa dạng của mối liên hệ. Mọi mô hình kinh tế đều tồn tại và phát huy tác dụng trong không gian, thời gian và tổng hòa các mối liên hệ cụ thể; sao chép máy móc tách rời hoàn cảnh sẽ dẫn đến thất bại."
+        }
+      ],
+      "rubric": [
+        {
+          "id": "khai_niem",
+          "name": "1. Khái niệm",
+          "weight": 15,
+          "required_points": [
+            "Khái niệm Mối liên hệ: chỉ sự ràng buộc, quy định, phụ thuộc lẫn nhau; sự làm tiền đề, điều kiện tồn tại cho nhau; sự tác động qua lại và ảnh hưởng lẫn nhau của các sự vật, hiện tượng.",
+            "Khái niệm Mối liên hệ phổ biến: chỉ sự tồn tại bao trùm rộng khắp của các mối liên hệ đó trong mọi phạm vi, lĩnh vực khác nhau của thế giới."
+          ],
+          "keywords": [
+            "ràng buộc",
+            "quy định",
+            "phụ thuộc",
+            "tiền đề",
+            "tác động qua lại",
+            "bao trùm rộng khắp",
+            "mọi phạm vi, lĩnh vực"
+          ]
+        },
+        {
+          "id": "tinh_chat",
+          "name": "2. Tính chất của mối liên hệ",
+          "weight": 20,
+          "required_points": [
+            "Tính khách quan: thuộc tính vốn có của bản thân thế giới/sự vật, tồn tại độc lập với nhận thức, hiểu biết của con người.",
+            "Tính phổ biến: tồn tại phổ biến, phổ quát trong mọi phạm vi, lĩnh vực khác nhau của thế giới.",
+            "Tính phong phú, đa dạng: muôn màu muôn vẻ về dạng thức (hình thức), phương thức, vị trí và vai trò, tác dụng.",
+            "Tính tác dụng: quy định sự tồn tại, vận động và biến đổi của vật chất, của sự vật, hiện tượng."
+          ],
+          "keywords": [
+            "khách quan",
+            "phổ biến",
+            "phong phú, đa dạng",
+            "tác dụng",
+            "độc lập với nhận thức"
+          ]
+        },
+        {
+          "id": "noi_dung",
+          "name": "3. Nội dung của nguyên lý (4 nội dung)",
+          "weight": 30,
+          "required_points": [
+            "Nội dung 1: Mọi sự vật, hiện tượng, yếu tố bộ phận, giai đoạn quá trình đều có mối liên hệ, ràng buộc, tác động qua lại; không có gì tồn tại độc lập, tách biệt ngoài mối liên hệ.",
+            "Nội dung 2: Mối liên hệ là phương thức, điều kiện quy định sự tồn tại hay không tồn tại; thông qua mối liên hệ sự vật mới bộc lộ là cái gì, như thế nào và phân biệt với cái khác.",
+            "Nội dung 3: Tổng thể các mối liên hệ tạo thành bức tranh tổng quát gồm 3 phương diện kết cấu: dạng thức (vật chất-ý thức, cái riêng-cái chung, nhân-quả, tất nhiên-ngẫu nhiên, nội dung-hình thức, bản chất-hiện tượng, khả năng-hiện thực), phương thức (trực tiếp-gián tiếp, trong-ngoài, trên-dưới, dọc-ngang), vị trí/vai trò (cơ bản-không cơ bản, chủ yếu-thứ yếu, bản chất-không bản chất).",
+            "Nội dung 4: Cơ sở của mọi mối liên hệ là tính thống nhất vật chất của thế giới; không có tính thống nhất vật chất thì không có bất kỳ mối liên hệ nào."
+          ],
+          "keywords": [
+            "không tồn tại ngoài mối liên hệ",
+            "phương thức, điều kiện tồn tại",
+            "bức tranh tổng quát",
+            "dạng thức",
+            "phương thức",
+            "vị trí, vai trò",
+            "tính thống nhất vật chất"
+          ]
+        },
+        {
+          "id": "y_nghia_ppl",
+          "name": "4. Ý nghĩa phương pháp luận",
+          "weight": 20,
+          "required_points": [
+            "Nguyên tắc liên hệ: không đặt vấn đề có hay không có mối liên hệ mà phải tìm kiếm, xác định mối liên hệ thực sự của sự vật, hiện tượng.",
+            "Nguyên tắc toàn diện: xem xét đầy đủ tất cả các mối liên hệ, tính đến tổng hòa các mối liên hệ muôn vẻ của sự vật.",
+            "Nguyên tắc lịch sử - cụ thể: đặt sự vật vào không gian, thời gian và các mối liên hệ cụ thể để nghiên cứu, không tách rời sự vật khỏi mối liên hệ của nó."
+          ],
+          "keywords": [
+            "nguyên tắc liên hệ",
+            "nguyên tắc toàn diện",
+            "nguyên tắc lịch sử - cụ thể",
+            "không gian, thời gian cụ thể"
+          ]
+        },
+        {
+          "id": "danh_gia_luan_diem",
+          "name": "5. Vận dụng đánh giá luận điểm",
+          "weight": 15,
+          "required_points": [
+            "Xác định rõ luận điểm nêu trong đề là đúng, sai hay phiến diện.",
+            "Vận dụng trực tiếp nội dung và các nguyên tắc phương pháp luận vừa trình bày để lập luận, phê phán hoặc chứng minh và rút ra bài học thực tiễn."
+          ],
+          "keywords": [
+            "đánh giá",
+            "vận dụng",
+            "siêu hình",
+            "biện chứng",
+            "thực tiễn"
+          ]
+        }
+      ],
+      "model_outline": "1. Khái niệm: Mối liên hệ; Mối liên hệ phổ biến.\n2. Tính chất (4): Khách quan; Phổ biến; Phong phú, đa dạng; Tác dụng.\n3. Nội dung (4): (1) Liên hệ, ràng buộc qua lại; (2) Phương thức, điều kiện bộc lộ tồn tại; (3) Kết cấu bức tranh tổng quát (dạng thức, phương thức, vị trí vai trò); (4) Cơ sở là tính thống nhất vật chất của thế giới.\n4. Ý nghĩa PPL (3 nguyên tắc): Nguyên tắc liên hệ; Nguyên tắc toàn diện; Nguyên tắc lịch sử - cụ thể.\n5. Đánh giá luận điểm: Nhận xét đúng/sai dựa trên cơ sở lý luận và liên hệ thực tiễn.",
+      "sample_essay": "1. Khái niệm\n\nTrong phép biện chứng duy vật, mối liên hệ chỉ sự ràng buộc, quy định, phụ thuộc lẫn nhau; sự làm tiền đề, điều kiện tồn tại cho nhau; sự tác động qua lại và ảnh hưởng lẫn nhau giữa các sự vật, hiện tượng hay các bộ phận trong một sự vật.\n\nMối liên hệ phổ biến chỉ sự tồn tại bao trùm rộng khắp của các mối liên hệ đó trong mọi phạm vi, lĩnh vực khác nhau của thế giới: tự nhiên, xã hội và tư duy.\n\n2. Tính chất của mối liên hệ\n\nMối liên hệ phổ biến có bốn tính chất cơ bản:\n- Tính khách quan: Là thuộc tính vốn có của bản thân sự vật và thế giới, tồn tại độc lập với nhận thức, ý muốn chủ quan của con người.\n- Tính phổ biến: Tồn tại phổ quát trong mọi phạm vi, lĩnh vực khác nhau của thế giới.\n- Tính phong phú, đa dạng: Biểu hiện muôn màu muôn vẻ về dạng thức, phương thức, vị trí, vai trò và tác dụng.\n- Tính tác dụng: Quy định sự tồn tại, vận động và biến đổi của vật chất, của các sự vật, hiện tượng.\n\n3. Nội dung của nguyên lý\n\nNguyên lý về mối liên hệ phổ biến gồm bốn nội dung cốt lõi:\n- Thứ nhất, mọi sự vật, hiện tượng, yếu tố bộ phận, giai đoạn quá trình đều liên hệ, ràng buộc, tác động qua lại nhau; không có sự vật nào độc lập, tách biệt hay không tồn tại ngoài mối liên hệ.\n- Thứ hai, mối liên hệ là phương thức, điều kiện tồn tại hay không tồn tại của sự vật. Nhờ mối liên hệ, sự vật mới bộc lộ bản thân nó là cái gì, như thế nào và phân biệt với cái khác.\n- Thứ ba, tổng thể các mối liên hệ tạo nên bức tranh tổng quát gồm ba phương diện kết cấu: dạng thức (vật chất – ý thức, cái riêng – cái chung, nhân – quả, tất nhiên – ngẫu nhiên, nội dung – hình thức, bản chất – hiện tượng, khả năng – hiện thực); phương thức (trực tiếp – gián tiếp, trong – ngoài, trên – dưới, dọc – ngang); và vị trí, vai trò (cơ bản – không cơ bản, chủ yếu – thứ yếu, bản chất – không bản chất).\n- Thứ tư, cơ sở của mọi mối liên hệ là tính thống nhất vật chất của thế giới. Không có tính thống nhất vật chất thì không có bất kỳ mối liên hệ nào.\n\n4. Ý nghĩa phương pháp luận\n\nNguyên lý đặt ra ba nguyên tắc phương pháp luận:\n- Nguyên tắc liên hệ: Không đặt vấn đề có hay không có mối liên hệ mà phải chủ động tìm kiếm, xác định mối liên hệ thực sự của sự vật, hiện tượng.\n- Nguyên tắc toàn diện: Xem xét đầy đủ tất cả các mối liên hệ, tính đến tổng hòa các mối liên hệ muôn vẻ của sự vật, đồng thời phân biệt vị trí, vai trò từng mối liên hệ để tránh phiến diện hoặc chiết trung.\n- Nguyên tắc lịch sử - cụ thể: Đặt sự vật vào đúng không gian, thời gian cụ thể và các mối liên hệ cụ thể để nghiên cứu, không tách rời sự vật khỏi mối liên hệ của nó.\n\n5. Vận dụng đánh giá luận điểm\n\nLuận điểm: \"Mọi sự vật, hiện tượng trong thế giới tồn tại độc lập, tách biệt nhau, cái này bên cạnh cái kia mà không có mối liên hệ ràng buộc lẫn nhau\" là hoàn toàn sai lầm, mang tư duy siêu hình, phiến diện.\n\nLuận điểm này phủ nhận tính khách quan, tính phổ biến của mối liên hệ và trái ngược với tính thống nhất vật chất của thế giới. Thực tiễn khoa học và đời sống chứng minh mọi sự vật đều gắn kết chặt chẽ: một cơ thể sinh vật không thể tồn tại nếu tách rời hệ sinh thái; một doanh nghiệp hay nền kinh tế quốc gia luôn chịu sự chi phối của thị trường, pháp lý và chuỗi cung ứng toàn cầu. Nếu tách biệt hoàn toàn, sự vật không thể tồn tại và bộc lộ thuộc tính.\n\nVận dụng phép biện chứng vào thực tiễn học tập và công việc, cần quán triệt nguyên tắc liên hệ, nguyên tắc toàn diện và nguyên tắc lịch sử - cụ thể: nhìn vấn đề đa chiều, xác định khâu trọng tâm và điều chỉnh giải pháp phù hợp từng điều kiện thực tế."
+    },
+    {
+      "id": "vd-03",
+      "number": 3,
+      "chapter": 2,
+      "chapter_name": "Chương 2: Triết học về tự nhiên",
+      "title": "Định nghĩa vật chất của V.I. Lênin",
+      "sample_prompts": [
+        {
+          "statement": "Khi khoa học hiện đại phát hiện ra nguyên tử không phải là phần tử nhỏ nhất bất biến mà còn có thể phân chia được thì vật chất đã tiêu tan mất.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về định nghĩa vật chất của V.I. Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm vì đồng nhất phạm trù vật chất triết học với một dạng vật thể cụ thể (nguyên tử). Định nghĩa của Lênin chỉ rõ vật chất là thực tại khách quan tồn tại không lệ thuộc cảm giác; cái 'tiêu tan' chỉ là giới hạn hiểu biết cũ của con người, không phải vật chất tiêu tan."
+        },
+        {
+          "statement": "Chỉ những vật thể có khối lượng, hình dáng cụ thể mà con người có thể trực tiếp cầm nắm hay nhìn thấy bằng mắt thường mới được gọi là vật chất.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về định nghĩa vật chất của V.I. Lênin theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, mang tính siêu hình, máy móc (đồng nhất phạm trù vật chất triết học với vật thể hữu hình). Theo Lênin, vật chất chỉ thực tại khách quan nói chung — bao gồm cả điện trường, từ trường, bức xạ hay các quan hệ xã hội vật chất — miễn là tồn tại không lệ thuộc vào cảm giác."
+        },
+        {
+          "statement": "Thế giới vật chất bên ngoài thực chất chỉ là phức hợp các cảm giác của con người; nếu không có cảm giác của con người thì không có bất kỳ thực tại nào tồn tại.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về định nghĩa vật chất của V.I. Lênin theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, mang tính duy tâm chủ quan (quan điểm của Berkeley, Mach). Định nghĩa vật chất của Lênin khẳng định thực tại khách quan tồn tại tự nó, bên ngoài và không lệ thuộc vào cảm giác; thực tại khách quan có trước và là nguồn gốc đem lại cảm giác cho con người."
+        },
+        {
+          "statement": "Thực tại khách quan tồn tại độc lập với ý thức con người, nhưng giác quan và tư duy của con người hoàn toàn bất lực, không bao giờ phản ánh được thực tại ấy.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về định nghĩa vật chất của V.I. Lênin theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm nửa đúng nửa sai. Vế đầu đúng về mặt bản thể luận (thừa nhận thực tại khách quan độc lập với ý thức), nhưng vế sau sai lầm vì rơi vào thuyết bất khả tri; vế 3 định nghĩa của Lênin khẳng định thực tại khách quan được cảm giác của con người chép lại, chụp lại, phản ánh, tức con người hoàn toàn có khả năng nhận thức được thế giới."
+        },
+        {
+          "statement": "Trong kỷ nguyên công nghệ số, sóng vô tuyến, trường điện từ hay dữ liệu lưu trữ trên máy chủ đám mây không thể cầm nắm trực tiếp nên chúng không phải là vật chất, điều đó chứng tỏ định nghĩa vật chất của V.I. Lênin đã lỗi thời.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về định nghĩa vật chất của V.I. Lênin theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm. Sóng vô tuyến, trường điện từ và tín hiệu vật lý lưu dữ liệu trên phần cứng máy chủ đều là những dạng thực tại khách quan tồn tại không lệ thuộc cảm giác con người. Định nghĩa của Lênin không những không lỗi thời mà còn mở đường khoa học cho việc nhận diện các dạng tồn tại phi vật thể rắn của vật chất hiện đại."
+        },
+        {
+          "statement": "Trong lĩnh vực kinh tế - xã hội, các quan hệ sản xuất, quy luật cung – cầu hay cơ sở hạ tầng kinh tế không thể áp dụng phạm trù vật chất của V.I. Lênin vì chúng không phải đối tượng đo lường trong phòng thí nghiệm vật lý.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về định nghĩa vật chất của V.I. Lênin theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm vì thu hẹp phạm trù vật chất triết học về đối tượng của vật lý học. Định nghĩa của Lênin bao quát cả lĩnh vực xã hội: những điều kiện sinh hoạt vật chất và quan hệ kinh tế khách quan tồn tại độc lập với ý muốn chủ quan của con người đều thuộc thực tại khách quan, tạo cơ sở cho chủ nghĩa duy vật lịch sử."
+        }
+      ],
+      "rubric": [
+        {
+          "id": "dinh_nghia",
+          "name": "1. Nguyên văn định nghĩa vật chất của V.I. Lênin",
+          "weight": 15,
+          "required_points": [
+            "Trích dẫn chính xác định nghĩa: 'Vật chất là một phạm trù triết học dùng để chỉ thực tại khách quan được đem lại cho con người trong cảm giác, được cảm giác của chúng ta chép lại, chụp lại, phản ánh và tồn tại không lệ thuộc vào cảm giác'."
+          ],
+          "keywords": [
+            "phạm trù triết học",
+            "thực tại khách quan",
+            "đem lại cho con người trong cảm giác",
+            "chép lại, chụp lại, phản ánh",
+            "không lệ thuộc vào cảm giác"
+          ]
+        },
+        {
+          "id": "noi_dung_khoa_hoc",
+          "name": "2. Phân tích nội dung khoa học của định nghĩa (4 vế)",
+          "weight": 40,
+          "required_points": [
+            "Vế 1 ('Vật chất là phạm trù triết học dùng để chỉ thực tại khách quan'): phân biệt cái biểu đạt (phạm trù 'vật chất', thuộc chủ thể nhận thức/tư duy) và cái được biểu đạt (thực tại khách quan, thuộc khách thể tồn tại bên ngoài con người).",
+            "Vế 2 ('Thực tại khách quan được đem lại cho con người trong cảm giác'): thực tại khách quan là nguồn gốc, nguyên nhân sinh ra cảm giác -> vật chất có trước, ý thức có sau, vật chất quyết định ý thức.",
+            "Vế 3 ('được cảm giác của chúng ta chép lại, chụp lại, phản ánh'): thực tại khách quan là đối tượng được phản ánh (nguyên bản, bản gốc), cảm giác là cái phản ánh (phiên bản, bản sao) -> con người có thể nhận thức được thế giới.",
+            "Vế 4 ('tồn tại không lệ thuộc vào cảm giác'): thực tại khách quan tồn tại bên ngoài con người, tự nó, do nó, bởi nó, vì nó, kể cả khi không có con người và cảm giác."
+          ],
+          "keywords": [
+            "cái biểu đạt",
+            "cái được biểu đạt",
+            "có trước",
+            "quyết định",
+            "nguyên bản",
+            "bản sao",
+            "tồn tại tự nó",
+            "không phụ thuộc cảm giác"
+          ]
+        },
+        {
+          "id": "gia_tri_khoa_hoc",
+          "name": "3. Giá trị khoa học của định nghĩa (3 giá trị)",
+          "weight": 30,
+          "required_points": [
+            "Giá trị đối với triết học: giải quyết triệt để cả hai mặt của vấn đề cơ bản của triết học trên lập trường CNDVBC (bản thể luận: vật chất thứ nhất quyết định ý thức thứ hai; nhận thức luận: vật chất là nguồn gốc nhận thức, con người nhận thức được thế giới).",
+            "Giá trị đối với lịch sử triết học: khắc phục hạn chế của các quan điểm duy vật trước đây, đặc biệt là chủ nghĩa duy vật siêu hình, máy móc.",
+            "Giá trị đối với các khoa học: phân biệt phạm trù 'vật chất' trong triết học (đặc tính chung nhất) với vật chất trong khoa học cụ thể (vật thể, kết cấu cụ thể) -> giúp các nhà khoa học an tâm, vững bước đi sâu nghiên cứu."
+          ],
+          "keywords": [
+            "giải quyết triệt để",
+            "bản thể luận",
+            "nhận thức luận",
+            "duy vật siêu hình",
+            "khoa học cụ thể",
+            "đặc tính chung nhất"
+          ]
+        },
+        {
+          "id": "danh_gia_luan_diem",
+          "name": "4. Vận dụng đánh giá luận điểm",
+          "weight": 15,
+          "required_points": [
+            "Nhận định rõ đúng/sai của luận điểm đề bài.",
+            "Vận dụng 4 nội dung và 3 giá trị khoa học của định nghĩa Lênin để lập luận thuyết phục."
+          ],
+          "keywords": [
+            "đánh giá",
+            "vận dụng",
+            "khủng hoảng vật lý",
+            "duy tâm",
+            "thực tại khách quan"
+          ]
+        }
+      ],
+      "model_outline": "1. Định nghĩa vật chất của V.I. Lênin (nguyên văn).\n2. Phân tích 4 nội dung khoa học: (1) Phạm trù chỉ thực tại khách quan (cái biểu đạt vs cái được biểu đạt); (2) Đem lại trong cảm giác (vật chất có trước quyết định); (3) Chép lại, chụp lại, phản ánh (nguyên bản vs bản sao); (4) Tồn tại không lệ thuộc vào cảm giác.\n3. Giá trị khoa học (3): Đối với triết học; Đối với lịch sử triết học; Đối với các khoa học cụ thể.\n4. Đánh giá luận điểm.",
+      "sample_essay": "1. Nguyên văn định nghĩa vật chất của V.I. Lênin\n\nV.I. Lênin định nghĩa: \"Vật chất là một phạm trù triết học dùng để chỉ thực tại khách quan được đem lại cho con người trong cảm giác, được cảm giác của chúng ta chép lại, chụp lại, phản ánh và tồn tại không lệ thuộc vào cảm giác\".\n\n2. Phân tích nội dung khoa học của định nghĩa\n\nĐịnh nghĩa hàm chứa bốn nội dung khoa học tương ứng với bốn vế:\n- Vế 1 (\"Vật chất là một phạm trù triết học dùng để chỉ thực tại khách quan\"): Lênin phân biệt rõ cái biểu đạt và cái được biểu đạt. Phạm trù \"vật chất\" là cái biểu đạt, thuộc về chủ thể nhận thức và tư duy; còn \"thực tại khách quan\" là cái được biểu đạt, thuộc về khách thể tồn tại bên ngoài con người. Thuộc tính chung nhất của mọi dạng vật chất là tính thực tại khách quan.\n- Vế 2 (\"được đem lại cho con người trong cảm giác\"): Thực tại khách quan là nguồn gốc, nguyên nhân sinh ra cảm giác. Điều này khẳng định vật chất có trước, ý thức có sau, vật chất quyết định ý thức.\n- Vế 3 (\"được cảm giác của chúng ta chép lại, chụp lại, phản ánh\"): Thực tại khách quan là đối tượng được phản ánh (nguyên bản, bản gốc), còn cảm giác là cái phản ánh (phiên bản, bản sao). Qua đó khẳng định con người có khả năng nhận thức được thế giới.\n- Vế 4 (\"tồn tại không lệ thuộc vào cảm giác\"): Thực tại khách quan tồn tại tự nó, do nó, bởi nó, vì nó, hoàn toàn không phụ thuộc cảm giác, kể cả khi chưa có con người.\n\n3. Giá trị khoa học của định nghĩa\n\nĐịnh nghĩa vật chất của V.I. Lênin có ba giá trị khoa học to lớn:\n- Đối với triết học: Giải quyết triệt để cả hai mặt vấn đề cơ bản của triết học trên lập trường chủ nghĩa duy vật biện chứng — về bản thể luận (vật chất thứ nhất, quyết định ý thức thứ hai) và về nhận thức luận (vật chất là nguồn gốc nhận thức, bác bỏ bất khả tri luận).\n- Đối với lịch sử triết học: Khắc phục triệt để hạn chế của các quan điểm duy vật trước đó, nhất là chủ nghĩa duy vật siêu hình, máy móc vốn quy vật chất về một dạng vật thể cụ thể.\n- Đối với các khoa học cụ thể: Phân biệt rõ phạm trù \"vật chất\" trong triết học (chỉ đặc tính chung nhất là thực tại khách quan) với vật chất trong khoa học cụ thể (vật thể, kết cấu cụ thể), giúp các nhà khoa học an tâm, vững bước đi sâu nghiên cứu cấu trúc thế giới.\n\n4. Vận dụng đánh giá luận điểm\n\nLuận điểm: \"Khi khoa học hiện đại phát hiện ra nguyên tử không phải là phần tử nhỏ nhất bất biến mà còn có thể phân chia được thì vật chất đã tiêu tan mất\" là hoàn toàn sai lầm.\n\nSai lầm của luận điểm bắt nguồn từ tư duy duy vật siêu hình khi đồng nhất phạm trù vật chất triết học với một dạng vật thể cụ thể là nguyên tử. Cuối thế kỷ XIX – đầu thế kỷ XX, các phát minh về điện tử và phóng xạ gây ra cuộc khủng hoảng vật lý; chủ nghĩa duy tâm đã lợi dụng điều này để tuyên bố \"vật chất tiêu tan\".\n\nVận dụng định nghĩa của V.I. Lênin, vật chất không hề tiêu tan. Cái mất đi chỉ là giới hạn nhận thức cũ của con người về nguyên tử. Các hạt vi mô, điện trường hay năng lượng tuy không mang hình dáng cơ học cổ điển nhưng vẫn là thực tại khách quan tồn tại không lệ thuộc vào cảm giác. Do đó, tiến bộ khoa học hiện đại càng củng cố giá trị bền vững của định nghĩa vật chất của V.I. Lênin."
+    },
+    {
+      "id": "vd-04",
+      "number": 4,
+      "chapter": 2,
+      "chapter_name": "Chương 2: Triết học về tự nhiên",
+      "title": "Hình thức tồn tại, phương thức tồn tại, diễn biến tồn tại của vật chất",
+      "sample_prompts": [
+        {
+          "statement": "Có thể giải thích toàn bộ các hiện tượng sinh học và xã hội phức tạp chỉ bằng các quy luật chuyển động cơ học đơn thuần.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về hình thức tồn tại, phương thức tồn tại, diễn biến tồn tại của vật chất theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm trên sai lầm (chủ nghĩa duy vật cơ giới/siêu hình). Mỗi hình thái tồn tại của vật chất ở 5 phương diện (cơ, lý, hóa, sinh, xã hội) có đặc trưng chất, phương thức và hình thức vận động riêng; không được đồng nhất hay quy mọi hình thức vận động cao hơn về vận động cơ học."
+        },
+        {
+          "statement": "Trong tự nhiên tồn tại những sự vật vật chất đứng im tuyệt đối, không hề có bất kỳ sự tương tác hay biến đổi nào diễn ra bên trong nó.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về hình thức tồn tại, phương thức tồn tại, diễn biến tồn tại của vật chất theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, mang tính siêu hình. Vật chất là thể thống nhất biện chứng gắn liền với tương tác và vận động; vận động là tuyệt đối, vĩnh viễn, còn đứng im chỉ là tương đối, tạm thời trong một mối liên hệ hoặc một hình thức vận động nhất định."
+        },
+        {
+          "statement": "Vận động của thế giới vật chất không phải là thuộc tính tự thân của vật chất mà bắt nguồn từ một 'cú hích đầu tiên' hay một lực lượng tinh thần siêu nhiên bên ngoài thế giới.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về hình thức tồn tại, phương thức tồn tại, diễn biến tồn tại của vật chất theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, mang tính duy tâm thần bí (tách rời vật chất khỏi vận động). Vật chất luôn gắn liền với liên hệ, tương tác và tự thân vận động; vật chất và vận động không tự sinh ra, không tự mất đi mà được bảo toàn và tồn tại vĩnh viễn."
+        },
+        {
+          "statement": "Vật chất tồn tại ở năm phương diện từ cơ học đến xã hội, nhưng mỗi phương diện vận động hoàn toàn độc lập, khép kín, không có sự liên hệ hay chuyển hóa qua lại với nhau.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về hình thức tồn tại, phương thức tồn tại, diễn biến tồn tại của vật chất theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm nửa đúng nửa sai. Đúng khi thừa nhận sự khác biệt về chất giữa 5 phương diện tồn tại của vật chất, nhưng sai khi tách rời chúng thành các lĩnh vực khép kín; thực tế các hình thái tồn tại và vận động luôn liên hệ, tác động qua lại và chuyển hóa lẫn nhau (vận động cao bao hàm vận động thấp hơn)."
+        },
+        {
+          "statement": "Sự phát triển vượt bậc của công nghệ năng lượng và trí tuệ nhân tạo hiện đại cho phép con người tạo ra vật chất mới từ hư vô và phá vỡ hoàn toàn tính bảo toàn của thế giới vật chất.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về hình thức tồn tại, phương thức tồn tại, diễn biến tồn tại của vật chất theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm. Công nghệ hiện đại không hề tạo ra vật chất từ hư vô mà chỉ khai thác các phương thức tương tác (vật lý, hóa học, sinh học, kỹ thuật) để chuyển hóa vật chất và năng lượng từ hình thái này sang hình thái khác, càng chứng minh tính bảo toàn vĩnh viễn của vật chất và vận động."
+        },
+        {
+          "statement": "Để quản trị một tổ chức hay một nền kinh tế hiện đại đạt hiệu suất tối đa, nhà quản lý chỉ cần áp dụng cứng nhắc các mô hình toán học và quy luật cơ học như vận hành một cỗ máy, không cần quan tâm đến yếu tố con người và quan hệ xã hội.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về hình thức tồn tại, phương thức tồn tại, diễn biến tồn tại của vật chất theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm trong thực tiễn quản trị kinh tế - xã hội. Vi phạm ý nghĩa phương pháp luận về sự khác biệt về chất giữa các hình thái tồn tại: vận động xã hội có đặc trưng tương tác giữa con người với nhau và giữa lực lượng sản xuất với quan hệ sản xuất, không thể đồng nhất hay quy giản về quy luật cơ học."
+        }
+      ],
+      "rubric": [
+        {
+          "id": "nam_phuong_dien",
+          "name": "1. HTTT, PTTT, DBTT của vật chất ở 5 phương diện",
+          "weight": 35,
+          "required_points": [
+            "Phương diện cơ học: HTTT (vật vĩ mô rắn-lỏng-khí, đại vĩ mô hành tinh/ngôi sao, thiên hà); PTTT (tương tác cơ học qua lực và trường hấp dẫn — Newton); DBTT (biến dạng cơ học, chuyển thể, biến đổi vị trí).",
+            "Phương diện vật lý: HTTT (nhiệt, điện, từ, ánh sáng, trường, plasma); PTTT (tương tác vật lý qua lực và trường vật lý); DBTT (chuyển hóa cơ năng, nhiệt năng, điện năng, hóa năng, bức xạ năng).",
+            "Phương diện hóa học: HTTT (hạt vi mô/hạt nhân/phản hạt, spin, phân tử, nguyên tử); PTTT (tương tác hóa học qua lực Van der Waals, liên kết ion, cộng hóa trị...); DBTT (biến đổi thành phần cấu tạo, hóa hợp và phân giải chất).",
+            "Phương diện sinh học: HTTT (protid, ADN/ARN, vi sinh vật, đơn bào/đa bào, thực vật, động vật); PTTT (tương tác sinh vật với môi trường ngoài và giữa các bộ phận trong cơ thể/quần xã); DBTT (biến đổi tế bào/gen/kiểu hình, thích nghi, tiến hóa).",
+            "Phương diện xã hội: HTTT (các hệ thống xã hội: cá nhân, nhóm, cộng đồng, xã quyển và phương tiện máy móc kỹ thuật); PTTT (tương tác giữa con người với nhau và giữa LLSX với QHSX); DBTT (biến đổi thành phần xã hội, thay thế các hình thái KT-XH, tiến bộ văn minh)."
+          ],
+          "keywords": [
+            "cơ học",
+            "vật lý",
+            "hóa học",
+            "sinh học",
+            "xã hội",
+            "hình thức tồn tại",
+            "phương thức tồn tại",
+            "diễn biến tồn tại"
+          ]
+        },
+        {
+          "id": "quan_he_bien_chung",
+          "name": "2. Quan hệ biện chứng giữa HTTT, PTTT, DBTT của vật chất",
+          "weight": 30,
+          "required_points": [
+            "Vật chất là thể thống nhất biện chứng của 3 mặt: tồn tại dưới dạng sự vật cụ thể (HTTT), bằng cách liên hệ trực tiếp/gián tiếp qua môi trường tương tác (PTTT), và luôn vận động, biến đổi, phát triển (DBTT).",
+            "Mỗi hình thái có phương thức và đặc trưng vận động riêng nhưng luôn liên hệ, tác động qua lại, ảnh hưởng lẫn nhau.",
+            "Vật chất gắn liền với liên hệ, tương tác, vận động và ngược lại.",
+            "Vật chất tồn tại khách quan, không tự sinh ra/mất đi mà chỉ chuyển hóa hình thái; vật chất và vận động được bảo toàn và tồn tại vĩnh viễn."
+          ],
+          "keywords": [
+            "thể thống nhất biện chứng",
+            "ba mặt",
+            "gắn liền với vận động",
+            "không tự sinh ra",
+            "bảo toàn",
+            "tồn tại vĩnh viễn"
+          ]
+        },
+        {
+          "id": "y_nghia_ppl",
+          "name": "3. Ý nghĩa phương pháp luận",
+          "weight": 20,
+          "required_points": [
+            "Phải nhận thức đầy đủ cả 3 mặt của vật chất; tách rời/tuyệt đối hóa một mặt sẽ dẫn tới sai lầm (CNDV siêu hình hoặc CNDT thần bí).",
+            "Nhận thức sự khác biệt về chất giữa các hình thức tồn tại khác nhau; không đồng nhất các hình thức tồn tại, phương thức tồn tại, đặc trưng vận động.",
+            "Không đồng nhất các hình thức vận động, không quy mọi hình thức vận động về một hình thức vận động.",
+            "Nắm bắt sự thống nhất biện chứng, liên hệ, tác động qua lại và chuyển hóa lẫn nhau của cả 3 mặt."
+          ],
+          "keywords": [
+            "nhận thức đầy đủ cả ba mặt",
+            "khác biệt về chất",
+            "không đồng nhất",
+            "không quy mọi hình thức vận động",
+            "thống nhất biện chứng"
+          ]
+        },
+        {
+          "id": "danh_gia_luan_diem",
+          "name": "4. Vận dụng đánh giá luận điểm",
+          "weight": 15,
+          "required_points": [
+            "Đánh giá rõ đúng/sai của luận điểm đề bài.",
+            "Vận dụng quan hệ biện chứng 3 mặt và ý nghĩa PPL để phân tích."
+          ],
+          "keywords": [
+            "đánh giá",
+            "vận dụng",
+            "cơ giới",
+            "siêu hình",
+            "biện chứng"
+          ]
+        }
+      ],
+      "model_outline": "1. HTTT, PTTT, DBTT ở 5 phương diện: Cơ học; Vật lý; Hóa học; Sinh học; Xã hội.\n2. Quan hệ biện chứng giữa 3 mặt: Thể thống nhất 3 mặt; đặc trưng riêng nhưng tác động qua lại; vật chất gắn liền vận động; tính bảo toàn vĩnh viễn.\n3. Ý nghĩa PPL: Nhận thức đủ 3 mặt; phân biệt khác nhau về chất, không đồng nhất hay quy giản hình thức vận động; nắm bắt sự chuyển hóa biện chứng.\n4. Đánh giá luận điểm.",
+      "sample_essay": "1. Hình thức tồn tại, phương thức tồn tại và diễn biến tồn tại của vật chất ở năm phương diện\n\nThế giới vật chất biểu hiện qua ba mặt: hình thức tồn tại (HTTT), phương thức tồn tại (PTTT) và diễn biến tồn tại (DBTT) trên năm phương diện từ thấp đến cao:\n- Phương diện cơ học: HTTT là vật thể vĩ mô (rắn, lỏng, khí) và đại vĩ mô (hành tinh, ngôi sao, thiên hà); PTTT là tương tác cơ học qua lực và trường hấp dẫn (Newton); DBTT là biến dạng cơ học, chuyển thể và biến đổi vị trí.\n- Phương diện vật lý: HTTT là nhiệt, điện, từ, ánh sáng, trường và plasma; PTTT là tương tác vật lý qua lực và trường vật lý; DBTT là sự chuyển hóa cơ năng, nhiệt năng, điện năng, hóa năng, bức xạ năng.\n- Phương diện hóa học: HTTT là hạt vi mô, hạt nhân, phản hạt, spin, nguyên tử, phân tử; PTTT là tương tác hóa học qua lực Van der Waals, liên kết ion, cộng hóa trị; DBTT là biến đổi thành phần cấu tạo, hóa hợp và phân giải chất.\n- Phương diện sinh học: HTTT là protid, ADN/ARN, vi sinh vật, sinh vật đơn bào, đa bào, thực vật, động vật; PTTT là tương tác giữa sinh vật với môi trường ngoài và giữa các bộ phận trong cơ thể, quần xã; DBTT là biến đổi tế bào, gen, kiểu hình, thích nghi và tiến hóa.\n- Phương diện xã hội: HTTT là các hệ thống xã hội (cá nhân, nhóm, cộng đồng, xã quyển và phương tiện máy móc kỹ thuật); PTTT là tương tác giữa con người với nhau và giữa lực lượng sản xuất với quan hệ sản xuất; DBTT là biến đổi thành phần xã hội, thay thế các hình thái kinh tế - xã hội và tiến bộ văn minh.\n\n2. Quan hệ biện chứng giữa ba mặt tồn tại của vật chất\n\n- Vật chất là thể thống nhất biện chứng của ba mặt: tồn tại dưới dạng sự vật cụ thể (HTTT), bằng cách liên hệ trực tiếp hoặc gián tiếp qua môi trường tương tác (PTTT), và luôn vận động, biến đổi, phát triển (DBTT).\n- Mỗi hình thái có phương thức và đặc trưng vận động riêng nhưng luôn liên hệ, tác động qua lại, ảnh hưởng lẫn nhau.\n- Vật chất gắn liền với vận động, liên hệ, tương tác và ngược lại; không có vật chất không vận động hay vận động ngoài vật chất.\n- Vật chất tồn tại khách quan, không tự sinh ra, không tự mất đi mà chỉ chuyển hóa hình thái; vật chất và vận động được bảo toàn và tồn tại vĩnh viễn.\n\n3. Ý nghĩa phương pháp luận\n\n- Phải nhận thức đầy đủ cả ba mặt của vật chất; tách rời hay tuyệt đối hóa một mặt sẽ dẫn tới chủ nghĩa duy vật siêu hình hoặc chủ nghĩa duy tâm thần bí.\n- Nhận thức rõ sự khác biệt về chất giữa các hình thức tồn tại; không đồng nhất các hình thức tồn tại, phương thức tồn tại và đặc trưng vận động khác nhau.\n- Không đồng nhất các hình thức vận động và không quy mọi hình thức vận động về một hình thức vận động đơn nhất.\n- Nắm bắt sự thống nhất biện chứng, sự liên hệ, tác động qua lại và chuyển hóa lẫn nhau giữa cả ba mặt.\n\n4. Vận dụng đánh giá luận điểm\n\nLuận điểm: \"Có thể giải thích toàn bộ các hiện tượng sinh học và xã hội phức tạp chỉ bằng các quy luật chuyển động cơ học đơn thuần\" là sai lầm, biểu hiện của chủ nghĩa duy vật cơ giới, siêu hình.\n\nDù vận động sinh học và xã hội đều bao hàm vận động cơ học làm tiền đề vật chất bậc thấp, nhưng chúng có sự khác biệt căn bản về chất. Hiện tượng sinh học chịu sự chi phối của trao đổi chất, di truyền, tiến hóa; hiện tượng xã hội chịu sự chi phối của ý thức con người và quy luật sản xuất xã hội. Quy giản các quá trình bậc cao về chuyển động cơ học là vi phạm nguyên tắc biện chứng, dẫn tới nhận thức sai lệch. Trong nghiên cứu khoa học và quản trị thực tiễn, phải tôn trọng đặc thù chất lượng của từng phương diện vận động để lựa chọn phương pháp giải quyết đúng đắn."
+    },
+    {
+      "id": "vd-05",
+      "number": 5,
+      "chapter": 2,
+      "chapter_name": "Chương 2: Triết học về tự nhiên",
+      "title": "Bản chất của ý thức",
+      "sample_prompts": [
+        {
+          "statement": "Ý thức chỉ là sự sao chép thụ động, nguyên xi như tấm gương phẳng đối với thế giới bên ngoài; hoặc ngược lại, chỉ cần có ý chí quyết tâm cao độ là con người có thể làm được mọi thứ bất chấp điều kiện thực tế.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về bản chất của ý thức theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Cả hai vế đều sai lầm: ý thức là sự phản ánh tích cực, năng động, sáng tạo qua lăng kính chủ quan (không phải sao chép máy móc); đồng thời phải xuất phát từ điều kiện vật chất khách quan, không được tuyệt đối hóa, cường điệu hóa ý thức bất chấp hoàn cảnh."
+        },
+        {
+          "statement": "Ý thức thực chất cũng là một dạng vật chất đặc biệt do bộ óc người tiết ra, giống như gan tiết ra mật.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về bản chất của ý thức theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, rơi vào chủ nghĩa duy vật tầm thường, cơ giới. Ý thức là thực tại chủ quan, thực tại phi vật chất (không có khối lượng, trọng lượng, màu sắc, mùi vị), không phải chất tiết vật lý; dù gắn với bộ óc người nhưng ý thức chỉ là hình ảnh tinh thần phản ánh thế giới khách quan và mang bản chất xã hội."
+        },
+        {
+          "statement": "Ý thức là một thực thể tinh thần độc lập, có sẵn từ trước trong mỗi cá nhân và tự nó sản sinh ra thế giới vật chất xung quanh.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về bản chất của ý thức theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, mang tính duy tâm. Ý thức không phải thực thể siêu nhiên có sẵn mà là hình ảnh chủ quan của thế giới khách quan, do đời sống vật chất và thực tiễn xã hội quy định; phải xuất phát từ vật chất để giải thích ý thức chứ không làm ngược lại."
+        },
+        {
+          "statement": "Ý thức có nguồn gốc từ thế giới vật chất và bị điều kiện vật chất quy định, nên ý thức hoàn toàn thụ động, không có khả năng tác động cải biến hiện thực khách quan.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về bản chất của ý thức theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm nửa đúng nửa sai, phiến diện. Vế đầu đúng khi khẳng định nguồn gốc và vai trò quyết định của vật chất đối với ý thức, nhưng vế sau sai lầm vì phủ nhận tính tích cực, năng động, sáng tạo của ý thức (đặc biệt là mặt hiện thực hóa mô hình tinh thần thông qua thực tiễn), dễ dẫn đến thái độ thụ động, bi quan, định mệnh."
+        },
+        {
+          "statement": "Vì các hệ thống trí tuệ nhân tạo (AI) ngày nay có thể xử lý dữ liệu và tạo ra văn bản, hình ảnh nhanh hơn con người, nên AI đã sở hữu ý thức mang bản chất xã hội hoàn toàn giống như ý thức con người.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về bản chất của ý thức theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm trong bối cảnh công nghệ hiện đại. Ý thức là thuộc tính của bộ óc người và là hiện tượng xã hội gắn với hoạt động thực tiễn, nhu cầu giao tiếp, tình cảm, niềm tin, tự ý thức của con người. AI chỉ là công cụ vật chất – kỹ thuật vận hành theo thuật toán do con người tạo ra, không có lăng kính chủ quan và bản chất xã hội như ý thức người."
+        },
+        {
+          "statement": "Trong học tập và khởi nghiệp, một sinh viên chỉ cần giữ tinh thần lạc quan và đặt mục tiêu thật lớn theo phương châm 'nghĩ lớn là sẽ thành công' mà không cần khảo sát năng lực thực tế, nguồn lực tài chính hay nhu cầu thị trường.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về bản chất của ý thức theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, mang tính duy ý chí, chủ quan. Vi phạm ý nghĩa phương pháp luận của mối quan hệ vật chất – ý thức: cường điệu hóa, tuyệt đối hóa vai trò ý chí bất chấp điều kiện vật chất khách quan; muốn thành công phải xuất phát từ nguồn lực và thực tế khách quan kết hợp phát huy năng động chủ quan."
+        }
+      ],
+      "rubric": [
+        {
+          "id": "khai_niem_ket_cau",
+          "name": "1. Khái niệm và kết cấu của ý thức",
+          "weight": 20,
+          "required_points": [
+            "Khái niệm: Ý thức là phạm trù triết học dùng để chỉ thực tại chủ quan hay thực tại tư duy tồn tại trong bộ óc người, đối lập, tương phản với thực tại khách quan bên ngoài con người.",
+            "Kết cấu theo chiều ngang: tri thức, tình cảm, niềm tin, ý chí.",
+            "Kết cấu theo chiều dọc: tự ý thức, tiềm thức, vô thức."
+          ],
+          "keywords": [
+            "thực tại chủ quan",
+            "bộ óc người",
+            "chiều ngang",
+            "tri thức, tình cảm, niềm tin, ý chí",
+            "chiều dọc",
+            "tự ý thức, tiềm thức, vô thức"
+          ]
+        },
+        {
+          "id": "ban_chat_y_thuc",
+          "name": "2. Bản chất của ý thức (4 luận điểm)",
+          "weight": 45,
+          "required_points": [
+            "Ý thức là hình ảnh chủ quan của thế giới khách quan: do thế giới khách quan quy định về nội dung và hình thức biểu hiện nhưng đã được cải biến thông qua lăng kính chủ quan (tâm tư, tình cảm, kinh nghiệm, tri thức, nhu cầu...).",
+            "Ý thức là thực tại phi vật chất, không có cấu tạo vật chất (không khối lượng, trọng lượng, màu sắc, mùi vị); đa dạng, sống động, biến đổi liên tục (miên viễn).",
+            "Ý thức là sự phản ánh tích cực, tự giác, năng động, sáng tạo (không sao chép máy móc); thống nhất 3 mặt (trao đổi thông tin, mô hình hóa tinh thần, hiện thực hóa hình ảnh tinh thần); có khả năng nắm bắt bản chất, quy luật và tạo mô hình mới biến đổi thực tiễn.",
+            "Ý thức là một hiện tượng xã hội, mang bản chất xã hội: không phải tự nhiên thuần túy hay siêu nhiên thần bí; gắn liền với hoạt động thực tiễn, quy luật xã hội và nhu cầu giao tiếp xã hội."
+          ],
+          "keywords": [
+            "hình ảnh chủ quan",
+            "lăng kính chủ quan",
+            "phi vật chất",
+            "tích cực, tự giác, năng động, sáng tạo",
+            "trao đổi thông tin",
+            "mô hình hóa",
+            "hiện thực hóa",
+            "bản chất xã hội"
+          ]
+        },
+        {
+          "id": "y_nghia_ppl",
+          "name": "3. Ý nghĩa phương pháp luận (của mối quan hệ vật chất và ý thức)",
+          "weight": 20,
+          "required_points": [
+            "Phải xuất phát từ chính vật chất, từ đời sống vật chất để nhận thức và giải quyết vấn đề; tìm nguyên nhân của sự vật trong chính sự vật chứ không cắt nghĩa bằng ý thức.",
+            "Không được tuyệt đối hóa, cường điệu hóa vai trò, tác dụng của ý thức bất chấp điều kiện, hoàn cảnh vật chất.",
+            "Đồng thời không đánh giá thấp hay xem thường vai trò của ý thức, tránh thái độ khuất phục, đầu hàng hoàn cảnh, chủ nghĩa bi quan, định mệnh."
+          ],
+          "keywords": [
+            "xuất phát từ vật chất",
+            "không tuyệt đối hóa",
+            "cường điệu hóa",
+            "không xem thường",
+            "bi quan, định mệnh"
+          ]
+        },
+        {
+          "id": "danh_gia_luan_diem",
+          "name": "4. Vận dụng đánh giá luận điểm",
+          "weight": 15,
+          "required_points": [
+            "Đánh giá rõ luận điểm đề nêu đúng, sai hay phiến diện.",
+            "Vận dụng 4 đặc trưng bản chất của ý thức và ý nghĩa PPL vật chất - ý thức để phân tích và liên hệ bản thân/thực tiễn."
+          ],
+          "keywords": [
+            "đánh giá",
+            "vận dụng",
+            "duy ý chí",
+            "máy móc",
+            "sáng tạo"
+          ]
+        }
+      ],
+      "model_outline": "1. Khái niệm & kết cấu: Khái niệm ý thức; chiều ngang (tri thức, tình cảm, niềm tin, ý chí); chiều dọc (tự ý thức, tiềm thức, vô thức).\n2. Bản chất ý thức (4): (1) Hình ảnh chủ quan của thế giới khách quan; (2) Thực tại phi vật chất, đa dạng biến đổi liên tục; (3) Phản ánh tích cực, tự giác, năng động, sáng tạo (3 mặt); (4) Hiện tượng xã hội mang bản chất xã hội.\n3. Ý nghĩa PPL (Vật chất – Ý thức): Xuất phát từ vật chất; không tuyệt đối hóa/cường điệu hóa ý thức; không xem thường vai trò ý thức.\n4. Đánh giá luận điểm.",
+      "sample_essay": "1. Khái niệm và kết cấu của ý thức\n\nÝ thức là phạm trù triết học dùng để chỉ thực tại chủ quan hay thực tại tư duy tồn tại trong bộ óc người, đối lập và tương phản với thực tại khách quan bên ngoài con người.\n\nKết cấu của ý thức gồm hai chiều:\n- Theo chiều ngang: gồm tri thức, tình cảm, niềm tin, ý chí (trong đó tri thức là yếu tố cốt lõi).\n- Theo chiều dọc: gồm tự ý thức, tiềm thức, vô thức.\n\n2. Bản chất của ý thức\n\nBản chất của ý thức thể hiện ở bốn luận điểm cơ bản:\n- Thứ nhất, ý thức là hình ảnh chủ quan của thế giới khách quan. Thế giới khách quan quy định nội dung và hình thức biểu hiện của ý thức, nhưng hình ảnh đó đã được cải biến thông qua lăng kính chủ quan của mỗi người (tâm tư, tình cảm, kinh nghiệm, tri thức, nhu cầu...).\n- Thứ hai, ý thức là thực tại phi vật chất, không có cấu tạo vật chất (không khối lượng, trọng lượng, màu sắc, mùi vị), tồn tại đa dạng, sống động và biến đổi liên tục, miên viễn.\n- Thứ ba, ý thức là sự phản ánh tích cực, tự giác, năng động, sáng tạo, không sao chép máy móc. Quá trình này thống nhất ba mặt: trao đổi thông tin giữa chủ thể và đối tượng; mô hình hóa đối tượng trong tư duy thành hình ảnh tinh thần; và hiện thực hóa hình ảnh tinh thần đó vào đời sống qua thực tiễn. Nhờ đó, ý thức nắm bắt được bản chất, quy luật và tạo mô hình mới cải biến thực tiễn.\n- Thứ tư, ý thức là một hiện tượng xã hội, mang bản chất xã hội. Ý thức không phải hiện tượng tự nhiên thuần túy hay siêu nhiên thần bí mà gắn liền với hoạt động thực tiễn, quy luật xã hội và nhu cầu giao tiếp xã hội.\n\n3. Ý nghĩa phương pháp luận\n\nTừ bản chất ý thức và quan hệ vật chất – ý thức, rút ra ba yêu cầu phương pháp luận:\n- Phải xuất phát từ vật chất, từ đời sống vật chất để nhận thức và giải quyết vấn đề; tìm nguyên nhân của sự vật trong chính sự vật chứ không cắt nghĩa bằng ý thức.\n- Không tuyệt đối hóa, không cường điệu hóa vai trò, tác dụng của ý thức bất chấp điều kiện, hoàn cảnh vật chất khách quan.\n- Đồng thời không xem thường hay đánh giá thấp vai trò ý thức, tránh thái độ thụ động, khuất phục hoàn cảnh, rơi vào chủ nghĩa bi quan, định mệnh.\n\n4. Vận dụng đánh giá luận điểm\n\nLuận điểm đề bài nêu hai thái cực đối lập nhưng cả hai vế đều sai lầm, phiến diện.\n\nVế thứ nhất coi ý thức chỉ là \"sự sao chép thụ động, nguyên xi như tấm gương phẳng\" là quan điểm duy vật siêu hình, máy móc. Nó bỏ qua vai trò của lăng kính chủ quan và phủ nhận bản chất phản ánh sáng tạo của ý thức. Nếu chỉ sao chép thụ động, con người không thể phát minh khoa học hay kiến tạo giá trị mới.\n\nVế thứ hai cho rằng \"chỉ cần có ý chí quyết tâm cao độ là làm được mọi thứ bất chấp điều kiện thực tế\" lại rơi vào sai lầm duy tâm, duy ý chí. Nó cường điệu hóa ý chí mà tách rời nền tảng vật chất khách quan. Ý chí chỉ phát huy sức mạnh khi dựa trên tri thức đúng và điều kiện vật chất hiện thực.\n\nTrong học tập và công việc, cần kết hợp tôn trọng điều kiện khách quan với phát huy tính năng động, sáng tạo của ý thức để đạt hiệu quả thiết thực."
+    },
+    {
+      "id": "vd-06",
+      "number": 6,
+      "chapter": 2,
+      "chapter_name": "Chương 2: Triết học về tự nhiên",
+      "title": "Nguyên nhân và Kết quả",
+      "sample_prompts": [
+        {
+          "statement": "Mỗi kết quả chỉ do một nguyên nhân duy nhất tạo ra và một khi kết quả đã hình thành thì nó hoàn toàn thụ động, không có bất kỳ tác động nào trở lại nguyên nhân.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về cặp phạm trù Nguyên nhân và Kết quả theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm. Quan hệ nhân quả mang tính tương hỗ (kết quả tác động trở lại nguyên nhân) và tính phi tuyến, phi đối (một kết quả có thể do nhiều nguyên nhân hợp lực gây ra, một nguyên nhân cũng có thể tạo ra nhiều kết quả)."
+        },
+        {
+          "statement": "Hễ sự kiện A xảy ra trước sự kiện B về mặt thời gian thì A chắc chắn là nguyên nhân trực tiếp sinh ra kết quả B.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về cặp phạm trù Nguyên nhân và Kết quả theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, mang tính siêu hình, ngụy biện. Nguyên nhân luôn có trước kết quả nhưng không phải cái gì có trước cũng là nguyên nhân; giữa nguyên nhân và kết quả phải có quan hệ sản sinh tất yếu, cần phân biệt rõ nguyên nhân với nguyên cớ (xuất hiện đồng thời, bề ngoài ngẫu nhiên) và điều kiện."
+        },
+        {
+          "statement": "Mối liên hệ nhân quả không tồn tại khách quan trong thế giới tự nhiên mà chỉ là thói quen tâm lý của con người khi quen nhìn thấy hai sự việc hay đi liền nhau.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về cặp phạm trù Nguyên nhân và Kết quả theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, mang tính duy tâm chủ quan (quan điểm của D. Hume). Theo triết học Mác – Lênin, mối liên hệ nhân quả có tính khách quan, tính phổ biến và tính tất yếu, vốn có của bản thân thế giới vật chất, không phụ thuộc vào tâm lý hay cảm nhận chủ quan của con người."
+        },
+        {
+          "statement": "Nguyên nhân bao giờ cũng có trước và sản sinh ra kết quả, vì vậy trong mọi mối liên hệ, nguyên nhân mãi mãi là nguyên nhân còn kết quả mãi mãi chỉ là kết quả, không thể chuyển hóa vai trò cho nhau.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về cặp phạm trù Nguyên nhân và Kết quả theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm nửa đúng nửa sai. Vế đầu đúng về quan hệ sản sinh trong một mối liên hệ cụ thể, nhưng vế sau sai vì phủ nhận quan hệ biến thiên, liên lập, miên viễn: nhân và quả thay đổi vị trí cho nhau trong chuỗi nhân quả vô tận (kết quả của quá trình này trở thành nguyên nhân của quá trình tiếp theo)."
+        },
+        {
+          "statement": "Một sinh viên đạt kết quả học tập kém trong học kỳ chỉ do một nguyên nhân duy nhất là đề thi quá khó; do đó, chỉ cần giảm độ khó đề thi là chất lượng học tập sẽ tự động nâng cao.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về cặp phạm trù Nguyên nhân và Kết quả theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm trong thực tiễn học tập. Vi phạm tính phi tuyến, phi đối của quan hệ nhân quả và ý nghĩa phương pháp luận: kết quả học tập kém do nhiều nguyên nhân hợp lực (phương pháp học, thái độ chủ quan, kiến thức nền, điều kiện học tập...), trong đó nguyên nhân bên trong/chủ quan giữ vai trò quyết định chứ không chỉ do yếu tố bên ngoài."
+        },
+        {
+          "statement": "Để giải quyết tình trạng ùn tắc giao thông và ô nhiễm không khí ở các đô thị lớn, chỉ cần tăng mức phạt đối với các hành vi vi phạm bề ngoài mà không cần tác động vào các nguyên nhân gốc rễ về quy hoạch hạ tầng và giao thông công cộng.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về cặp phạm trù Nguyên nhân và Kết quả theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, phiến diện trong quản lý kinh tế - xã hội. Dựa trên tính tất yếu và phân loại nguyên nhân (cơ bản – không cơ bản, trực tiếp – gián tiếp), muốn loại bỏ một kết quả tiêu cực phải nhận diện và loại bỏ các nguyên nhân cơ bản sinh ra nó; chỉ xử lý biểu hiện bề ngoài sẽ không giải quyết triệt để vấn đề."
+        }
+      ],
+      "rubric": [
+        {
+          "id": "khai_niem_phan_biet",
+          "name": "1. Khái niệm và phân biệt",
+          "weight": 20,
+          "required_points": [
+            "Nguyên nhân: sự tác động qua lại giữa các mặt trong một sự vật hoặc giữa các sự vật với nhau, gây ra những biến đổi nhất định.",
+            "Kết quả: những biến đổi xuất hiện do sự tác động qua lại đó gây ra.",
+            "Phân biệt với Nguyên cớ (xuất hiện đồng thời, quan hệ bề ngoài ngẫu nhiên, không sinh ra kết quả) và Điều kiện (môi trường, hoàn cảnh giúp nguyên nhân dẫn đến kết quả nhưng không trực tiếp sinh ra kết quả)."
+          ],
+          "keywords": [
+            "tác động qua lại",
+            "biến đổi",
+            "nguyên cớ",
+            "điều kiện",
+            "không trực tiếp sinh ra"
+          ]
+        },
+        {
+          "id": "tinh_chat",
+          "name": "2. Tính chất của mối liên hệ nhân quả",
+          "weight": 15,
+          "required_points": [
+            "Tính khách quan: vốn có của bản thân thế giới, không phụ thuộc ý thức con người.",
+            "Tính phổ biến: tồn tại rộng khắp trong mọi phạm vi, lĩnh vực, thế giới xét đến cùng là quan hệ nhân quả.",
+            "Tính tất yếu: có nguyên nhân thì có kết quả và ngược lại; gắn với điều kiện hoàn cảnh nhất định; điều kiện càng giống nhau thì kết quả càng ít khác nhau."
+          ],
+          "keywords": [
+            "tính khách quan",
+            "tính phổ biến",
+            "tính tất yếu",
+            "điều kiện hoàn cảnh"
+          ]
+        },
+        {
+          "id": "quan_he_bien_chung",
+          "name": "3. Quan hệ biện chứng giữa nguyên nhân và kết quả (3 mối quan hệ)",
+          "weight": 35,
+          "required_points": [
+            "Quan hệ chế ước, chế định lẫn nhau: nhân và quả gắn liền, ràng buộc nhau; quan hệ sản sinh (nhân có trước, tạo tác/sinh thành/quyết định; quả có sau, phụ thuộc); quan hệ tương hỗ (kết quả tác động, ảnh hưởng, chi phối trở lại nguyên nhân).",
+            "Quan hệ biến thiên, liên lập, miên viễn: nhân biến thì quả biến và đồng biến cùng nhau; nhân quả thay đổi vị trí cho nhau trong các mối liên hệ cụ thể (trích dẫn Ph. Ăngghen); tương tác liên tục thành chuỗi không đầu không đuôi.",
+            "Quan hệ phi tuyến, phi đối: cấu trúc nhân quả không đồng bộ; nhiều loại nguyên nhân khác vai trò (trong-ngoài, trực tiếp-gián tiếp, cơ bản-không cơ bản, khách quan-chủ quan...); không phải 1-1 mà một nhân sinh nhiều quả, nhiều nhân hợp lực sinh một quả."
+          ],
+          "keywords": [
+            "chế ước, chế định",
+            "sản sinh",
+            "tương hỗ",
+            "biến thiên, liên lập, miên viễn",
+            "thay đổi vị trí",
+            "chuỗi",
+            "phi tuyến, phi đối",
+            "hợp lực"
+          ]
+        },
+        {
+          "id": "y_nghia_ppl",
+          "name": "4. Ý nghĩa phương pháp luận",
+          "weight": 15,
+          "required_points": [
+            "Do tính khách quan: muốn tìm nguyên nhân phải tìm ngay trong thế giới khách quan, ngay trong bản thân sự vật.",
+            "Do tính phổ biến: không đặt vấn đề có hay không có nguyên nhân mà tập trung nhận diện, xác định đúng nguyên nhân.",
+            "Do tính tất yếu: dựa vào tính tất yếu để hành động cải tạo thực tiễn — muốn loại bỏ kết quả phải loại bỏ nguyên nhân sinh ra nó; muốn tạo kết quả phải tạo điều kiện cần thiết cho nguyên nhân phát huy tác dụng."
+          ],
+          "keywords": [
+            "tìm trong sự vật",
+            "xác định đúng nguyên nhân",
+            "loại bỏ nguyên nhân",
+            "tạo điều kiện"
+          ]
+        },
+        {
+          "id": "danh_gia_luan_diem",
+          "name": "5. Vận dụng đánh giá luận điểm",
+          "weight": 15,
+          "required_points": [
+            "Đánh giá rõ tính đúng/sai của luận điểm.",
+            "Vận dụng phân biệt nguyên nhân/nguyên cớ/điều kiện và quan hệ biện chứng nhân quả để phân tích."
+          ],
+          "keywords": [
+            "đánh giá",
+            "vận dụng",
+            "tương hỗ",
+            "phi tuyến",
+            "thực tiễn"
+          ]
+        }
+      ],
+      "model_outline": "1. Khái niệm & phân biệt: Nguyên nhân; Kết quả; phân biệt với nguyên cớ và điều kiện.\n2. Tính chất (3): Khách quan; Phổ biến; Tất yếu.\n3. Quan hệ biện chứng (3): (1) Chế ước, chế định (ràng buộc, sản sinh, tương hỗ); (2) Biến thiên, liên lập, miên viễn (đồng biến, đổi vị trí, chuỗi vô tận + Ăngghen); (3) Phi tuyến, phi đối (vai trò khác nhau, hợp lực nhiều-nhiều).\n4. Ý nghĩa PPL (3): Tìm trong sự vật; tập trung xác định đúng nguyên nhân; dựa vào tính tất yếu để cải tạo thực tiễn.\n5. Đánh giá luận điểm.",
+      "sample_essay": "1. Khái niệm và phân biệt\n\nNguyên nhân là sự tác động qua lại giữa các mặt trong một sự vật hoặc giữa các sự vật với nhau, gây ra những biến đổi nhất định. Kết quả là những biến đổi xuất hiện do sự tác động qua lại đó gây ra.\n\nCần phân biệt nguyên nhân với:\n- Nguyên cớ: sự kiện xuất hiện đồng thời nhưng chỉ có quan hệ bề ngoài, ngẫu nhiên, không trực tiếp sinh ra kết quả.\n- Điều kiện: môi trường, hoàn cảnh giúp nguyên nhân dẫn đến kết quả nhưng bản thân nó không trực tiếp sinh ra kết quả.\n\n2. Tính chất của mối liên hệ nhân quả\n\n- Tính khách quan: Vốn có của bản thân thế giới vật chất, không phụ thuộc ý thức con người.\n- Tính phổ biến: Tồn tại rộng khắp trong mọi phạm vi, lĩnh vực; thế giới xét đến cùng là mạng lưới quan hệ nhân quả.\n- Tính tất yếu: Có nguyên nhân thì có kết quả và ngược lại, gắn với điều kiện hoàn cảnh nhất định; điều kiện càng giống nhau thì kết quả càng ít khác nhau.\n\n3. Quan hệ biện chứng giữa nguyên nhân và kết quả\n\nQuan hệ biện chứng nhân – quả thể hiện qua ba mối quan hệ:\n- Quan hệ chế ước, chế định lẫn nhau: Nhân và quả gắn liền, ràng buộc nhau. Về quan hệ sản sinh, nguyên nhân có trước, tạo tác, sinh thành và quyết định kết quả; kết quả có sau và phụ thuộc nguyên nhân. Về quan hệ tương hỗ, kết quả sau khi hình thành lại tác động, ảnh hưởng, chi phối trở lại nguyên nhân.\n- Quan hệ biến thiên, liên lập, miên viễn: Nhân biến thì quả biến và đồng biến cùng nhau. Nhân và quả thường xuyên thay đổi vị trí cho nhau trong các mối liên hệ cụ thể. Như Ph. Ăngghen chỉ rõ, một hiện tượng là nguyên nhân ở mối liên hệ này lại là kết quả ở mối liên hệ khác, tạo thành chuỗi nhân quả vô tận không đầu không đuôi.\n- Quan hệ phi tuyến, phi đối: Cấu trúc nhân quả không đồng bộ và không vận hành theo tỷ lệ một – một. Tồn tại nhiều loại nguyên nhân khác vai trò (trong – ngoài, trực tiếp – gián tiếp, cơ bản – không cơ bản, khách quan – chủ quan). Một nguyên nhân có thể sinh nhiều kết quả và nhiều nguyên nhân có thể hợp lực sinh một kết quả.\n\n4. Ý nghĩa phương pháp luận\n\n- Từ tính khách quan: Muốn tìm nguyên nhân phải tìm ngay trong thế giới khách quan, tìm trong sự vật.\n- Từ tính phổ biến: Không đặt vấn đề có hay không có nguyên nhân mà tập trung nhận diện, xác định đúng nguyên nhân, phân biệt với nguyên cớ và điều kiện.\n- Từ tính tất yếu: Dựa vào tính tất yếu để cải tạo thực tiễn — muốn loại bỏ kết quả xấu phải loại bỏ nguyên nhân sinh ra nó; muốn tạo kết quả mong muốn phải tạo điều kiện cần thiết cho nguyên nhân phát huy tác dụng.\n\n5. Vận dụng đánh giá luận điểm\n\nLuận điểm: \"Mỗi kết quả chỉ do một nguyên nhân duy nhất tạo ra và một khi kết quả đã hình thành thì nó hoàn toàn thụ động, không có bất kỳ tác động nào trở lại nguyên nhân\" là hoàn toàn sai lầm, mang tính siêu hình.\n\nThứ nhất, luận điểm phủ nhận tính phi tuyến, phi đối: trong thực tiễn, một kết quả thường do nhiều nguyên nhân hợp lực gây ra (ví dụ lạm phát chịu tác động đồng thời của cung tiền, chi phí đầu vào và chuỗi cung ứng). Thứ hai, luận điểm phủ nhận quan hệ tương hỗ: kết quả luôn tác động ngược trở lại nguyên nhân (kết quả học tập tốt tạo động lực củng cố phương pháp học, còn ô nhiễm môi trường lại kìm hãm chính tăng trưởng kinh tế). Do đó, trong thực tiễn cần phân tích đa chiều các nhóm nguyên nhân và dự liệu tác động phản hồi của kết quả."
+    },
+    {
+      "id": "vd-08",
+      "number": 8,
+      "chapter": 2,
+      "chapter_name": "Chương 2: Triết học về tự nhiên",
+      "title": "Quy luật thống nhất và đấu tranh của các mặt đối lập (Quy luật Mâu thuẫn)",
+      "sample_prompts": [
+        {
+          "statement": "Mâu thuẫn chỉ mang lại sự xung đột, phá hoại nên muốn xã hội hay sự vật phát triển thì phải tìm cách xóa bỏ hoặc né tránh mọi mâu thuẫn.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quy luật thống nhất và đấu tranh của các mặt đối lập theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm. Mâu thuẫn là khách quan, vốn có trong mọi sự vật và chính sự thống nhất – đấu tranh – chuyển hóa của các mặt đối lập là nguồn gốc, động lực của sự vận động và phát triển. Không thể né tránh mà phải nhận diện, đánh giá đúng vị trí vai trò và giải quyết mâu thuẫn bằng biện pháp phù hợp."
+        },
+        {
+          "statement": "Để giữ cho sự vật tồn tại bền vững lâu dài, chỉ cần duy trì sự thống nhất tuyệt đối giữa các mặt đối lập mà không cần đến sự đấu tranh và chuyển hóa của chúng.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quy luật thống nhất và đấu tranh của các mặt đối lập theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, mang tính siêu hình, điều hòa mâu thuẫn. Theo quy luật mâu thuẫn, sự thống nhất chỉ là tạm thời, tương đối (tạo sự ổn định tương đối), còn sự đấu tranh mới là tuyệt đối và chuyển hóa là kết quả tất yếu của đấu tranh, thúc đẩy sự vật biến đổi và phát triển."
+        },
+        {
+          "statement": "Mâu thuẫn không phải là cái vốn có bên trong sự vật mà chỉ nảy sinh khi con người suy nghĩ sai lệch hoặc do ý muốn chủ quan cố tình gây chia rẽ tạo ra.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quy luật thống nhất và đấu tranh của các mặt đối lập theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, mang tính duy tâm chủ quan. Mâu thuẫn biện chứng mang tính khách quan, tồn tại phổ biến trong bản thân mọi sự vật, hiện tượng (không phụ thuộc ý muốn chủ quan); cần phân biệt mâu thuẫn biện chứng khách quan với mâu thuẫn logic hình thức do tư duy sai lầm."
+        },
+        {
+          "statement": "Sự đấu tranh giữa các mặt đối lập là động lực của sự phát triển, vì vậy sự thống nhất của các mặt đối lập hoàn toàn vô nghĩa và không đóng vai trò gì trong quá trình vận động của sự vật.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quy luật thống nhất và đấu tranh của các mặt đối lập theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm nửa đúng nửa sai, phiến diện. Vế đầu đúng khi khẳng định vai trò động lực của đấu tranh, nhưng vế sau sai lầm vì phủ nhận vai trò của sự thống nhất: thống nhất là tiền đề, điều kiện cho sự tồn tại của sự vật và là cơ sở để các mặt đối lập tương tác, đấu tranh với nhau."
+        },
+        {
+          "statement": "Sự phát triển của trí tuệ nhân tạo (AI) tạo ra mâu thuẫn giữa tự động hóa và việc làm của con người; cách giải quyết duy nhất là cấm hoàn toàn ứng dụng AI để giữ nguyên sự ổn định của thị trường lao động.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quy luật thống nhất và đấu tranh của các mặt đối lập theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm trong bối cảnh công nghệ hiện đại. Phản ánh cách tiếp cận bảo thủ, né tránh mâu thuẫn; đúng ra phải thừa nhận mâu thuẫn khách quan này, đánh giá đúng vai trò của hai mặt và giải quyết bằng biện pháp phù hợp như đào tạo lại nhân lực, chuyển đổi cơ cấu nghề nghiệp và hoàn thiện khung pháp lý để tạo bước phát triển mới."
+        },
+        {
+          "statement": "Trong làm việc nhóm đại học hoặc quản trị doanh nghiệp, mọi ý kiến tranh luận trái chiều đều là biểu hiện của sự mất đoàn kết và cần bị dập tắt ngay lập tức bằng mệnh lệnh hành chính.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quy luật thống nhất và đấu tranh của các mặt đối lập theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm trong thực tiễn học tập và quản trị. Tranh luận phản biện trên cơ sở mục tiêu chung chính là mâu thuẫn thúc đẩy đổi mới và nâng cao chất lượng công việc; dập tắt mâu thuẫn bằng mệnh lệnh hành chính sẽ triệt tiêu động lực sáng tạo và khiến mâu thuẫn âm ỉ bùng phát tiêu cực hơn."
+        }
+      ],
+      "rubric": [
+        {
+          "id": "vi_tri_khai_niem",
+          "name": "1. Vị trí, vai trò và các khái niệm cơ bản",
+          "weight": 25,
+          "required_points": [
+            "Vị trí, vai trò: quy luật cơ bản nhất, hạt nhân của phép biện chứng duy vật; chỉ ra nguồn gốc, động lực của sự vận động và phát triển.",
+            "Mặt đối lập: những mặt, thuộc tính, yếu tố bộ phận, giai đoạn quá trình có khuynh hướng vận động trái ngược nhau trong một thể thống nhất bên trong sự vật.",
+            "Sự thống nhất của các mặt đối lập: sự nương tựa lẫn nhau, không tách rời, lấy sự tồn tại của nhau làm tiền đề.",
+            "Sự đấu tranh của các mặt đối lập: sự tác động qua lại theo xu hướng bài trừ và phủ định lẫn nhau.",
+            "Sự chuyển hóa của các mặt đối lập: sự biến đổi, thay thế hình thái tồn tại của các mặt đối lập.",
+            "Mâu thuẫn: một chỉnh thể trong đó các mặt đối lập vừa thống nhất, vừa đấu tranh với nhau."
+          ],
+          "keywords": [
+            "hạt nhân",
+            "nguồn gốc, động lực",
+            "mặt đối lập",
+            "thống nhất",
+            "đấu tranh",
+            "chuyển hóa",
+            "mâu thuẫn"
+          ]
+        },
+        {
+          "id": "noi_dung",
+          "name": "2. Nội dung của quy luật (4 nội dung)",
+          "weight": 40,
+          "required_points": [
+            "Sự thống nhất của các mặt đối lập: ràng buộc, phụ thuộc, cân bằng tương đối; là điều kiện tồn tại và tạo sự ổn định/đứng im tương đối của sự vật.",
+            "Sự đấu tranh của các mặt đối lập: tác động qua lại, xâm nhập, bài trừ, phủ định lẫn nhau qua 3 giai đoạn: (1) Hình thành mâu thuẫn (khác nhau -> khác nhau căn bản); (2) Phát triển mâu thuẫn (xung đột -> đối lập tuyệt đối); (3) Giải quyết mâu thuẫn (đối lập chín muồi -> tự biến đổi, chuyển hóa).",
+            "Sự chuyển hóa của các mặt đối lập: theo 2 cách thức (thay đổi vị trí/chuyển hóa thành mặt đối lập kia; hoặc cả hai cùng biến đổi sang hình thái tồn tại khác) -> làm biến đổi hình thức, dạng thức tồn tại của sự vật.",
+            "Mối liên hệ giữa thống nhất, đấu tranh và chuyển hóa: thống nhất là tiền đề/điều kiện của đấu tranh (tạm thời, tương đối); đấu tranh là tuyệt đối; chuyển hóa là kết quả của đấu tranh."
+          ],
+          "keywords": [
+            "ổn định tương đối",
+            "hình thành mâu thuẫn",
+            "phát triển mâu thuẫn",
+            "giải quyết mâu thuẫn",
+            "hai cách thức chuyển hóa",
+            "tương đối",
+            "tuyệt đối"
+          ]
+        },
+        {
+          "id": "y_nghia_ppl",
+          "name": "3. Ý nghĩa phương pháp luận",
+          "weight": 20,
+          "required_points": [
+            "Thừa nhận tính khách quan của mâu thuẫn: không đặt vấn đề có hay không có mâu thuẫn mà tập trung nhận thức, tìm kiếm và phát hiện chúng.",
+            "Chỉ ra và đánh giá đúng vị trí, vai trò của các mặt đối lập, các mặt mâu thuẫn.",
+            "Nhận thức đúng mâu thuẫn để tìm ra các biện pháp hành động thích hợp nhằm giải quyết mâu thuẫn."
+          ],
+          "keywords": [
+            "khách quan",
+            "phát hiện mâu thuẫn",
+            "đánh giá vị trí, vai trò",
+            "biện pháp giải quyết"
+          ]
+        },
+        {
+          "id": "danh_gia_luan_diem",
+          "name": "4. Vận dụng đánh giá luận điểm",
+          "weight": 15,
+          "required_points": [
+            "Đánh giá rõ đúng/sai của luận điểm.",
+            "Vận dụng vai trò động lực của mâu thuẫn và 3 nguyên tắc PPL để phân tích, liên hệ thực tiễn."
+          ],
+          "keywords": [
+            "đánh giá",
+            "vận dụng",
+            "động lực",
+            "giải quyết mâu thuẫn"
+          ]
+        }
+      ],
+      "model_outline": "1. Vị trí, vai trò & Các khái niệm: Hạt nhân PBCDV (nguồn gốc, động lực); 5 khái niệm (Mặt đối lập, Thống nhất, Đấu tranh, Chuyển hóa, Mâu thuẫn).\n2. Nội dung quy luật (4): (1) Sự thống nhất; (2) Sự đấu tranh (3 giai đoạn: hình thành, phát triển, giải quyết); (3) Sự chuyển hóa (2 cách thức -> biến đổi sự vật); (4) Mối liên hệ (thống nhất tạm thời tương đối, đấu tranh tuyệt đối, chuyển hóa là kết quả).\n3. Ý nghĩa PPL (3): Thừa nhận mâu thuẫn khách quan để phát hiện; đánh giá vị trí vai trò; tìm biện pháp giải quyết phù hợp.\n4. Đánh giá luận điểm.",
+      "sample_essay": "1. Vị trí, vai trò và các khái niệm cơ bản\n\nQuy luật thống nhất và đấu tranh của các mặt đối lập (Quy luật Mâu thuẫn) là quy luật cơ bản nhất, giữ vai trò là hạt nhân của phép biện chứng duy vật, chỉ ra nguồn gốc, động lực của sự vận động và phát triển.\n\nCác khái niệm cơ bản gồm:\n- Mặt đối lập: những mặt, thuộc tính, yếu tố bộ phận, giai đoạn quá trình có khuynh hướng vận động trái ngược nhau trong một thể thống nhất bên trong sự vật.\n- Sự thống nhất của các mặt đối lập: sự nương tựa lẫn nhau, không tách rời, lấy sự tồn tại của nhau làm tiền đề.\n- Sự đấu tranh của các mặt đối lập: sự tác động qua lại theo xu hướng bài trừ và phủ định lẫn nhau.\n- Sự chuyển hóa của các mặt đối lập: sự biến đổi, thay thế hình thái tồn tại của các mặt đối lập.\n- Mâu thuẫn: một chỉnh thể trong đó các mặt đối lập vừa thống nhất, vừa đấu tranh với nhau.\n\n2. Nội dung của quy luật\n\nQuy luật thể hiện qua bốn nội dung cơ bản:\n- Sự thống nhất của các mặt đối lập: Là sự ràng buộc, phụ thuộc và cân bằng tương đối, làm điều kiện tồn tại và tạo nên sự ổn định tương đối (đứng im tương đối) của sự vật.\n- Sự đấu tranh của các mặt đối lập: Là quá trình tác động qua lại, xâm nhập, bài trừ, phủ định lẫn nhau diễn ra qua ba giai đoạn: (1) Hình thành mâu thuẫn (từ khác nhau đến khác nhau căn bản); (2) Phát triển mâu thuẫn (xung đột dẫn đến đối lập tuyệt đối); (3) Giải quyết mâu thuẫn (đối lập chín muồi dẫn đến tự biến đổi, chuyển hóa).\n- Sự chuyển hóa của các mặt đối lập: Diễn ra theo hai cách thức chuyển hóa — hoặc thay đổi vị trí, chuyển hóa thành mặt đối lập kia; hoặc cả hai cùng biến đổi sang hình thái tồn tại khác. Qua đó làm biến đổi hình thức, dạng thức tồn tại của sự vật.\n- Mối liên hệ giữa thống nhất, đấu tranh và chuyển hóa: Thống nhất là tiền đề, điều kiện của đấu tranh và chỉ mang tính tạm thời, tương đối; đấu tranh mang tính tuyệt đối; chuyển hóa là kết quả tất yếu của đấu tranh, thúc đẩy sự vật phát triển lên nấc thang mới.\n\n3. Ý nghĩa phương pháp luận\n\n- Thừa nhận tính khách quan của mâu thuẫn: không đặt vấn đề có hay không có mâu thuẫn mà tập trung nhận thức, tìm kiếm và phát hiện mâu thuẫn.\n- Chỉ ra và đánh giá vị trí, vai trò của các mặt đối lập và từng loại mâu thuẫn trong sự vật.\n- Nhận thức đúng bản chất mâu thuẫn để tìm ra biện pháp giải quyết mâu thuẫn thích hợp, không điều hòa vô nguyên tắc cũng không nóng vội.\n\n4. Vận dụng đánh giá luận điểm\n\nLuận điểm: \"Mâu thuẫn chỉ mang lại sự xung đột, phá hoại nên muốn xã hội hay sự vật phát triển thì phải tìm cách xóa bỏ hoặc né tránh mọi mâu thuẫn\" là hoàn toàn sai lầm, mang tư duy siêu hình.\n\nLuận điểm này phủ nhận tính khách quan của mâu thuẫn và đồng nhất mâu thuẫn biện chứng với sự phá hoại đơn thuần. Trên thực tế, chính sự thống nhất, đấu tranh và chuyển hóa của các mặt đối lập là nguồn gốc, động lực của sự phát triển; nếu né tránh mâu thuẫn, sự vật sẽ trì trệ. Trong học tập và quản trị thực tiễn, cần thẳng thắn phát hiện mâu thuẫn (như giữa yêu cầu tri thức mới với năng lực hiện có, hay giữa tăng trưởng kinh tế với bảo vệ môi trường), đánh giá vị trí, vai trò từng mặt và tìm biện pháp giải quyết mâu thuẫn khoa học để thúc đẩy tiến bộ."
+    },
+    {
+      "id": "vd-10",
+      "number": 10,
+      "chapter": 3,
+      "chapter_name": "Chương 3: Triết học về xã hội",
+      "title": "Quy luật về mối liên hệ và sự tác động qua lại giữa Tồn tại xã hội và Ý thức xã hội",
+      "sample_prompts": [
+        {
+          "statement": "Khi điều kiện kinh tế - vật chất của xã hội thay đổi thì toàn bộ tư tưởng, thói quen, phong tục tập quán của con người ngay lập tức thay đổi theo một cách tự động.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quan hệ biện chứng giữa Tồn tại xã hội và Ý thức xã hội theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm trên sai lầm/phiến diện (duy vật tầm thường). Dù tồn tại xã hội quyết định ý thức xã hội, nhưng ý thức xã hội có tính độc lập tương đối — đặc biệt là tính lạc hậu bảo thủ (tồn tại dai dẳng, tạo quán tính) và tính kế thừa — nên không tự động thay đổi ngay lập tức khi tồn tại xã hội biến đổi."
+        },
+        {
+          "statement": "Chính tư tưởng, đạo đức và ý chí của các vĩ nhân là yếu tố đầu tiên quyết định toàn bộ đời sống vật chất và phương thức sản xuất của xã hội.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quan hệ biện chứng giữa Tồn tại xã hội và Ý thức xã hội theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, mang tính duy tâm lịch sử. Theo chủ nghĩa duy vật lịch sử, tồn tại xã hội (đặc biệt là phương thức sản xuất) mới là cái có trước, quyết định nguồn gốc hình thành, nội dung phản ánh, khuynh hướng vận động và tính giai cấp của ý thức xã hội."
+        },
+        {
+          "statement": "Tồn tại xã hội quyết định ý thức xã hội, do đó ý thức xã hội chỉ là cái bóng phản ánh thụ động đời sống kinh tế và không bao giờ có thể tác động ngược trở lại hay đi trước tồn tại xã hội.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quan hệ biện chứng giữa Tồn tại xã hội và Ý thức xã hội theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm nửa đúng nửa sai, phiến diện. Vế đầu đúng khi khẳng định vai trò quyết định của tồn tại xã hội, nhưng vế sau sai khi phủ nhận tính độc lập tương đối (đặc biệt tính tiên phong dự báo tương lai) và khả năng tác động trở lại mạnh mẽ (thúc đẩy hoặc kìm hãm) của ý thức xã hội đối với tồn tại xã hội."
+        },
+        {
+          "statement": "Khi xây dựng một chế độ xã hội mới với nền kinh tế hiện đại, cần xóa bỏ triệt để toàn bộ các giá trị văn hóa, tư tưởng truyền thống của quá khứ vì chúng đều đã lạc hậu.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quan hệ biện chứng giữa Tồn tại xã hội và Ý thức xã hội theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, mang tính siêu hình, hư vô chủ nghĩa. Ý thức xã hội có tính kế thừa và phát huy giữa các thế hệ; sự phát triển văn hóa – tư tưởng không bao giờ bắt đầu từ con số không mà phải kế thừa có chọn lọc những giá trị tiến bộ của quá khứ đồng thời loại bỏ hủ tục lạc hậu."
+        },
+        {
+          "statement": "Trong kỷ nguyên số, chỉ cần phổ cập hạ tầng internet tốc độ cao và thiết bị thông minh là trình độ văn hóa, tư duy khoa học và đạo đức số của cộng đồng sẽ tự động nâng cao mà không cần giáo dục hay truyền bá tư tưởng tiến bộ.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quan hệ biện chứng giữa Tồn tại xã hội và Ý thức xã hội theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm trong bối cảnh công nghệ hiện đại. Vi phạm ý nghĩa phương pháp luận và tính độc lập tương đối của ý thức xã hội: điều kiện vật chất – kỹ thuật là nền tảng nhưng để ý thức xã hội phát triển lành mạnh và tác động tích cực trở lại xã hội, cần chủ động khái quát khoa học và phổ biến, truyền bá sâu rộng tư tưởng tiến bộ."
+        },
+        {
+          "statement": "Trong phát triển kinh tế - xã hội ở các địa phương hiện nay, chỉ cần tăng nhanh thu nhập bình quân đầu người là các hủ tục, tâm lý tiểu nông và thói quen tùy tiện sẽ tự khắc biến mất ngay tức thì.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quan hệ biện chứng giữa Tồn tại xã hội và Ý thức xã hội theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, rơi vào chủ nghĩa duy vật kinh tế tầm thường. Tâm lý xã hội, tập quán có tính lạc hậu bảo thủ và quán tính rất mạnh nên vẫn có thể tồn tại dai dẳng ngay cả khi thu nhập vật chất đã tăng lên; phải kết hợp phát triển kinh tế với xây dựng đời sống văn hóa, giáo dục pháp luật lâu dài."
+        }
+      ],
+      "rubric": [
+        {
+          "id": "khai_niem_ket_cau",
+          "name": "1. Khái niệm và kết cấu (nêu tên ngắn gọn)",
+          "weight": 20,
+          "required_points": [
+            "Tồn tại xã hội: toàn bộ đời sống vật chất, những điều kiện sinh hoạt vật chất của xã hội (quan hệ con người với tự nhiên và giữa người với người trong sản xuất vật chất). Kết cấu: Hoàn cảnh địa lý, Dân cư – Dân số, Phương thức sản xuất (quan trọng nhất).",
+            "Ý thức xã hội: toàn bộ đời sống tinh thần, quá trình sinh hoạt tinh thần của xã hội. Kết cấu: các hình thái YTXH (chính trị, pháp quyền, đạo đức, thẩm mỹ, khoa học, tôn giáo); ý thức thông thường và ý thức khoa học; tâm lý xã hội và hệ tư tưởng xã hội."
+          ],
+          "keywords": [
+            "đời sống vật chất",
+            "hoàn cảnh địa lý",
+            "dân cư - dân số",
+            "phương thức sản xuất",
+            "đời sống tinh thần",
+            "hình thái ý thức xã hội",
+            "tâm lý xã hội",
+            "hệ tư tưởng"
+          ]
+        },
+        {
+          "id": "quan_he_bien_chung",
+          "name": "2. Quan hệ biện chứng giữa TTXH và YTXH",
+          "weight": 45,
+          "required_points": [
+            "Vai trò quyết định của TTXH đối với YTXH (4 mặt): (1) Nguồn gốc hình thành; (2) Nội dung phản ánh; (3) Khuynh hướng vận động (TTXH đổi thì YTXH đổi); (4) Tính giai cấp (trong xã hội có giai cấp đối kháng, ý thức chủ đạo là ý thức giai cấp thống trị).",
+            "Tính độc lập tương đối của YTXH đối với TTXH (4 biểu hiện): (1) Tính lạc hậu bảo thủ (có sau về nhận thức, tồn tại dai dẳng thành quán tính); (2) Tính tiên phong (dự báo, dự phóng tương lai); (3) Tính kế thừa, phát huy giữa các thế hệ; (4) Tính logic nội tại, tương tác nội tại và vận động tự thân giữa các bộ phận YTXH.",
+            "Sự tác động trở lại của YTXH đối với TTXH: tích cực (thúc đẩy) hoặc tiêu cực (kìm hãm), phụ thuộc 4 yếu tố: mức độ phản ánh phù hợp; mức độ phổ biến truyền bá trong quần chúng; vai trò lịch sử của lực lượng giương cao ngọn cờ lý luận; các công cụ, phương tiện lực lượng vật chất."
+          ],
+          "keywords": [
+            "nguồn gốc hình thành",
+            "nội dung phản ánh",
+            "khuynh hướng vận động",
+            "tính giai cấp",
+            "lạc hậu bảo thủ",
+            "tiên phong",
+            "kế thừa",
+            "logic nội tại",
+            "tác động trở lại"
+          ]
+        },
+        {
+          "id": "y_nghia_ppl",
+          "name": "3. Ý nghĩa phương pháp luận",
+          "weight": 20,
+          "required_points": [
+            "Muốn tìm hiểu YTXH phải tìm hiểu điều kiện sinh hoạt vật chất, quá trình sinh hoạt vật chất của xã hội.",
+            "Muốn nhận thức sự thay đổi của YTXH phải nhận thức sự thay đổi của TTXH (đời sống vật chất).",
+            "Để YTXH tác động tích cực trở lại TTXH: (1) tìm kiếm phương thức phản ánh, khái quát TTXH một cách thích hợp, khoa học; (2) phổ biến, truyền bá sâu rộng những tư tưởng tiến bộ, đúng đắn, khoa học."
+          ],
+          "keywords": [
+            "điều kiện sinh hoạt vật chất",
+            "thay đổi của TTXH",
+            "phản ánh khoa học",
+            "truyền bá sâu rộng",
+            "tư tưởng tiến bộ"
+          ]
+        },
+        {
+          "id": "danh_gia_luan_diem",
+          "name": "4. Vận dụng đánh giá luận điểm",
+          "weight": 15,
+          "required_points": [
+            "Đánh giá rõ đúng/sai của luận điểm.",
+            "Vận dụng vai trò quyết định của TTXH và tính độc lập tương đối của YTXH vào phân tích thực tiễn."
+          ],
+          "keywords": [
+            "đánh giá",
+            "vận dụng",
+            "độc lập tương đối",
+            "lạc hậu",
+            "thực tiễn"
+          ]
+        }
+      ],
+      "model_outline": "1. Khái niệm & kết cấu (ngắn gọn): TTXH (Hoàn cảnh địa lý, Dân cư-dân số, PTSX quan trọng nhất); YTXH (6 hình thái; thông thường/khoa học; tâm lý/hệ tư tưởng).\n2. Quan hệ biện chứng: (a) TTXH quyết định YTXH trên 4 mặt (nguồn gốc, nội dung, khuynh hướng, tính giai cấp); (b) Vai trò YTXH gồm 4 tính độc lập tương đối (lạc hậu bảo thủ, tiên phong, kế thừa, logic nội tại) và sự tác động trở lại (phụ thuộc 4 yếu tố).\n3. Ý nghĩa PPL: Tìm hiểu và giải thích biến đổi YTXH từ đời sống vật chất; phản ánh khoa học và truyền bá tư tưởng tiến bộ.\n4. Đánh giá luận điểm.",
+      "sample_essay": "1. Khái niệm và kết cấu\n\nTồn tại xã hội (TTXH) là phạm trù chỉ toàn bộ đời sống vật chất, những điều kiện sinh hoạt vật chất của xã hội, bao gồm quan hệ giữa con người với tự nhiên và quan hệ giữa người với người trong sản xuất vật chất. Kết cấu gồm ba yếu tố cơ bản: hoàn cảnh địa lý, dân cư - dân số và phương thức sản xuất (giữ vai trò quan trọng nhất, quyết định nhất).\n\nÝ thức xã hội (YTXH) là phạm trù chỉ toàn bộ đời sống tinh thần, quá trình sinh hoạt tinh thần của xã hội nảy sinh từ TTXH. Kết cấu gồm: các hình thái ý thức xã hội (chính trị, pháp quyền, đạo đức, thẩm mỹ, khoa học, tôn giáo); ý thức thông thường và ý thức khoa học; tâm lý xã hội và hệ tư tưởng xã hội.\n\n2. Quan hệ biện chứng giữa Tồn tại xã hội và Ý thức xã hội\n\nThứ nhất, vai trò quyết định của TTXH đối với YTXH thể hiện trên bốn mặt: (1) Quyết định nguồn gốc hình thành của YTXH; (2) Quyết định nội dung phản ánh của các hình thái YTXH; (3) Quyết định khuynh hướng vận động (khi TTXH thay đổi thì sớm hay muộn YTXH cũng thay đổi theo); (4) Quyết định tính giai cấp (trong xã hội có giai cấp đối kháng, ý thức chủ đạo là ý thức của giai cấp thống trị về kinh tế).\n\nThứ hai, tính độc lập tương đối của YTXH đối với TTXH gồm bốn biểu hiện rõ nét:\n- Tính lạc hậu bảo thủ: YTXH thường xuất hiện sau về mặt nhận thức, đồng thời có sức ỳ và quán tính tâm lý mạnh nên tồn tại dai dẳng ngay cả khi TTXH cũ sinh ra nó đã mất đi.\n- Tính tiên phong: Những tư tưởng khoa học, lý luận tiến bộ có khả năng vượt trước hiện thực, dự báo và dự phóng đúng khuynh hướng tương lai.\n- Tính kế thừa, phát huy giữa các thế hệ trong lịch sử phát triển tư tưởng, văn hóa nhân loại.\n- Tính logic nội tại: Các bộ phận và hình thái YTXH có sự tương tác nội tại, ảnh hưởng lẫn nhau và vận động tự thân tương đối độc lập.\n\nThứ ba, sự tác động trở lại của YTXH đối với TTXH theo chiều tích cực (thúc đẩy) hoặc tiêu cực (kìm hãm), phụ thuộc bốn yếu tố: mức độ phản ánh phù hợp với quy luật khách quan; mức độ phổ biến truyền bá trong quần chúng; vai trò lịch sử của lực lượng giương cao ngọn cờ lý luận; và hệ thống công cụ, phương tiện, lực lượng vật chất thực hiện.\n\n3. Ý nghĩa phương pháp luận\n\n- Muốn tìm hiểu nguồn gốc, bản chất YTXH phải tìm hiểu điều kiện sinh hoạt vật chất và quá trình sinh hoạt vật chất của xã hội.\n- Muốn nhận thức sự thay đổi của YTXH phải xuất phát từ sự thay đổi của TTXH.\n- Để YTXH tác động tích cực trở lại TTXH, cần tìm phương thức phản ánh khoa học, khái quát đúng TTXH và tổ chức truyền bá sâu rộng những tư tưởng tiến bộ, đúng đắn vào đời sống quần chúng.\n\n4. Vận dụng đánh giá luận điểm\n\nLuận điểm: \"Khi điều kiện kinh tế - vật chất của xã hội thay đổi thì toàn bộ tư tưởng, thói quen, phong tục tập quán của con người ngay lập tức thay đổi theo một cách tự động\" là sai lầm, phiến diện, mang tính duy vật tầm thường.\n\nTuy TTXH quyết định sự biến đổi của YTXH nhưng quá trình ấy không bao giờ diễn ra tức thời hay tự động. Do tính độc lập tương đối — đặc biệt là tính lạc hậu bảo thủ tạo quán tính tâm lý bền bỉ và tính kế thừa — nhiều phong tục, thói quen cũ vẫn tồn tại dai dẳng dù nền kinh tế đã chuyển dịch. Thực tiễn công nghiệp hóa ở Việt Nam cho thấy dù thu nhập và công nghệ tăng nhanh, tâm lý tiểu nông, thói quen tùy tiện hay một số hủ tục vẫn chưa tự mất đi ngay. Vì vậy, cần kết hợp phát triển kinh tế với kiên trì giáo dục, truyền bá tư tưởng tiến bộ trong thực tiễn."
+    },
+    {
+      "id": "vd-11",
+      "number": 11,
+      "chapter": 3,
+      "chapter_name": "Chương 3: Triết học về xã hội",
+      "title": "Quy luật về mối liên hệ và sự tác động qua lại giữa Lực lượng sản xuất và Quan hệ sản xuất",
+      "sample_prompts": [
+        {
+          "statement": "Muốn phát triển kinh tế nhanh chóng chỉ cần xây dựng một quan hệ sản xuất thật tiên tiến đi trước thật xa so với trình độ lực lượng sản xuất hiện có.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quy luật mối liên hệ và sự tác động qua lại giữa Lực lượng sản xuất và Quan hệ sản xuất theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm. Tính chất và trình độ của LLSX quyết định QHSX; QHSX phải phù hợp với trình độ phát triển của LLSX (không được lạc hậu hơn cũng không được chủ quan đẩy đi trước quá xa khi LLSX chưa đạt trình độ tương ứng), nếu không sẽ kìm hãm sản xuất."
+        },
+        {
+          "statement": "Trong kết cấu của lực lượng sản xuất, chỉ có máy móc và công cụ lao động hiện đại mới quyết định năng suất, còn trình độ, tri thức và kỹ năng của người lao động chỉ là yếu tố thứ yếu.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quy luật mối liên hệ và sự tác động qua lại giữa Lực lượng sản xuất và Quan hệ sản xuất theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, mang tính siêu hình, kỹ trị phiến diện. Dù công cụ lao động là yếu tố động nhất, quan trọng nhất trong tư liệu lao động, nhưng người lao động (với khả năng, nhu cầu, tri thức, kinh nghiệm) mới là chủ thể sáng tạo, chế tạo và vận hành công cụ lao động; thiếu người lao động có trình độ thì máy móc hiện đại cũng không phát huy được tác dụng."
+        },
+        {
+          "statement": "Lực lượng sản xuất quyết định quan hệ sản xuất, nên quan hệ sản xuất chỉ đóng vai trò phụ thuộc thụ động, không có bất kỳ tác động thúc đẩy hay kìm hãm nào đối với sự phát triển của lực lượng sản xuất.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quy luật mối liên hệ và sự tác động qua lại giữa Lực lượng sản xuất và Quan hệ sản xuất theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm nửa đúng nửa sai, phiến diện. Vế đầu đúng về vai trò quyết định của lực lượng sản xuất, nhưng vế sau sai khi phủ nhận sự tác động trở lại của quan hệ sản xuất: nếu quan hệ sản xuất phù hợp với trình độ lực lượng sản xuất sẽ thúc đẩy sản xuất phát triển; ngược lại, nếu không phù hợp (lạc hậu hơn hoặc vượt trước chủ quan) sẽ kìm hãm lực lượng sản xuất."
+        },
+        {
+          "statement": "Một khi xã hội đã xác lập được một kiểu quan hệ sản xuất ổn định thì cần duy trì nguyên vẹn nó mãi mãi để tránh xung đột, không nên cải cách hay thay đổi dù lực lượng sản xuất đã phát triển mạnh.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quy luật mối liên hệ và sự tác động qua lại giữa Lực lượng sản xuất và Quan hệ sản xuất theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, mang tính siêu hình, bảo thủ. Trong phương thức sản xuất, lực lượng sản xuất mang khuynh hướng động luôn biến đổi, còn quan hệ sản xuất mang khuynh hướng tĩnh; cố tình duy trì quan hệ sản xuất cũ khi lực lượng sản xuất đã vượt qua sẽ làm mâu thuẫn gay gắt, trói buộc sản xuất và tất yếu dẫn đến sự thay thế phương thức sản xuất."
+        },
+        {
+          "statement": "Khi các doanh nghiệp đầu tư mạnh vào tự động hóa, dữ liệu lớn và trí tuệ nhân tạo nhưng vẫn giữ nguyên cơ chế quản lý quan liêu, phân phối bình quân cào bằng thì năng suất lao động vẫn đạt mức tối đa.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quy luật mối liên hệ và sự tác động qua lại giữa Lực lượng sản xuất và Quan hệ sản xuất theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm trong thực tiễn công nghệ và quản trị doanh nghiệp hiện đại. Tự động hóa và AI thuộc về lực lượng sản xuất (khoa học trở thành lực lượng sản xuất trực tiếp), nhưng nếu quan hệ tổ chức quản lý và quan hệ phân phối lạc hậu, cào bằng thì quan hệ sản xuất sẽ mâu thuẫn và kìm hãm hiệu quả của công nghệ mới."
+        },
+        {
+          "statement": "Trong nền kinh tế Việt Nam hiện nay, việc thừa nhận sự tồn tại của nhiều thành phần kinh tế và nhiều hình thức sở hữu tư liệu sản xuất là biểu hiện của sự chệch hướng, làm cản trở sự phát triển của lực lượng sản xuất.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về quy luật mối liên hệ và sự tác động qua lại giữa Lực lượng sản xuất và Quan hệ sản xuất theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm trong nhận thức thực tiễn kinh tế - xã hội Việt Nam. Trình độ lực lượng sản xuất ở Việt Nam hiện nay còn không đồng đều ở nhiều nấc thang; do đó, phát triển nền kinh tế nhiều thành phần với nhiều hình thức sở hữu chính là vận dụng đúng quy luật tạo sự phù hợp của quan hệ sản xuất với trình độ phát triển của lực lượng sản xuất, giúp giải phóng mọi nguồn lực sản xuất."
+        }
+      ],
+      "rubric": [
+        {
+          "id": "khai_niem_ket_cau",
+          "name": "1. Khái niệm và kết cấu của LLSX, QHSX",
+          "weight": 25,
+          "required_points": [
+            "LLSX: toàn bộ nhân tố vật chất - kỹ thuật và sức mạnh hiện thực của con người tác động vào giới tự nhiên sản xuất của cải vật chất. Kết cấu: Tư liệu sản xuất (tư liệu lao động — trong đó công cụ lao động quan trọng nhất; đối tượng lao động) và Con người sản xuất/người lao động (khả năng, nhu cầu, tri thức, kinh nghiệm lao động — là chủ thể); lưu ý khoa học ngày nay trở thành LLSX trực tiếp.",
+            "QHSX: toàn bộ các quan hệ kinh tế - vật chất hiện thực giữa người với người trong quá trình sản xuất vật chất. Kết cấu 3 mặt: Quan hệ về sở hữu đối với TLSX (cơ bản, quyết định hai mặt còn lại), Quan hệ về tổ chức quản lý sản xuất, Quan hệ về phân phối sản phẩm lao động."
+          ],
+          "keywords": [
+            "tư liệu sản xuất",
+            "công cụ lao động",
+            "đối tượng lao động",
+            "người lao động",
+            "khoa học là LLSX trực tiếp",
+            "sở hữu TLSX",
+            "tổ chức quản lý",
+            "phân phối sản phẩm"
+          ]
+        },
+        {
+          "id": "quan_he_bien_chung",
+          "name": "2. Quan hệ biện chứng giữa LLSX và QHSX (4 giai đoạn)",
+          "weight": 40,
+          "required_points": [
+            "Sự thống nhất giữa LLSX và QHSX: mỗi xã hội (5 xã hội) có 1 PTSX tương ứng là thể thống nhất biện chứng LLSX – QHSX; tính chất và trình độ LLSX quyết định QHSX, QHSX tác động trở lại LLSX; có trạng thái cân bằng tương đối khi QHSX phù hợp với LLSX.",
+            "Sự đấu tranh giữa LLSX và QHSX: LLSX là khuynh hướng động (luôn thay đổi, đòi QHSX thích ứng), QHSX là khuynh hướng tĩnh (ít thay đổi, đòi duy trì ổn định).",
+            "Sự mâu thuẫn giữa LLSX và QHSX: LLSX phát triển bị QHSX cũ trói buộc; QHSX muốn ổn định bị LLSX đòi phá vỡ -> nền sản xuất đối đầu giữa hai khuynh hướng.",
+            "Sự thay đổi phương thức sản xuất: mâu thuẫn lên đỉnh điểm dẫn tới cách mạng xã hội xóa bỏ PTSX cũ, xác lập PTSX mới — quá trình phủ định biện chứng, tạo nấc thang cân bằng mới cao hơn."
+          ],
+          "keywords": [
+            "sự thống nhất",
+            "phương thức sản xuất",
+            "khuynh hướng động",
+            "khuynh hướng tĩnh",
+            "sự đấu tranh",
+            "mâu thuẫn",
+            "cách mạng xã hội",
+            "phủ định biện chứng"
+          ]
+        },
+        {
+          "id": "y_nghia_ppl",
+          "name": "3. Ý nghĩa phương pháp luận",
+          "weight": 20,
+          "required_points": [
+            "Muốn nhận thức đúng phương thức tồn tại của một xã hội phải nhận thức đầy đủ phương thức sản xuất gồm cả LLSX và QHSX, không bỏ qua mặt nào.",
+            "Muốn phát triển sản xuất, một mặt phải phát triển LLSX (nâng cao người lao động, công cụ lao động, khoa học công nghệ), mặt khác phải tạo sự phù hợp của QHSX với trình độ phát triển của LLSX."
+          ],
+          "keywords": [
+            "nhận thức cả LLSX và QHSX",
+            "phát triển LLSX",
+            "sự phù hợp của QHSX"
+          ]
+        },
+        {
+          "id": "danh_gia_luan_diem",
+          "name": "4. Vận dụng đánh giá luận điểm",
+          "weight": 15,
+          "required_points": [
+            "Đánh giá rõ tính đúng/sai của luận điểm.",
+            "Vận dụng quy luật phù hợp LLSX – QHSX để phân tích thực tiễn (như công cuộc Đổi mới, phát triển kinh tế nhiều thành phần ở Việt Nam)."
+          ],
+          "keywords": [
+            "đánh giá",
+            "vận dụng",
+            "phù hợp",
+            "kìm hãm",
+            "thực tiễn"
+          ]
+        }
+      ],
+      "model_outline": "1. Khái niệm & kết cấu: LLSX (TLSX [TLLĐ/công cụ lao động + ĐTLĐ] & Người lao động [khả năng, nhu cầu, tri thức, kinh nghiệm]); QHSX (Sở hữu TLSX [quyết định], Tổ chức quản lý, Phân phối sản phẩm).\n2. Quan hệ biện chứng (4 bước): (1) Sự thống nhất (5 PTSX, cân bằng tương đối); (2) Sự đấu tranh (LLSX động vs QHSX tĩnh); (3) Sự mâu thuẫn (trói buộc vs đòi phá vỡ); (4) Sự thay đổi PTSX (cách mạng xã hội, phủ định biện chứng, nấc thang cao hơn).\n3. Ý nghĩa PPL: Nhận thức cả 2 mặt; phát triển LLSX đồng thời tạo sự phù hợp của QHSX.\n4. Đánh giá luận điểm.",
+      "sample_essay": "1. Khái niệm và kết cấu của Lực lượng sản xuất và Quan hệ sản xuất\n\nLực lượng sản xuất (LLSX) là toàn bộ các nhân tố vật chất – kỹ thuật và sức mạnh hiện thực của con người tác động vào giới tự nhiên nhằm sản xuất ra của cải vật chất cho xã hội. Kết cấu của LLSX gồm hai bộ phận cơ bản:\n- Tư liệu sản xuất (TLSX): gồm đối tượng lao động (cái con người tác động vào) và tư liệu lao động (trong đó công cụ lao động là yếu tố động nhất, quan trọng nhất, đo lường trình độ chinh phục tự nhiên).\n- Người lao động (con người sản xuất): là chủ thể quyết định với khả năng, nhu cầu, tri thức và kinh nghiệm lao động. Trong thời đại hiện nay, khoa học là LLSX trực tiếp.\n\nQuan hệ sản xuất (QHSX) là toàn bộ các quan hệ kinh tế – vật chất hiện thực giữa người với người trong quá trình sản xuất vật chất. Kết cấu của QHSX gồm ba mặt gắn bó chặt chẽ: quan hệ sở hữu TLSX (mặt cơ bản nhất, quyết định hai mặt còn lại), quan hệ tổ chức quản lý sản xuất và quan hệ phân phối sản phẩm lao động.\n\n2. Quan hệ biện chứng giữa Lực lượng sản xuất và Quan hệ sản xuất\n\nMối liên hệ và sự tác động qua lại giữa LLSX và QHSX vận động theo bốn giai đoạn biện chứng:\n- Sự thống nhất: Mỗi xã hội trong lịch sử (tương ứng năm phương thức sản xuất cơ bản) có một phương thức sản xuất là thể thống nhất biện chứng giữa LLSX và QHSX. Trong đó, tính chất và trình độ LLSX quyết định QHSX, còn QHSX tác động trở lại LLSX. Khi QHSX phù hợp với trình độ phát triển của LLSX sẽ tạo ra trạng thái cân bằng tương đối giúp sản xuất phát triển thuận lợi.\n- Sự đấu tranh: Trong thể thống nhất ấy, LLSX mang khuynh hướng động — luôn vận động, cải tiến không ngừng và đòi hỏi QHSX phải thích ứng; ngược lại, QHSX mang khuynh hướng tĩnh — ít thay đổi và luôn đòi duy trì ổn định.\n- Sự mâu thuẫn: Khi LLSX phát triển vượt lên trình độ mới, nó bị QHSX cũ trói buộc; đồng thời QHSX cũ muốn duy trì ổn định lại bị LLSX đòi phá vỡ, khiến nền sản xuất rơi vào tình trạng đối đầu giữa hai khuynh hướng.\n- Sự thay đổi phương thức sản xuất: Khi mâu thuẫn lên đến đỉnh điểm sẽ dẫn tới cách mạng xã hội xóa bỏ phương thức sản xuất cũ đã lỗi thời, xác lập phương thức sản xuất mới tiến bộ hơn. Đây là quá trình phủ định biện chứng, tạo lập nấc thang cân bằng mới cao hơn.\n\n3. Ý nghĩa phương pháp luận\n\n- Muốn nhận thức đúng phương thức tồn tại và trình độ của một xã hội phải nhận thức cả LLSX và QHSX, không bỏ qua hay tuyệt đối hóa mặt nào.\n- Muốn phát triển sản xuất xã hội, một mặt phải không ngừng phát triển LLSX (nâng cao chất lượng người lao động, cải tiến công cụ lao động, ứng dụng khoa học công nghệ), mặt khác phải chủ động tạo lập sự phù hợp của QHSX với trình độ phát triển của LLSX.\n\n4. Vận dụng đánh giá luận điểm\n\nLuận điểm: \"Muốn phát triển kinh tế nhanh chóng chỉ cần xây dựng một quan hệ sản xuất thật tiên tiến đi trước thật xa so với trình độ lực lượng sản xuất hiện có\" là sai lầm nghiêm trọng, mang tính chủ quan, duy ý chí.\n\nTheo quy luật trên, tính chất và trình độ LLSX quyết định QHSX; QHSX chỉ thúc đẩy sản xuất khi phù hợp với trình độ LLSX hiện có. Nếu QHSX lạc hậu hơn hoặc bị chủ quan đẩy đi trước quá xa khi LLSX chưa đạt trình độ tương ứng đều sẽ kìm hãm sản xuất. Thực tiễn Việt Nam trước Đổi mới (1986) cho thấy việc nóng vội thiết lập công hữu thuần nhất và cơ chế bao cấp vượt xa trình độ LLSX thấp kém đã làm triệt tiêu động lực và gây đình trệ kinh tế. Từ năm 1986, công cuộc Đổi mới với chủ trương phát triển nền kinh tế nhiều thành phần đã tạo sự phù hợp của QHSX với trình độ LLSX đa tầng, giải phóng mạnh mẽ năng lực sản xuất và thúc đẩy tăng trưởng bền vững."
+    },
+    {
+      "id": "vd-13",
+      "number": 13,
+      "chapter": 4,
+      "chapter_name": "Chương 4: Triết học về nhận thức",
+      "title": "Con đường biện chứng của sự nhận thức",
+      "sample_prompts": [
+        {
+          "statement": "Chân lý chỉ cần được suy luận thuần túy trong tư duy logic mà không cần dựa vào kinh nghiệm giác quan hay kiểm nghiệm lại trong thực tiễn.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về con đường biện chứng của sự nhận thức theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, rơi vào chủ nghĩa duy lý. Nhận thức lý tính phải dựa trên nền tảng nhận thức cảm tính (trực quan sinh động) và tri thức lý tính bắt buộc phải quay về thực tiễn để xác minh, kiểm nghiệm vì thực tiễn là cơ sở, mục đích, động lực và tiêu chuẩn duy nhất của chân lý."
+        },
+        {
+          "statement": "Chỉ những gì con người trực tiếp nhìn thấy, nghe thấy bằng giác quan mới là tri thức đáng tin cậy nhất; tư duy trừu tượng và lý luận chỉ là suy diễn làm sai lệch hiện thực.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về con đường biện chứng của sự nhận thức theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, rơi vào chủ nghĩa duy cảm, duy giác (phiến diện, siêu hình). Nhận thức cảm tính là cơ sở ban đầu nhưng mới chỉ nắm được cái bề ngoài, hiện tượng; muốn hiểu được mối liên hệ, bản chất và quy luật bên trong của sự vật bắt buộc phải nâng lên giai đoạn nhận thức lý tính (tư duy trừu tượng)."
+        },
+        {
+          "statement": "Nhận thức của con người bắt đầu từ trực quan sinh động rồi nâng lên tư duy trừu tượng, nhưng một khi đã khái quát thành lý luận logic chặt chẽ thì quá trình nhận thức đã hoàn tất, không cần quay về thực tiễn.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về con đường biện chứng của sự nhận thức theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm nửa đúng nửa sai. Vế đầu đúng về giai đoạn hình thành tri thức (từ trực quan sinh động đến tư duy trừu tượng), nhưng vế sau sai khi cắt bỏ giai đoạn từ tư duy trừu tượng trở về thực tiễn: thực tiễn mới là tiêu chuẩn duy nhất xác minh, kiểm nghiệm tính đúng đắn của lý luận và là mục đích cuối cùng của nhận thức ('nhận thức để hành động')."
+        },
+        {
+          "statement": "Một khi con người đã khám phá ra một quy luật khoa học đúng đắn thì tri thức đó đã đạt đến chân lý tuyệt đối cuối cùng, bất biến và không cần bổ sung hay phát triển thêm nữa.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về con đường biện chứng của sự nhận thức theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm, mang tính siêu hình, tuyệt đối hóa. Nhận thức là một quá trình biện chứng diễn ra theo các vòng khâu xoáy ốc vô tận (VK1 -> VK2 -> ... -> VKn); thực tiễn luôn vận động phát triển nên mỗi vòng khâu nhận thức tiếp tục giải quyết các mâu thuẫn nội tại để bổ sung, loại bỏ sai lầm và tiến gần vô tận tới chân lý."
+        },
+        {
+          "statement": "Trong quá trình học tập đại học, sinh viên chỉ cần học thuộc lòng giáo trình và nắm vững các công thức lý thuyết trên lớp là đủ thành thạo chuyên môn, không cần thí nghiệm, thực hành hay thực tập tại doanh nghiệp.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về con đường biện chứng của sự nhận thức theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm trong thực tiễn học tập hiện đại, rơi vào bệnh giáo điều, sách vở. Vi phạm ý nghĩa phương pháp luận về vai trò của thực tiễn: học đi đôi với hành, lý luận phải gắn với thực tiễn để kiểm nghiệm, hiểu sâu bản chất và rèn luyện năng lực hành động, tránh rập khuôn máy móc."
+        },
+        {
+          "statement": "Khi phát triển một sản phẩm công nghệ hoặc chiến lược kinh doanh mới, đội ngũ thực hiện chỉ cần dựa hoàn toàn vào bản phân tích do trí tuệ nhân tạo (AI) tạo ra mà không cần khảo sát thực địa hay thử nghiệm thực tế với người dùng.",
+          "question": "Anh/chị hãy viết một bài luận trình bày nhận thức, hiểu biết của mình về con đường biện chứng của sự nhận thức theo quan điểm của triết học Mác – Lênin và đánh giá của anh/chị về luận điểm trên.",
+          "evaluation_hint": "Luận điểm sai lầm trong bối cảnh công nghệ hiện đại. Dữ liệu và mô hình do AI tổng hợp chỉ là công cụ hỗ trợ tư duy trừu tượng; nếu bỏ qua trực quan sinh động (khảo sát thực địa) và khâu kiểm nghiệm thực tiễn (thử nghiệm người dùng), sản phẩm dễ xa rời nhu cầu thực tế và thất bại."
+        }
+      ],
+      "rubric": [
+        {
+          "id": "co_so_thuc_tien_lenin",
+          "name": "1. Khái niệm nhận thức, thực tiễn & luận điểm V.I. Lênin",
+          "weight": 20,
+          "required_points": [
+            "Khái niệm Nhận thức (hành động trí não tìm hiểu, khám phá, nắm bắt, khái quát thế giới) và Thực tiễn (toàn bộ hoạt động vật chất có tính lịch sử - xã hội cải tạo thế giới khách quan; 3 hình thức: sản xuất vật chất, chính trị - xã hội, thực nghiệm khoa học; 4 vai trò: cơ sở, mục đích, động lực, tiêu chuẩn của nhận thức).",
+            "Nguyên văn luận điểm V.I. Lênin: 'Từ trực quan sinh động đến tư duy trừu tượng, và từ tư duy trừu tượng đến thực tiễn - đó là con đường biện chứng của sự nhận thức chân lý, nhận thức hiện thực khách quan'."
+          ],
+          "keywords": [
+            "nhận thức",
+            "thực tiễn",
+            "sản xuất vật chất",
+            "chính trị xã hội",
+            "thực nghiệm khoa học",
+            "cơ sở, mục đích, động lực, tiêu chuẩn",
+            "trực quan sinh động",
+            "tư duy trừu tượng"
+          ]
+        },
+        {
+          "id": "giai_doan_1_hinh_thanh",
+          "name": "2. Giai đoạn từ trực quan sinh động đến tư duy trừu tượng (Hình thành tri thức)",
+          "weight": 30,
+          "required_points": [
+            "Nhận thức cảm tính (trực quan sinh động): nhận thức trực tiếp bằng các giác quan qua 3 thao tác (tiếp nhận -> xung lượng thần kinh -> truyền về bộ óc); 3 cấp độ (Cảm giác, Tri giác, Biểu tượng); mới nắm được cái bề ngoài, hiện tượng.",
+            "Nhận thức lý tính (tư duy trừu tượng): nhận thức gián tiếp trong bộ não người trên cơ sở dữ liệu cảm tính; thao tác tạo lập khái niệm (phân tích, tổng hợp, trừu tượng hóa, khái quát hóa) và phát triển mở rộng (phán đoán, suy luận quy nạp/diễn dịch); 3 cấp độ kết quả (mối liên hệ, bản chất, quy luật).",
+            "Quan hệ tương hỗ cảm tính – lý tính: cảm tính là cơ sở/nền tảng của lý tính; lý tính làm cảm tính sâu sắc, tinh tế hơn; hai giai đoạn ràng buộc, bao hàm và thẩm thấu vào nhau."
+          ],
+          "keywords": [
+            "nhận thức cảm tính",
+            "cảm giác, tri giác, biểu tượng",
+            "nhận thức lý tính",
+            "phân tích, tổng hợp, trừu tượng hóa, khái quát hóa",
+            "phán đoán",
+            "suy luận",
+            "thẩm thấu vào nhau"
+          ]
+        },
+        {
+          "id": "giai_doan_2_kiem_nghiem_xoay_oc",
+          "name": "3. Giai đoạn từ tư duy trừu tượng đến thực tiễn & các vòng khâu xoáy ốc",
+          "weight": 20,
+          "required_points": [
+            "Giai đoạn xác minh, kiểm nghiệm tri thức: dùng tri thức đã đạt, bộ óc, giác quan và phương tiện vật chất đối sánh với thực tiễn; chuẩn hóa luận điểm đúng thành lý luận khoa học; định hướng hành động ('nhận thức không phải để nhận thức mà để hành động').",
+            "Con đường xoáy ốc (VK1 -> VK2 -> ... -> VKn): trích dẫn Lênin về đường xoáy ốc; mỗi vòng khâu giải quyết 3 mâu thuẫn nội tại (cảm tính vs lý tính; tri thức đạt được vs hiện thực; khát vọng vs khả năng hạn chế) giúp nhận thức loại bỏ sai lầm và tiến gần vô tận tới chân lý."
+          ],
+          "keywords": [
+            "xác minh, kiểm nghiệm",
+            "đối sánh",
+            "nhận thức để hành động",
+            "vòng khâu nhận thức",
+            "đường xoáy ốc",
+            "chân lý"
+          ]
+        },
+        {
+          "id": "y_nghia_ppl",
+          "name": "4. Ý nghĩa phương pháp luận",
+          "weight": 15,
+          "required_points": [
+            "Nhận thức đầy đủ cả 2 giai đoạn và tiến trình của chúng; chống cả hai thái cực sai lầm: đề cao cảm tính (chủ nghĩa duy giác, duy cảm) và đề cao lý tính (chủ nghĩa duy lý).",
+            "Xuất phát từ thực tiễn, dựa vào thực tiễn, coi trọng tổng kết khái quát thực tiễn; tránh chủ quan, giáo điều, cứng nhắc, rập khuôn khi áp dụng lý luận vào thực tiễn."
+          ],
+          "keywords": [
+            "chủ nghĩa duy giác, duy cảm",
+            "chủ nghĩa duy lý",
+            "xuất phát từ thực tiễn",
+            "tổng kết thực tiễn",
+            "tránh giáo điều, rập khuôn"
+          ]
+        },
+        {
+          "id": "danh_gia_luan_diem",
+          "name": "5. Vận dụng đánh giá luận điểm",
+          "weight": 15,
+          "required_points": [
+            "Đánh giá rõ đúng/sai (chỉ ra lỗi duy cảm, duy lý hoặc giáo điều nếu có).",
+            "Vận dụng con đường biện chứng của nhận thức vào phân tích và liên hệ học tập, nghiên cứu khoa học."
+          ],
+          "keywords": [
+            "đánh giá",
+            "vận dụng",
+            "duy lý",
+            "duy cảm",
+            "thực tiễn"
+          ]
+        }
+      ],
+      "model_outline": "1. Khái niệm Nhận thức, Thực tiễn (3 hình thức, 4 vai trò) & Luận điểm V.I. Lênin.\n2. Giai đoạn 1 (TQSĐ -> TDTT): Nhận thức cảm tính (giác quan, 3 thao tác, cảm giác/tri giác/biểu tượng); Nhận thức lý tính (bộ não, phân tích/tổng hợp/trừu tượng hóa/khái quát hóa, phán đoán/suy luận, mối liên hệ/bản chất/quy luật); Quan hệ tương hỗ thẩm thấu.\n3. Giai đoạn 2 (TDTT -> Thực tiễn): Xác minh, kiểm nghiệm, chuẩn hóa, hành động + Các vòng khâu xoáy ốc (VK1..VKn, 3 mâu thuẫn).\n4. Ý nghĩa PPL: Nhận thức đủ 2 giai đoạn (chống duy giác/duy cảm và duy lý); dựa vào thực tiễn, tránh giáo điều, rập khuôn.\n5. Đánh giá luận điểm.",
+      "sample_essay": "1. Khái niệm nhận thức, thực tiễn và luận điểm của V.I. Lênin\n\nNhận thức là hành động trí não của con người nhằm tìm hiểu, khám phá, nắm bắt và khái quát thế giới khách quan. Thực tiễn là toàn bộ hoạt động vật chất có mục đích, mang tính lịch sử – xã hội nhằm cải tạo thế giới khách quan, biểu hiện qua ba hình thức cơ bản: hoạt động sản xuất vật chất (cơ bản nhất), hoạt động chính trị xã hội và hoạt động thực nghiệm khoa học. Đối với nhận thức, thực tiễn giữ bốn vai trò quyết định: là cơ sở, mục đích, động lực, tiêu chuẩn của nhận thức.\n\nKhái quát toàn bộ tiến trình đó, V.I. Lênin khẳng định: \"Từ trực quan sinh động đến tư duy trừu tượng, và từ tư duy trừu tượng đến thực tiễn - đó là con đường biện chứng của sự nhận thức chân lý, nhận thức hiện thực khách quan\".\n\n2. Giai đoạn từ trực quan sinh động đến tư duy trừu tượng (Hình thành tri thức)\n\n- Nhận thức cảm tính (trực quan sinh động): Là sự nhận thức trực tiếp bằng các giác quan thông qua ba thao tác cơ bản: tiếp nhận kích thích từ sự vật, chuyển thành xung lượng thần kinh và truyền về bộ óc xử lý. Nhận thức cảm tính diễn ra qua ba cấp độ tăng dần là cảm giác, tri giác, biểu tượng; giúp cung cấp tài liệu trực tiếp nhưng mới chỉ nắm được cái bề ngoài, hiện tượng của sự vật.\n- Nhận thức lý tính (tư duy trừu tượng): Là sự nhận thức gián tiếp trong bộ não người trên cơ sở dữ liệu cảm tính. Thông qua các thao tác tạo lập khái niệm (phân tích, tổng hợp, trừu tượng hóa, khái quát hóa) và phát triển mở rộng tri thức (phán đoán, suy luận quy nạp và diễn dịch), tư duy lý tính đạt tới ba cấp độ sâu sắc là mối liên hệ, bản chất và quy luật.\n- Quan hệ tương hỗ cảm tính – lý tính: Nhận thức cảm tính là cơ sở, nền tảng cung cấp chất liệu cho lý tính; ngược lại, lý tính định hướng làm cho cảm tính trở nên sâu sắc, tinh tế hơn; hai giai đoạn ràng buộc, bao hàm và thẩm thấu vào nhau.\n\n3. Giai đoạn từ tư duy trừu tượng đến thực tiễn và các vòng khâu xoáy ốc\n\nTri thức lý tính mới dừng ở giả thuyết cần quay trở về thực tiễn để xác minh, kiểm nghiệm. Con người sử dụng tri thức đã đạt được cùng bộ óc, giác quan và phương tiện vật chất để đối sánh với thực tiễn; qua đó chuẩn hóa luận điểm đúng thành lý luận khoa học nhằm định hướng cải tạo thế giới, bởi nhận thức để hành động chứ không phải nhận thức để nhận thức.\n\nNhận thức không dừng lại ở một chu trình khép kín mà vận động liên tục qua nhiều vòng khâu nhận thức (VK1, VK2,..., VKn) theo đường xoáy ốc đi lên như Lênin chỉ rõ. Mỗi vòng khâu giải quyết ba mâu thuẫn nội tại (giữa cảm tính với lý tính; giữa tri thức đạt được với hiện thực vận động; giữa khát vọng vô hạn với khả năng hạn chế), giúp loại bỏ sai lầm và tiến gần vô tận tới chân lý.\n\n4. Ý nghĩa phương pháp luận\n\n- Phải nhận thức đầy đủ cả hai giai đoạn và toàn bộ tiến trình nhận thức; kiên quyết chống cả hai thái cực sai lầm là tuyệt đối hóa cảm tính (chủ nghĩa duy giác, duy cảm) và tuyệt đối hóa lý tính (chủ nghĩa duy lý).\n- Luôn xuất phát từ thực tiễn, dựa vào thực tiễn và coi trọng tổng kết thực tiễn; tránh chủ quan, tránh giáo điều, rập khuôn khi vận dụng lý luận vào thực tiễn.\n\n5. Vận dụng đánh giá luận điểm\n\nLuận điểm: \"Chân lý chỉ cần được suy luận thuần túy trong tư duy logic mà không cần dựa vào kinh nghiệm giác quan hay kiểm nghiệm lại trong thực tiễn\" là hoàn toàn sai lầm, rơi vào chủ nghĩa duy lý phiến diện.\n\nThứ nhất, tư duy lý tính không thể nảy sinh từ hư không mà phải dựa trên nền tảng trực quan sinh động; tách rời kinh nghiệm giác quan, suy luận logic chỉ là hình thức trống rỗng, xa rời hiện thực. Thứ hai, tư duy tự nó không thể tự chứng minh chân lý mà bắt buộc phải quay về thực tiễn đối sánh, kiểm nghiệm. Trong học tập và nghiên cứu khoa học hiện nay, sinh viên cần gắn chặt lý thuyết với quan sát thực tế, thí nghiệm, thực hành và kiểm chứng sản phẩm trong thực tiễn để tránh bệnh sách vở, giáo điều."
+    }
+  ]
+}
