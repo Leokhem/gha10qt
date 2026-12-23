@@ -24,6 +24,7 @@ Dashboard → môn học → Phòng thi → Xem lại lời giải.
 | `npm run typecheck` | Sinh route types rồi chạy `tsc` |
 | `npm run lint` | ESLint |
 | `npm test` | Unit test (`node:test` qua `tsx`): bộ chấm, lõi toán học, engine, 24 dạng Giải tích × 100 vòng, danh mục 54 môn ↔ đặc tả, chế độ luyện tập |
+| `npm run verify:linalg` | Kiểm chứng độc lập bộ sinh đề Đại số tuyến tính vô hạn (`src/lib/math/linear-algebra`): 1.000 lần × mỗi template × 2 độ khó |
 | `npm run db:seed:generate` | Sinh lại `supabase/seed.sql` từ `src/data/*` |
 
 ## Kết nối Supabase
