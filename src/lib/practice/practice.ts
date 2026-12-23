@@ -6,20 +6,21 @@
  *    bộ sinh vô hạn (`math/linear-algebra`) theo 4 chủ đề — đều có hai mức độ khó — và 5 dạng
  *    trả lời ngắn nhập ma trận, vectơ, điều kiện, nghiệm tổng quát (`generators/dstt`).
  *    Không gian Euclid chỉ được nạp khi `euclid: true`.
- *  - Mỗi câu luyện tập được sinh TẤT ĐỊNH từ (dạng, seed, độ khó): server trả cho client
- *    phần public + "vé" { generatorId, seed, difficulty, fingerprint }; khi chấm, server
+ *  - Mỗi câu luyện tập được sinh TẤT ĐỊNH từ (dạng, seed, slot, độ khó): server trả cho client
+ *    phần public + "vé" { generatorId, seed, slot, difficulty, fingerprint }; khi chấm, server
  *    sinh lại đúng câu đó từ vé rồi chấm bằng `gradeQuestion` — không cần lưu trạng thái,
  *    chạy được cả khi chưa có Supabase.
  *
  * Chỉ gọi ở server: câu sinh ra chứa đáp án và lời giải.
  */
 import { LINALG_SLUG } from "../exam/linalg-options";
-import { generateQuestion } from "../generators/engine";
 import { DSTT_GENERATORS } from "../generators/dstt";
+import { generateQuestion, MAX_DUPLICATE_RETRIES } from "../generators/engine";
 import { GIAI_TICH_GENERATORS } from "../generators/giai-tich";
 import { LINALG_CHAPTER_TITLE, linalgQuestion } from "../generators/linalg-exam";
 import { createRng, uuidFromRng } from "../generators/random";
 import { GeneratorError, type QuestionGenerator } from "../generators/types";
+import { normalizeStem } from "../generators/validate";
 import { gradeQuestion } from "../grading/grade";
 import { CORE_TEMPLATES, SAMPLE_TEMPLATES } from "../math/linear-algebra/exam-generator";
 import {
@@ -35,17 +36,24 @@ import type { ExamBlueprint, QuestionResult, SectionScoring } from "../types/exa
 import type { QuestionResponse, QuestionType, UnifiedQuestion } from "../types/question";
 import type { PracticeChapter, PracticeTopic } from "./types";
 
-/** Số "slot" để luân phiên biến thể của generator (generator dùng slot % 2 hoặc slot % 3). */
+/**
+ * Số "slot" để luân phiên biến thể của generator (generator rẽ nhánh theo slot % 2
+ * hoặc slot % 3) — 6 = BCNN(2, 3) nên mọi nhánh đều có thể xuất hiện.
+ */
 export const PRACTICE_SLOTS = 6;
+
+/** Số câu gần nhất mà câu luyện tập mới không được trùng stem. */
+export const PRACTICE_RECENT_LIMIT = 5;
 
 export interface PracticeGenerator extends PracticeTopic {
   /** Dạng có chia độ khó không; nếu không, `difficulty` bị bỏ qua khi sinh câu. */
   hasDifficulty: boolean;
   /**
-   * Sinh câu tất định: cùng (seed, difficulty) → cùng câu hỏi, cùng UUID, cùng đáp án.
+   * Sinh câu tất định: cùng (seed, difficulty, slot) → cùng câu hỏi, cùng UUID, cùng đáp án.
+   * `slot` chọn nhánh biến thể (mặc định suy từ seed); dạng của bộ sinh ĐSTT bỏ qua nó.
    * Ném GeneratorError nếu không sinh được câu hợp lệ.
    */
-  build(seed: number, difficulty: Difficulty): UnifiedQuestion;
+  build(seed: number, difficulty: Difficulty, slot?: number): UnifiedQuestion;
 }
 
 type ChapterInfo = Omit<PracticeChapter, "topics">;
@@ -71,14 +79,7 @@ export function fromQuestionGenerator(generator: QuestionGenerator, subjectSlug:
     title,
     type,
     hasDifficulty: false,
-    build(seed) {
-      const idRng = idRngFor(seed);
-      return generateQuestion(generator, seed % PRACTICE_SLOTS, {
-        rng: createRng(seed),
-        newId: () => uuidFromRng(idRng),
-        subjectSlug,
-      });
-    },
+    build: (seed, _difficulty, slot) => buildPracticeQuestion(subjectSlug, generator, seed, slot),
   };
 }
 
@@ -216,16 +217,74 @@ export function pickPracticeTopic(topicIds: readonly string[], previous: string 
   return pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
 }
 
-/** Băm FNV-1a 32 bit (hex) phần public của câu hỏi. */
-export function questionFingerprint(question: UnifiedQuestion): string {
-  const { id, type, content } = toQuestionColumns(question);
-  const source = JSON.stringify([id, type, content]);
+/**
+ * Sinh câu luyện tập tất định: cùng (môn, generator, seed, slot) → cùng câu hỏi,
+ * cùng UUID, cùng đáp án. `slot` mặc định suy từ seed (vé cũ chưa có slot).
+ * Ném GeneratorError nếu generator không sinh được câu hợp lệ.
+ */
+export function buildPracticeQuestion(
+  subjectSlug: string,
+  generator: QuestionGenerator,
+  seed: number,
+  slot: number = seed % PRACTICE_SLOTS,
+): UnifiedQuestion {
+  const idRng = idRngFor(seed);
+  return generateQuestion(generator, slot, {
+    rng: createRng(seed),
+    newId: () => uuidFromRng(idRng),
+    subjectSlug,
+  });
+}
+
+/** Băm FNV-1a 32 bit (hex). */
+function fnv1a(source: string): string {
   let h = 0x811c9dc5;
   for (let i = 0; i < source.length; i++) {
     h ^= source.charCodeAt(i);
     h = Math.imul(h, 0x01000193);
   }
   return (h >>> 0).toString(16).padStart(8, "0");
+}
+
+/** Khóa của stem đã chuẩn hóa — client giữ khóa của các câu gần nhất để server tránh lặp. */
+export function stemKey(question: Pick<UnifiedQuestion, "stem">): string {
+  return fnv1a(normalizeStem(question.stem));
+}
+
+export interface PracticeDraw {
+  question: UnifiedQuestion;
+  seed: number;
+  slot: number;
+}
+
+/**
+ * Sinh câu luyện tập mới không trùng stem với các câu gần nhất (`recentStemKeys`):
+ * mỗi lần trùng thì lấy seed mới và xoay vòng slot, tối đa `maxRetries` lần.
+ * `nextSeed` / `firstSlot` do tầng dữ liệu cấp (CSPRNG) — ở đây vẫn là code thuần.
+ */
+export function drawPracticeQuestion(
+  generator: PracticeGenerator,
+  difficulty: Difficulty,
+  recentStemKeys: readonly string[],
+  nextSeed: () => number,
+  firstSlot: number,
+  maxRetries = MAX_DUPLICATE_RETRIES,
+): PracticeDraw {
+  const recent = new Set(recentStemKeys);
+  let draw: PracticeDraw | null = null;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    const seed = nextSeed();
+    const slot = (firstSlot + attempt) % PRACTICE_SLOTS;
+    draw = { question: generator.build(seed, difficulty, slot), seed, slot };
+    if (!recent.has(stemKey(draw.question))) return draw;
+  }
+  return draw!;
+}
+
+/** Băm FNV-1a 32 bit (hex) phần public của câu hỏi. */
+export function questionFingerprint(question: UnifiedQuestion): string {
+  const { id, type, content } = toQuestionColumns(question);
+  return fnv1a(JSON.stringify([id, type, content]));
 }
 
 /** Cách tính điểm của loại câu này trong đề thi của môn (để chấm Đúng / Đúng một phần như khi thi). */

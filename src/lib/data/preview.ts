@@ -18,6 +18,7 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { SAMPLE_QUESTIONS } from "@/data/sample-questions";
 import { SUBJECT_CATALOG } from "@/data/subjects";
+import { examLabelOf, normalizeChapterKeys } from "@/lib/exam/chapters";
 import {
   DEFAULT_LINALG_OPTIONS,
   LINALG_SLUG,
@@ -27,11 +28,12 @@ import {
 } from "@/lib/exam/linalg-options";
 import { assembleExam, createRng, getGeneratorSuite, randomSeed, uuidFromRng } from "@/lib/generators";
 import { assembleLinalgExam } from "@/lib/generators/linalg-exam";
+import { buildChapterExamPlan, CHAPTER_EXAM_DUPLICATE_RETRIES } from "@/lib/generators/chapter-exam";
 import { gradeAttempt } from "@/lib/grading/grade";
 import { stripAnswer } from "@/lib/questions/mapper";
 import { fullFromSnapshot, publicFromSnapshot, toSnapshot, type ExamSnapshot } from "@/lib/questions/snapshot";
 import { answerSheetSchema } from "@/lib/schemas";
-import type { AttemptSummary, ExamSection, ExamSession, ReviewData } from "@/lib/types/exam";
+import type { AttemptSummary, ExamBlueprint, ExamSection, ExamSession, ReviewData } from "@/lib/types/exam";
 import type { AnswerSheet, PublicQuestion, QuestionResponse, UnifiedQuestion } from "@/lib/types/question";
 
 export const PREVIEW_PREFIX = "preview-";
@@ -53,9 +55,13 @@ interface ExamRecipe {
   seed: number;
   /** Chỉ có tác dụng với Đại số tuyến tính. */
   options: LinalgExamOptions;
+  /** Đề luyện theo chương: các chương đã chọn (rỗng = đề chuẩn). */
+  chapters: string[];
 }
 
 interface PreviewExam {
+  /** Blueprint thực tế của đề (đề theo chương có thời gian / số câu riêng). */
+  blueprint: ExamBlueprint;
   sections: ExamSection[];
   snapshot: ExamSnapshot;
   /** Mọi câu (kèm đáp án) theo đúng thứ tự trong đề — CHỈ dùng ở server. */
@@ -64,7 +70,7 @@ interface PreviewExam {
   publicQuestions: PublicQuestion[];
 }
 
-const DEFAULT_RECIPE: ExamRecipe = { seed: 0, options: DEFAULT_LINALG_OPTIONS };
+const DEFAULT_RECIPE: ExamRecipe = { seed: 0, options: DEFAULT_LINALG_OPTIONS, chapters: [] };
 const CACHE_LIMIT = 64;
 const globalCache = globalThis as typeof globalThis & { __previewExamCache?: Map<string, PreviewExam> };
 const examCache = (globalCache.__previewExamCache ??= new Map<string, PreviewExam>());
@@ -75,27 +81,37 @@ function previewSubject(slug: string) {
   return { ...subject, examConfig: subject.examConfig };
 }
 
-async function buildPreviewExam(slug: string, { seed, options }: ExamRecipe): Promise<PreviewExam> {
-  const cacheKey = `${slug}:${seed}:${options.difficulty}:${options.euclid}`;
+/** Chương hợp lệ của đề xem trước (rỗng = đề chuẩn). */
+function chaptersOf(slug: string, raw: unknown): string[] {
+  if (!Array.isArray(raw) || raw.length === 0 || !raw.every((k) => typeof k === "string")) return [];
+  return normalizeChapterKeys(slug, raw) ?? [];
+}
+
+async function buildPreviewExam(slug: string, { seed, options, chapters }: ExamRecipe): Promise<PreviewExam> {
+  const cacheKey = `${slug}:${seed}:${options.difficulty}:${options.euclid}:${chapters.join(",")}`;
   const cached = examCache.get(cacheKey);
   if (cached) return cached;
 
   const subject = previewSubject(slug);
   const pool = SAMPLE_QUESTIONS.filter((q) => q.subjectSlug === slug);
+  // Đề theo chương: blueprint + ma trận generator riêng (luôn sinh mới toàn bộ).
+  const plan = chapters.length > 0 ? buildChapterExamPlan(slug, subject.examConfig, chapters) : null;
+  const blueprint = plan?.blueprint ?? subject.examConfig;
   // Hai luồng ngẫu nhiên tách biệt: tham số câu hỏi và UUID của câu.
   const rng = createRng(seed);
   const idRng = createRng(seed ^ 0x9e3779b9);
-  const common = { subjectSlug: slug, blueprint: subject.examConfig, newId: () => uuidFromRng(idRng) };
+  const common = { subjectSlug: slug, blueprint, newId: () => uuidFromRng(idRng) };
   const { sections, generated } =
-    slug === LINALG_SLUG
+    slug === LINALG_SLUG && !plan
       ? await assembleLinalgExam({ ...common, options, seed })
       : assembleExam({
           ...common,
-          engine: subject.engineType,
-          suite: getGeneratorSuite(slug),
+          engine: plan ? "generator" : subject.engineType,
+          suite: plan?.suite ?? getGeneratorSuite(slug),
           bankPool: pool,
           rng,
           bankRandom: null,
+          maxDuplicateRetries: plan ? CHAPTER_EXAM_DUPLICATE_RETRIES : undefined,
         });
 
   const snapshot = toSnapshot(generated);
@@ -108,6 +124,7 @@ async function buildPreviewExam(slug: string, { seed, options }: ExamRecipe): Pr
   ]);
   const ids = sections.flatMap((s) => s.questionIds);
   const exam: PreviewExam = {
+    blueprint,
     sections,
     snapshot,
     questions: ids.flatMap((id) => fullById.get(id) ?? []),
@@ -128,6 +145,8 @@ async function buildPreviewExam(slug: string, { seed, options }: ExamRecipe): Pr
 
 interface StartState extends ExamRecipe {
   startedAt: string;
+  /** Cookie định dạng cũ (không có seed) — chỉ hợp lệ với môn bốc đề từ ngân hàng. */
+  legacy?: boolean;
 }
 
 const optionsFrom = (raw: unknown): LinalgExamOptions => linalgOptionsSchema.safeParse(raw).data ?? DEFAULT_LINALG_OPTIONS;
@@ -138,14 +157,19 @@ function encodeStart(state: StartState): string {
   return Buffer.from(JSON.stringify(state)).toString("base64url");
 }
 
-function decodeStart(raw: string | undefined): StartState | null {
+function decodeStart(raw: string | undefined, slug: string): StartState | null {
   if (!raw) return null;
   // Định dạng cũ: chỉ có chuỗi ISO thời điểm bắt đầu (đề cố định) → seed 0.
-  if (/^\d{4}-\d{2}-\d{2}T/.test(raw) && !Number.isNaN(Date.parse(raw))) return { startedAt: raw, seed: 0, options: DEFAULT_LINALG_OPTIONS };
+  if (/^\d{4}-\d{2}-\d{2}T/.test(raw) && !Number.isNaN(Date.parse(raw))) return { ...DEFAULT_RECIPE, startedAt: raw, legacy: true };
   try {
     const data = JSON.parse(Buffer.from(raw, "base64url").toString("utf8"));
     if (typeof data?.startedAt === "string" && !Number.isNaN(Date.parse(data.startedAt)) && isSeed(data.seed)) {
-      return { startedAt: data.startedAt, seed: data.seed, options: optionsFrom(data.options) };
+      return {
+        startedAt: data.startedAt,
+        seed: data.seed,
+        options: optionsFrom(data.options),
+        chapters: chaptersOf(slug, data.chapters),
+      };
     }
   } catch {
     // cookie hỏng
@@ -163,7 +187,15 @@ interface ResultState extends ExamRecipe {
 function encodeResult(state: ResultState, exam: PreviewExam): string {
   const positional: (QuestionResponse | null)[] = exam.questions.map((q) => state.answers[q.id] ?? null);
   while (positional.length && positional[positional.length - 1] === null) positional.pop();
-  const json = JSON.stringify({ v: 3, s: state.seed, o: state.options, t0: state.startedAt, t1: state.submittedAt, a: positional });
+  const json = JSON.stringify({
+    v: 3,
+    s: state.seed,
+    o: state.options,
+    ...(state.chapters.length > 0 ? { c: state.chapters } : {}),
+    t0: state.startedAt,
+    t1: state.submittedAt,
+    a: positional,
+  });
   return deflateRawSync(Buffer.from(json, "utf8")).toString("base64url");
 }
 
@@ -172,7 +204,7 @@ async function decodeResult(raw: string, slug: string): Promise<ResultState | nu
     const data = JSON.parse(inflateRawSync(Buffer.from(raw, "base64url")).toString("utf8"));
     if (data?.v !== 3 || !isSeed(data.s) || !Array.isArray(data.a)) return null;
     if (typeof data.t0 !== "string" || typeof data.t1 !== "string") return null;
-    const recipe = { seed: data.s, options: optionsFrom(data.o) };
+    const recipe: ExamRecipe = { seed: data.s, options: optionsFrom(data.o), chapters: chaptersOf(slug, data.c) };
     const exam = await buildPreviewExam(slug, recipe);
     const sheet: Record<string, unknown> = {};
     exam.questions.forEach((q, i) => {
@@ -190,14 +222,30 @@ async function decodeResult(raw: string, slug: string): Promise<ResultState | nu
 
 const slugOf = (attemptId: string) => attemptId.slice(PREVIEW_PREFIX.length);
 
-export async function startPreviewExam(slug: string, options: LinalgExamOptions): Promise<string> {
+/**
+ * Trạng thái bắt đầu hợp lệ của bài xem trước. Môn có generator KHÔNG bao giờ rơi
+ * về seed cố định (đề giống hệt nhau mỗi lần): thiếu cookie / cookie cũ → quay về
+ * trang môn học để bắt đầu một đề mới với seed mới.
+ */
+function requireStart(slug: string, engineType: string, start: StartState | null): StartState {
+  if (engineType === "bank") return start ?? { ...DEFAULT_RECIPE, startedAt: new Date().toISOString() };
+  if (!start || start.legacy) redirect(`/subjects/${slug}`);
+  return start;
+}
+
+export async function startPreviewExam(
+  slug: string,
+  { linalgOptions: options, chapterKeys }: { linalgOptions: LinalgExamOptions; chapterKeys: readonly string[] },
+): Promise<string> {
   const attemptId = `${PREVIEW_PREFIX}${slug}`;
   const subject = previewSubject(slug);
-  // Môn có generator: mỗi lần bắt đầu là một đề mới hoàn toàn (seed mới).
-  const seed = subject.engineType === "bank" ? 0 : randomSeed();
-  await buildPreviewExam(slug, { seed, options }); // sinh và kiểm tra đề ngay ở server
+  const chapters = chaptersOf(slug, [...chapterKeys]);
+  // Môn có generator / đề theo chương: mỗi lần bắt đầu là một đề mới hoàn toàn (seed mới).
+  const seed = subject.engineType === "bank" && chapters.length === 0 ? 0 : randomSeed();
+  const recipe: ExamRecipe = { seed, options, chapters };
+  await buildPreviewExam(slug, recipe); // sinh và kiểm tra đề ngay ở server
   const store = await cookies();
-  store.set(startCookie(slug), encodeStart({ startedAt: new Date().toISOString(), seed, options }), cookieOptions);
+  store.set(startCookie(slug), encodeStart({ ...recipe, startedAt: new Date().toISOString() }), cookieOptions);
   store.delete(resultCookie(slug));
   return attemptId;
 }
@@ -208,20 +256,22 @@ export async function getPreviewSession(attemptId: string): Promise<ExamSession>
   const subject = previewSubject(slug);
   const store = await cookies();
   const now = new Date();
-  const start = decodeStart(store.get(startCookie(slug))?.value);
-  const durationMs = subject.examConfig.durationMinutes * 60_000;
+  const start = requireStart(slug, subject.engineType, decodeStart(store.get(startCookie(slug))?.value, slug));
+  const { chapters } = start;
+  const exam = await buildPreviewExam(slug, start);
+  const durationMs = exam.blueprint.durationMinutes * 60_000;
 
-  let startedAt = start ? new Date(start.startedAt) : now;
+  let startedAt = new Date(start.startedAt);
   let expiresAt = new Date(startedAt.getTime() + durationMs);
   if (expiresAt <= now) {
     // Bài xem trước đã hết giờ: cho làm lại từ đầu (cùng đề).
     startedAt = now;
     expiresAt = new Date(now.getTime() + durationMs);
   }
-  const exam = await buildPreviewExam(slug, start ?? DEFAULT_RECIPE);
   return {
     attemptId,
     subject: { slug, name: subject.name },
+    examLabel: examLabelOf(slug, chapters.length > 0 ? "chapters" : "standard", chapters),
     labels: linalgExamLabels(exam.publicQuestions),
     startedAt: startedAt.toISOString(),
     expiresAt: expiresAt.toISOString(),
@@ -235,16 +285,17 @@ export async function getPreviewSession(attemptId: string): Promise<ExamSession>
 
 export async function submitPreviewExam(attemptId: string, answers: AnswerSheet): Promise<void> {
   const slug = slugOf(attemptId);
-  previewSubject(slug);
+  const subject = previewSubject(slug);
   const store = await cookies();
-  const start = decodeStart(store.get(startCookie(slug))?.value);
-  const { seed, options } = start ?? DEFAULT_RECIPE;
-  const exam = await buildPreviewExam(slug, { seed, options });
+  const start = requireStart(slug, subject.engineType, decodeStart(store.get(startCookie(slug))?.value, slug));
+  const { seed, options, chapters } = start;
+  const exam = await buildPreviewExam(slug, start);
   const value = encodeResult(
     {
       seed,
       options,
-      startedAt: start?.startedAt ?? new Date().toISOString(),
+      chapters,
+      startedAt: start.startedAt,
       submittedAt: new Date().toISOString(),
       answers,
     },
@@ -266,6 +317,7 @@ export async function getPreviewReview(attemptId: string): Promise<ReviewData> {
   return {
     attemptId,
     subject: { slug, name: subject.name },
+    examLabel: examLabelOf(slug, parsed.chapters.length > 0 ? "chapters" : "standard", parsed.chapters),
     scoringNote: subject.examConfig.scoringNote ?? null,
     labels: linalgExamLabels(exam.publicQuestions),
     startedAt: parsed.startedAt,
@@ -293,6 +345,7 @@ export async function listPreviewAttempts(slug?: string): Promise<AttemptSummary
       id: `${PREVIEW_PREFIX}${subject.slug}`,
       subjectSlug: subject.slug,
       subjectName: subject.name,
+      examLabel: examLabelOf(subject.slug, parsed.chapters.length > 0 ? "chapters" : "standard", parsed.chapters),
       status: "submitted",
       startedAt: parsed.startedAt,
       expiresAt: parsed.submittedAt,

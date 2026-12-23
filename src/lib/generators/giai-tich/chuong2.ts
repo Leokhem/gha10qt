@@ -481,25 +481,32 @@ const TOPIC_EXTREMA = "Cực trị hàm nhiều biến";
 const M_ = (x: number, y: number, name = "M") => m(`${name}${point(x, y)}`);
 
 function stationaryCubic(rng: Rng): McqDraft {
-  const k = rng.nonZero(-3, 3);
+  // f = x³ + σy³ + 3kxy: điểm dừng (0; 0) và (-σk; -k).
+  const k = rng.nonZero(-6, 6);
+  const s = rng.sign();
   const f = rng.bool()
-    ? formatTerms([{ coef: 1, body: "x^3" }, { coef: 1, body: "y^3" }, { coef: 3 * k, body: "xy" }])
-    : formatTerms([{ coef: 1, body: "x^3" }, { coef: 3 * k, body: "xy" }, { coef: 1, body: "y^3" }]);
+    ? formatTerms([{ coef: 1, body: "x^3" }, { coef: s, body: "y^3" }, { coef: 3 * k, body: "xy" }])
+    : formatTerms([{ coef: 1, body: "x^3" }, { coef: 3 * k, body: "xy" }, { coef: s, body: "y^3" }]);
+  const X = -s * k;
+  const Y = -k;
   const pair = (x1: number, y1: number, x2: number, y2: number) => `${M_(x1, y1, "M_1")} và ${M_(x2, y2, "M_2")}`;
   const stem = `Các điểm dừng của hàm số ${m(`f(x, y) = ${f}`)} là`;
+  const fx = formatTerms([{ coef: 3, body: "x^2" }, { coef: 3 * k, body: "y" }]);
+  const fy = formatTerms([{ coef: 3 * s, body: "y^2" }, { coef: 3 * k, body: "x" }]);
   const solution = [
-    `Hệ điểm dừng: ${m(tex`\begin{cases} f'_x = 3x^2 ${3 * k < 0 ? "-" : "+"} ${Math.abs(3 * k)}y = 0 \\ f'_y = 3y^2 ${3 * k < 0 ? "-" : "+"} ${Math.abs(3 * k)}x = 0 \end{cases}`)}, tức ${m(tex`y = ${coefFrac(rat(-1, k), "x^2", "")}`)} và ${m(tex`x = ${coefFrac(rat(-1, k), "y^2", "")}`)}.`,
-    `Thế vào nhau: ${m(`x^4 = ${formatTerm(-(k ** 3), "x")}`)}, suy ra ${m("x = 0")} hoặc ${m(`x = ${-k}`)}.`,
-    `Vậy hàm số có hai điểm dừng ${pair(0, 0, -k, -k)}.`,
+    `Hệ điểm dừng: ${m(tex`\begin{cases} f'_x = ${fx} = 0 \\ f'_y = ${fy} = 0 \end{cases}`)}, tức ${m(tex`y = ${coefFrac(rat(-1, k), "x^2", "")}`)} và ${m(tex`x = ${coefFrac(rat(-s, k), "y^2", "")}`)}.`,
+    `Thế vào nhau: ${m(`${formatTerms([{ coef: s, body: "x^4" }, { coef: k ** 3, body: "x" }])} = 0`)}, suy ra ${m("x = 0")} hoặc ${m(`x = ${X}`)} (khi đó ${m(`y = ${Y}`)}).`,
+    `Vậy hàm số có hai điểm dừng ${pair(0, 0, X, Y)}.`,
   ].join("\n\n");
   return {
     stem,
-    correct: pair(0, 0, -k, -k),
+    correct: pair(0, 0, X, Y),
     distractors: [
-      pair(0, 0, k, k),
-      pair(0, 0, -3 * k, -3 * k),
-      pair(0, 0, -k, k),
-      pair(k, k, 2 * k, 2 * k),
+      pair(0, 0, -X, -Y),
+      pair(0, 0, X, -Y),
+      pair(0, 0, -X, Y),
+      pair(0, 0, 3 * X, 3 * Y),
+      pair(X, Y, 2 * X, 2 * Y),
       `Chỉ có điểm dừng ${M_(0, 0)}`,
     ],
     solution,
@@ -559,7 +566,7 @@ function stationaryQuadratic(rng: Rng): McqDraft {
 }
 
 function extremumCubicCross(rng: Rng): McqDraft {
-  const a = rng.int(2, 4);
+  const a = rng.int(2, 6);
   const b = rng.int(1, a - 1);
   const f = formatTerms([
     { coef: 1, body: "x^3" },
@@ -567,9 +574,13 @@ function extremumCubicCross(rng: Rng): McqDraft {
     { coef: -3 * (a * a + b * b), body: "x" },
     { coef: -6 * a * b, body: "y" },
   ]);
-  const ask = rng.pick(["diff", "sum2"] as const);
-  const q = ask === "diff" ? (x: number, y: number) => x - y : (x: number, y: number) => x + 2 * y;
-  const qLabel = ask === "diff" ? "x_0 - y_0" : "x_0 + 2y_0";
+  const asks = {
+    diff: { label: "x_0 - y_0", q: (x: number, y: number) => x - y },
+    sum2: { label: "x_0 + 2y_0", q: (x: number, y: number) => x + 2 * y },
+    sum: { label: "x_0 + y_0", q: (x: number, y: number) => x + y },
+    twoDiff: { label: "2x_0 - y_0", q: (x: number, y: number) => 2 * x - y },
+  } as const;
+  const { label: qLabel, q } = asks[rng.pick(["diff", "sum2", "sum", "twoDiff"] as const)];
   const stem = `Cho hàm số ${m(tex`f(x, y) = ${f}`)} với ${m(tex`x \ge 0, y \ge 0`)}. Điểm cực tiểu ${m("M(x_0; y_0)")} của hàm số có ${m(qLabel)} bằng`;
   const solution = [
     `Hệ điểm dừng: ${m(tex`\begin{cases} 3x^2 + 3y^2 - ${3 * (a * a + b * b)} = 0 \\ 6xy - ${6 * a * b} = 0 \end{cases} \Leftrightarrow \begin{cases} x^2 + y^2 = ${a * a + b * b} \\ xy = ${a * b} \end{cases}`)}.`,
@@ -587,6 +598,7 @@ function extremumCubicCross(rng: Rng): McqDraft {
       m(String(a + b)),
       m(String(q(a, b) + 1)),
       m(String(q(a, b) - 1)),
+      m(String(q(a, b) + 2)),
     ],
     solution,
     difficulty: 3,
@@ -637,19 +649,23 @@ function extremumQuartic(rng: Rng): McqDraft {
 }
 
 function extremumSaddleOnly(rng: Rng): McqDraft {
-  const a = rng.nonZero(-2, 2);
-  const b = rng.nonZero(-2, 2);
+  // f = s(x⁴ - y⁴ - 4a³x + 4b³y): điểm dừng duy nhất (a; b), Δ < 0.
+  const a = rng.nonZero(-3, 3);
+  const b = rng.nonZero(-3, 3);
+  const s = rng.sign();
   const f = formatTerms([
-    { coef: 1, body: "x^4" },
-    { coef: -1, body: "y^4" },
-    { coef: -4 * a ** 3, body: "x" },
-    { coef: 4 * b ** 3, body: "y" },
+    { coef: s, body: "x^4" },
+    { coef: -s, body: "y^4" },
+    { coef: -4 * s * a ** 3, body: "x" },
+    { coef: 4 * s * b ** 3, body: "y" },
   ]);
   const stem = `Cho hàm số ${m(`f(x, y) = ${f}`)}. Khẳng định nào sau đây đúng?`;
   const correct = `Hàm số có điểm dừng ${M_(a, b)} nhưng không có cực trị`;
+  const fx = formatTerms([{ coef: 4 * s, body: "x^3" }, { coef: -4 * s * a ** 3 }]);
+  const fy = formatTerms([{ coef: -4 * s, body: "y^3" }, { coef: 4 * s * b ** 3 }]);
   const solution = [
-    `${m(tex`f'_x = 4x^3 ${a ** 3 < 0 ? "+" : "-"} ${Math.abs(4 * a ** 3)} = 0 \Leftrightarrow x = ${a}`)}; ${m(tex`f'_y = -4y^3 ${b ** 3 < 0 ? "-" : "+"} ${Math.abs(4 * b ** 3)} = 0 \Leftrightarrow y = ${b}`)}. Điểm dừng duy nhất ${M_(a, b)}.`,
-    `${m(`A = 12x^2 = ${12 * a * a}`)}, ${m("B = 0")}, ${m(`C = -12y^2 = ${-12 * b * b}`)}, nên ${m(tex`\Delta = AC - B^2 = ${-144 * a * a * b * b} < 0`)}.`,
+    `${m(tex`f'_x = ${fx} = 0 \Leftrightarrow x = ${a}`)}; ${m(tex`f'_y = ${fy} = 0 \Leftrightarrow y = ${b}`)}. Điểm dừng duy nhất ${M_(a, b)}.`,
+    `${m(`A = ${formatTerm(12 * s, "x^2")} = ${12 * s * a * a}`)}, ${m("B = 0")}, ${m(`C = ${formatTerm(-12 * s, "y^2")} = ${-12 * s * b * b}`)}, nên ${m(tex`\Delta = AC - B^2 = ${-144 * a * a * b * b} < 0`)}.`,
     `Vậy ${M_(a, b)} không phải điểm cực trị: hàm số không có cực trị.`,
   ].join("\n\n");
   return {
@@ -667,16 +683,18 @@ function extremumSaddleOnly(rng: Rng): McqDraft {
 }
 
 function extremumProduct(rng: Rng): McqDraft {
+  // f = x^p y^q (c - x - y), x, y > 0: cực đại tại (pc/s; qc/s), s = p + q + 1.
   const p = rng.int(1, 3);
   const q = rng.int(1, 3);
+  const c = rng.int(1, 4);
   const s = p + q + 1;
-  const f = tex`${monomial("x", p)}${monomial("y", q)}(1 - x - y)`;
+  const f = tex`${monomial("x", p)}${monomial("y", q)}(${c} - x - y)`;
   const at = (x: ReturnType<typeof rat>, y: ReturnType<typeof rat>) => m(point(x, y));
-  const good = at(rat(p, s), rat(q, s));
+  const good = at(rat(p * c, s), rat(q * c, s));
   const stem = `Cho hàm số ${m(`f(x, y) = ${f}`)} với ${m("x > 0, y > 0")}. Khẳng định nào sau đây đúng?`;
   const solution = [
-    `Với ${m("x, y > 0")}, đặt ${m("t = 1 - x - y")}: ${m(tex`f'_x = ${monomial("x", p - 1)}${monomial("y", q)}\left[${formatTerm(p, "t")} - x\right]`)}, ${m(tex`f'_y = ${monomial("x", p)}${monomial("y", q - 1)}\left[${formatTerm(q, "t")} - y\right]`)}.`,
-    `Hệ điểm dừng cho ${m(`x = ${formatTerm(p, "t")}`)}, ${m(`y = ${formatTerm(q, "t")}`)}, ${m(`t = 1 - ${formatTerm(p + q, "t")}`)}, suy ra ${m(tex`t = \frac{1}{${s}}`)} và điểm dừng ${good}.`,
+    `Với ${m("x, y > 0")}, đặt ${m(`t = ${c} - x - y`)}: ${m(tex`f'_x = ${monomial("x", p - 1)}${monomial("y", q)}\left[${formatTerm(p, "t")} - x\right]`)}, ${m(tex`f'_y = ${monomial("x", p)}${monomial("y", q - 1)}\left[${formatTerm(q, "t")} - y\right]`)}.`,
+    `Hệ điểm dừng cho ${m(`x = ${formatTerm(p, "t")}`)}, ${m(`y = ${formatTerm(q, "t")}`)}, ${m(`t = ${c} - ${formatTerm(p + q, "t")}`)}, suy ra ${m(`t = ${rat(c, s).toLatex()}`)} và điểm dừng ${good}.`,
     `Xét ${m(tex`g = \ln f`)} quanh điểm này: ${m(tex`g''_{xx} = -\dfrac{${p}}{x^2} - \dfrac{1}{t^2} < 0`)} và ${m(tex`g''_{xx}g''_{yy} - (g''_{xy})^2 > 0`)}; vì ${m("f > 0")} và ${m("f' = 0")} tại đó nên ${m("A < 0")}, ${m(tex`\Delta > 0`)}: hàm số đạt cực đại tại ${good}.`,
   ].join("\n\n");
   return {
@@ -684,9 +702,10 @@ function extremumProduct(rng: Rng): McqDraft {
     correct: `Hàm số đạt cực đại tại ${good}`,
     distractors: [
       `Hàm số đạt cực tiểu tại ${good}`,
-      ...(p !== q ? [`Hàm số đạt cực đại tại ${at(rat(q, s), rat(p, s))}`] : []),
-      `Hàm số đạt cực đại tại ${at(rat(p, p + q), rat(q, p + q))}`,
-      `Hàm số đạt cực đại tại ${at(rat(p, s + 1), rat(q, s + 1))}`,
+      ...(p !== q ? [`Hàm số đạt cực đại tại ${at(rat(q * c, s), rat(p * c, s))}`] : []),
+      ...(c !== 1 ? [`Hàm số đạt cực đại tại ${at(rat(p, s), rat(q, s))}`] : []),
+      `Hàm số đạt cực đại tại ${at(rat(p * c, p + q), rat(q * c, p + q))}`,
+      `Hàm số đạt cực đại tại ${at(rat(p * c, s + 1), rat(q * c, s + 1))}`,
       `Hàm số không có cực trị`,
     ],
     solution,
@@ -695,29 +714,33 @@ function extremumProduct(rng: Rng): McqDraft {
 }
 
 function extremumFourPoints(rng: Rng): McqDraft {
-  const a = rng.int(1, 3);
-  const b = rng.int(1, 3);
+  // f = x³ - 3a²x + σ(y³ - 3b²y): cực tiểu tại (a; σb), cực đại tại (-a; -σb).
+  const a = rng.int(1, 5);
+  const b = rng.int(1, 5);
+  const s = rng.sign();
   const f = formatTerms([
     { coef: 1, body: "x^3" },
-    { coef: 1, body: "y^3" },
+    { coef: s, body: "y^3" },
     { coef: -3 * a * a, body: "x" },
-    { coef: -3 * b * b, body: "y" },
+    { coef: -3 * s * b * b, body: "y" },
   ]);
+  const yMin = s * b;
   const P = (x: number, y: number) => m(point(x, y));
   const stem = `Cho hàm số ${m(`f(x, y) = ${f}`)}. Khẳng định nào sau đây đúng?`;
+  const fy = formatTerms([{ coef: 3 * s, body: "y^2" }, { coef: -3 * s * b * b }]);
   const solution = [
-    `${m(tex`f'_x = 3x^2 - ${3 * a * a} = 0 \Leftrightarrow x = \pm ${a}`)}, ${m(tex`f'_y = 3y^2 - ${3 * b * b} = 0 \Leftrightarrow y = \pm ${b}`)}: có ${m("2 \\times 2 = 4")} điểm dừng.`,
-    `${m("A = 6x")}, ${m("B = 0")}, ${m("C = 6y")}, ${m(tex`\Delta = 36xy`)}.`,
-    `Tại ${P(a, b)}: ${m(tex`\Delta > 0, A > 0`)} → cực tiểu. Tại ${P(-a, -b)}: ${m(tex`\Delta > 0, A < 0`)} → cực đại. Tại ${P(a, -b)} và ${P(-a, b)}: ${m(tex`\Delta < 0`)} → không phải cực trị.`,
+    `${m(tex`f'_x = 3x^2 - ${3 * a * a} = 0 \Leftrightarrow x = \pm ${a}`)}, ${m(tex`f'_y = ${fy} = 0 \Leftrightarrow y = \pm ${b}`)}: có ${m("2 \\times 2 = 4")} điểm dừng.`,
+    `${m("A = 6x")}, ${m("B = 0")}, ${m(`C = ${formatTerm(6 * s, "y")}`)}, ${m(tex`\Delta = ${formatTerm(36 * s, "xy")}`)}.`,
+    `Tại ${P(a, yMin)}: ${m(tex`\Delta > 0, A > 0`)} → cực tiểu. Tại ${P(-a, -yMin)}: ${m(tex`\Delta > 0, A < 0`)} → cực đại. Tại ${P(a, -yMin)} và ${P(-a, yMin)}: ${m(tex`\Delta < 0`)} → không phải cực trị.`,
   ].join("\n\n");
   return {
     stem,
-    correct: `Hàm số có 4 điểm dừng, đạt cực tiểu tại ${P(a, b)} và cực đại tại ${P(-a, -b)}`,
+    correct: `Hàm số có 4 điểm dừng, đạt cực tiểu tại ${P(a, yMin)} và cực đại tại ${P(-a, -yMin)}`,
     distractors: [
-      `Hàm số có 4 điểm dừng, đạt cực đại tại ${P(a, b)} và cực tiểu tại ${P(-a, -b)}`,
+      `Hàm số có 4 điểm dừng, đạt cực đại tại ${P(a, yMin)} và cực tiểu tại ${P(-a, -yMin)}`,
       `Hàm số có 4 điểm dừng và cả 4 điểm đều là điểm cực trị`,
-      `Hàm số có 2 điểm dừng, đạt cực tiểu tại ${P(a, b)} và cực đại tại ${P(-a, -b)}`,
-      `Hàm số có 4 điểm dừng, đạt cực tiểu tại ${P(a, -b)} và cực đại tại ${P(-a, b)}`,
+      `Hàm số có 2 điểm dừng, đạt cực tiểu tại ${P(a, yMin)} và cực đại tại ${P(-a, -yMin)}`,
+      `Hàm số có 4 điểm dừng, đạt cực tiểu tại ${P(a, -yMin)} và cực đại tại ${P(-a, yMin)}`,
     ],
     solution,
     difficulty: 3,

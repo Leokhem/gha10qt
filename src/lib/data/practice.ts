@@ -3,21 +3,24 @@ import "server-only";
  * Data Access Layer cho chế độ Luyện tập theo chương / dạng bài.
  *
  * Không bấm giờ, không lưu điểm: mỗi câu được sinh tất định từ một "vé"
- * { generatorId, seed, difficulty, fingerprint }. Client chỉ nhận phần public của câu hỏi;
+ * { generatorId, seed, slot, difficulty, fingerprint }. Client chỉ nhận phần public của câu hỏi;
  * khi bấm "Kiểm tra", server sinh lại đúng câu đó từ vé, chấm bằng bộ chấm của
  * phòng thi rồi mới trả đáp án + lời giải. Hoạt động giống nhau ở chế độ xem
  * trước và khi đã kết nối Supabase (không cần bảng mới).
  */
-import { GeneratorError, randomSeed } from "@/lib/generators";
+import { GeneratorError, randomIndex, randomSeed } from "@/lib/generators";
 import { DEFAULT_LINALG_OPTIONS, LINALG_SLUG } from "@/lib/exam/linalg-options";
 import type { Difficulty } from "@/lib/math/linear-algebra/types";
 import {
+  PRACTICE_SLOTS,
+  drawPracticeQuestion,
   findPracticeTopic,
   gradePracticeAnswer,
   loadPracticeCatalog,
   pickPracticeTopic,
   practiceScoring,
   questionFingerprint,
+  stemKey,
   type PracticeCatalog,
 } from "@/lib/practice/practice";
 import type { PracticeCheckPayload, PracticeQuestionPayload, PracticeTicket } from "@/lib/practice/types";
@@ -49,21 +52,27 @@ function resolveTopic(catalog: PracticeCatalog, generatorId: string) {
   return found;
 }
 
+/**
+ * Câu luyện tập tiếp theo. Mỗi lần bấm "Sinh câu mới": seed mới từ
+ * `crypto.randomBytes`, slot ngẫu nhiên (CSPRNG, xoay vòng khi phải sinh lại) để
+ * phủ mọi nhánh `slot % 2` / `slot % 3` của generator, và không trùng stem với
+ * `recentStemKeys` (5 câu gần nhất) — trùng thì tự sinh lại, tối đa 20 lần.
+ */
 export async function nextPracticeQuestion(
   slug: string,
   topicIds: string[],
   previous: string | null,
   difficulty: Difficulty,
+  recentStemKeys: readonly string[] = [],
 ): Promise<PracticeQuestionPayload> {
   const { catalog } = await practiceSubject(slug);
   for (const id of topicIds) resolveTopic(catalog, id);
 
-  const generatorId = pickPracticeTopic(topicIds, previous, Math.random);
+  const generatorId = pickPracticeTopic(topicIds, previous, () => randomIndex(0x100000000) / 0x100000000);
   const { generator, chapter } = resolveTopic(catalog, generatorId);
-  const seed = randomSeed();
-  let question;
+  let draw;
   try {
-    question = generator.build(seed, difficulty);
+    draw = drawPracticeQuestion(generator, difficulty, recentStemKeys, randomSeed, randomIndex(PRACTICE_SLOTS));
   } catch (error) {
     if (error instanceof GeneratorError) {
       console.error(`[practice] ${slug}/${generatorId}:`, error.message);
@@ -72,14 +81,17 @@ export async function nextPracticeQuestion(
     throw error;
   }
 
+  const { question, seed, slot } = draw;
   return {
     question: stripAnswer(question),
     ticket: {
       generatorId,
       seed,
+      slot,
       difficulty: generator.hasDifficulty ? difficulty : null,
       fingerprint: questionFingerprint(question),
     },
+    stemKey: stemKey(question),
     topic: {
       id: generator.id,
       code: generator.code,
@@ -101,7 +113,7 @@ export async function checkPracticeAnswer(
 
   let question;
   try {
-    question = generator.build(ticket.seed, ticket.difficulty ?? DEFAULT_LINALG_OPTIONS.difficulty);
+    question = generator.build(ticket.seed, ticket.difficulty ?? DEFAULT_LINALG_OPTIONS.difficulty, ticket.slot);
   } catch (error) {
     if (error instanceof GeneratorError) throw new PracticeError("Không chấm được câu này. Hãy sinh câu mới.");
     throw error;

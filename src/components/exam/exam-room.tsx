@@ -268,7 +268,10 @@ export function ExamRoom({ session, initialRemainingMs }: { session: ExamSession
       <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4">
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold tracking-wide text-ink-soft uppercase">Phòng thi</p>
+            <p className="truncate text-xs font-semibold tracking-wide text-ink-soft" title={session.examLabel ?? undefined}>
+              <span className="uppercase">Phòng thi</span>
+              {session.examLabel && <span className="text-brand normal-case"> · {session.examLabel}</span>}
+            </p>
             <p className="truncate font-semibold">
               {session.subject.name}
               {session.labels.map((label) => (
@@ -371,7 +374,7 @@ export function ExamRoom({ session, initialRemainingMs }: { session: ExamSession
                   <Icon name="flag" />
                   {isFlagged ? "Đã đánh dấu" : "Đánh dấu"}
                 </button>
-                <ReportButton questionId={question.id} attemptId={attemptId} label={questionLabel} />
+                <ReportButton questionId={question.id} attemptId={attemptId} label={questionLabel} response={response} />
               </div>
             </header>
 

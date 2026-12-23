@@ -35,6 +35,8 @@ export interface PracticeTicket {
   seed: number;
   /** Độ khó đã dùng để sinh câu; null với dạng không chia độ khó. */
   difficulty: Difficulty | null;
+  /** Slot (0..5) đã dùng khi sinh — quyết định nhánh biến thể của generator. */
+  slot: number;
   /** Băm nội dung câu hỏi — phát hiện câu sinh lại khác câu đã hiển thị (sau khi cập nhật generator). */
   fingerprint: string;
 }
@@ -42,6 +44,8 @@ export interface PracticeTicket {
 export interface PracticeQuestionPayload {
   question: PublicQuestion;
   ticket: PracticeTicket;
+  /** Khóa stem đã chuẩn hóa — client gửi lại khóa của 5 câu gần nhất để tránh lặp câu. */
+  stemKey: string;
   topic: PracticeTopic & { chapterLabel: string; chapterTitle: string };
 }
 

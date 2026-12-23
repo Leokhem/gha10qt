@@ -26,7 +26,7 @@
         "has_flashcards": false
       },
       "exam_config": {
-        "duration_minutes": 50,
+        "duration_minutes": 60,
         "max_score": 10,
         "note": "Bỏ Dạng 1.9 (tích phân suy rộng); Dạng 1.8 gồm 2 câu (1 đổi biến phi tuyến + 1 từng phần)",
         "sections": [

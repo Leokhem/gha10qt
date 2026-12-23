@@ -12,11 +12,15 @@ import "server-only";
  * (đáp án — authenticated không có quyền SELECT cột này).
  */
 import { notFound, redirect } from "next/navigation";
+import { ENGINE_OVERRIDES } from "@/data/subjects";
+import { examLabelOf } from "@/lib/exam/chapters";
 import { LINALG_SLUG, linalgExamLabels, type LinalgExamOptions } from "@/lib/exam/linalg-options";
 import { assembleExam, createRng, GeneratorError, getGeneratorSuite, randomSeed } from "@/lib/generators";
 import { assembleLinalgExam } from "@/lib/generators/linalg-exam";
+import { buildChapterExamPlan, CHAPTER_EXAM_DUPLICATE_RETRIES, supportsChapterExam } from "@/lib/generators/chapter-exam";
 import { gradeAttempt } from "@/lib/grading/grade";
 import { toPublicQuestion, toUnifiedQuestion } from "@/lib/questions/mapper";
+import { buildReportSnapshot, type ReportSnapshot } from "@/lib/questions/report-snapshot";
 import {
   fullFromSnapshot,
   parseAnswerSnapshot,
@@ -78,14 +82,25 @@ function bankIdsOf(questionIds: string[], snapshot: QuestionSnapshotEntry[]): st
 // Bắt đầu làm bài
 // ---------------------------------------------------------------------------
 
-export async function startExam(subjectSlug: string, linalgOptions: LinalgExamOptions): Promise<string> {
+export interface StartExamOptions {
+  /** Chỉ có tác dụng với Đại số tuyến tính. */
+  linalgOptions: LinalgExamOptions;
+  /** Rỗng = đề thi thử chuẩn; có giá trị = "Đề luyện theo chương" (chỉ các chương đã chọn). */
+  chapterKeys: readonly string[];
+}
+
+export async function startExam(subjectSlug: string, options: StartExamOptions): Promise<string> {
+  const { linalgOptions, chapterKeys } = options;
   const student = await getCurrentStudent();
   const isLinalg = subjectSlug === LINALG_SLUG;
   // Giao diện không hiện lựa chọn này cho tài khoản thiếu quyền; chặn request tự tạo.
   if (isLinalg && linalgOptions.euclid !== "off" && !(await canUseEuclid())) {
     throw new ExamError("Lựa chọn đề không hợp lệ. Hãy tải lại trang.");
   }
-  if (isPreviewMode()) return startPreviewExam(subjectSlug, linalgOptions);
+  if (chapterKeys.length > 0 && !supportsChapterExam(subjectSlug)) {
+    throw new ExamError("Môn này chưa hỗ trợ đề luyện theo chương.");
+  }
+  if (isPreviewMode()) return startPreviewExam(subjectSlug, options);
 
   const supabase = await createSupabaseServerClient();
   const { data: subject } = await supabase
@@ -97,7 +112,9 @@ export async function startExam(subjectSlug: string, linalgOptions: LinalgExamOp
   if (subject.status !== "active") throw new ExamError("Môn học này chưa mở.");
   const blueprint = examBlueprintSchema.safeParse(subject.exam_config);
   if (!blueprint.success) throw new ExamError("Cấu trúc đề của môn học chưa hợp lệ.");
-  const engine = engineTypeSchema.catch("bank").parse(subject.engine_type);
+  // Môn có ma trận generator phủ 100% blueprint (2 môn Toán) luôn sinh mới toàn bộ
+  // đề — không bao giờ bù câu mẫu từ ngân hàng dù DB còn ghi "hybrid".
+  const engine = ENGINE_OVERRIDES[subject.slug] ?? engineTypeSchema.catch("bank").parse(subject.engine_type);
 
   // Đang có bài làm dở còn hạn → tiếp tục bài đó thay vì tạo bài mới.
   const { data: ongoing } = await supabase
@@ -124,17 +141,37 @@ export async function startExam(subjectSlug: string, linalgOptions: LinalgExamOp
   }
 
   let assembled;
+  let examBlueprint = blueprint.data;
+  let chapters: string[] = [];
   try {
-    const common = { subjectSlug: subject.slug, blueprint: blueprint.data, newId: () => crypto.randomUUID() };
-    assembled = isLinalg
-      ? await assembleLinalgExam({ ...common, options: linalgOptions, seed: randomSeed() })
-      : assembleExam({
-          ...common,
-          engine,
-          suite: getGeneratorSuite(subject.slug),
-          bankPool: pool,
-          rng: createRng(randomSeed()),
-        });
+    const common = { subjectSlug: subject.slug, newId: () => crypto.randomUUID() };
+    if (isLinalg && chapterKeys.length === 0) {
+      assembled = await assembleLinalgExam({
+        ...common,
+        blueprint: examBlueprint,
+        options: linalgOptions,
+        seed: randomSeed(),
+      });
+    } else {
+      let suite = getGeneratorSuite(subject.slug);
+      if (chapterKeys.length > 0) {
+        // Đề theo chương: blueprint + ma trận riêng, luôn sinh mới toàn bộ bằng generator.
+        const plan = buildChapterExamPlan(subject.slug, blueprint.data, chapterKeys);
+        examBlueprint = plan.blueprint;
+        suite = plan.suite;
+        chapters = plan.chapterKeys;
+      }
+      assembled = assembleExam({
+        ...common,
+        blueprint: examBlueprint,
+        engine: chapters.length > 0 ? "generator" : engine,
+        suite,
+        bankPool: pool,
+        // Seed mới hoàn toàn (crypto.randomBytes) cho mỗi lượt thi.
+        rng: createRng(randomSeed()),
+        maxDuplicateRetries: chapters.length > 0 ? CHAPTER_EXAM_DUPLICATE_RETRIES : undefined,
+      });
+    }
   } catch (error) {
     if (error instanceof GeneratorError) {
       console.error(`[startExam] ${subject.slug}:`, error.message);
@@ -149,7 +186,7 @@ export async function startExam(subjectSlug: string, linalgOptions: LinalgExamOp
   const snapshot = generated.length > 0 ? toSnapshot(generated) : null;
 
   const startedAt = new Date();
-  const expiresAt = new Date(startedAt.getTime() + blueprint.data.durationMinutes * 60_000);
+  const expiresAt = new Date(startedAt.getTime() + examBlueprint.durationMinutes * 60_000);
   const { data: created, error } = await admin
     .from("exam_attempts")
     .insert({
@@ -161,6 +198,8 @@ export async function startExam(subjectSlug: string, linalgOptions: LinalgExamOp
       answer_snapshot: snapshot ? (snapshot.answers as unknown as Json) : null,
       started_at: startedAt.toISOString(),
       expires_at: expiresAt.toISOString(),
+      exam_mode: chapters.length > 0 ? "chapters" : "standard",
+      chapter_keys: chapters,
     })
     .select("id")
     .single();
@@ -184,7 +223,7 @@ export async function getExamSession(attemptId: string): Promise<ExamSession> {
   const { data: attempt } = await supabase
     .from("exam_attempts")
     .select(
-      "id, status, sections, question_ids, answers, started_at, expires_at, question_snapshot, subject:subjects(slug, name)",
+      "id, status, sections, question_ids, answers, started_at, expires_at, question_snapshot, exam_mode, chapter_keys, subject:subjects(slug, name)",
     )
     .eq("id", attemptId)
     .maybeSingle();
@@ -219,6 +258,7 @@ export async function getExamSession(attemptId: string): Promise<ExamSession> {
     attemptId,
     subject,
     labels: linalgExamLabels(questions),
+    examLabel: examLabelOf(subject.slug, attempt.exam_mode, attempt.chapter_keys),
     startedAt: attempt.started_at,
     expiresAt: attempt.expires_at,
     serverNow: new Date().toISOString(),
@@ -337,7 +377,7 @@ export async function getAttemptReview(attemptId: string): Promise<ReviewData> {
 
   const supabase = await createSupabaseServerClient();
   const select =
-    "id, status, sections, question_ids, answers, started_at, expires_at, submitted_at, result, subject:subjects(slug, name, exam_config)" as const;
+    "id, status, sections, question_ids, answers, started_at, expires_at, submitted_at, result, exam_mode, chapter_keys, subject:subjects(slug, name, exam_config)" as const;
   let { data: attempt } = await supabase.from("exam_attempts").select(select).eq("id", attemptId).maybeSingle();
   if (!attempt) notFound();
 
@@ -371,6 +411,7 @@ export async function getAttemptReview(attemptId: string): Promise<ReviewData> {
   return {
     attemptId,
     subject,
+    examLabel: examLabelOf(subject.slug, attempt.exam_mode, attempt.chapter_keys),
     scoringNote: blueprint.success ? (blueprint.data.scoringNote ?? null) : null,
     labels: linalgExamLabels(questions),
     startedAt: attempt.started_at,
@@ -396,7 +437,9 @@ export async function listMyAttempts(options: { subjectSlug?: string; limit?: nu
   const supabase = await createSupabaseServerClient();
   let query = supabase
     .from("exam_attempts")
-    .select("id, status, started_at, expires_at, submitted_at, score, max_score, subject:subjects!inner(slug, name)")
+    .select(
+      "id, status, started_at, expires_at, submitted_at, score, max_score, exam_mode, chapter_keys, subject:subjects!inner(slug, name)",
+    )
     .order("started_at", { ascending: false })
     .limit(options.limit ?? 20);
   if (options.subjectSlug) query = query.eq("subject.slug", options.subjectSlug);
@@ -408,16 +451,17 @@ export async function listMyAttempts(options: { subjectSlug?: string; limit?: nu
     const remainingMs = Math.max(0, new Date(a.expires_at).getTime() - now);
     return {
       id: a.id,
-    subjectSlug: a.subject.slug,
-    subjectName: a.subject.name,
-    status: a.status,
-    startedAt: a.started_at,
-    expiresAt: a.expires_at,
-    submittedAt: a.submitted_at,
-    score: a.score === null ? null : Number(a.score),
-    maxScore: a.max_score === null ? null : Number(a.max_score),
-    isLive: a.status === "in_progress" && remainingMs > 0,
-    remainingMs,
+      subjectSlug: a.subject.slug,
+      subjectName: a.subject.name,
+      examLabel: examLabelOf(a.subject.slug, a.exam_mode, a.chapter_keys),
+      status: a.status,
+      startedAt: a.started_at,
+      expiresAt: a.expires_at,
+      submittedAt: a.submitted_at,
+      score: a.score === null ? null : Number(a.score),
+      maxScore: a.max_score === null ? null : Number(a.max_score),
+      isLive: a.status === "in_progress" && remainingMs > 0,
+      remainingMs,
     };
   });
 }
@@ -427,39 +471,6 @@ export async function listMyAttempts(options: { subjectSlug?: string; limit?: nu
 // ---------------------------------------------------------------------------
 
 export type ReportResult = { ok: true; preview?: boolean } | { ok: false; message: string };
-
-/**
- * Các cột bổ sung cho câu của bộ sinh ĐSTT: nguồn gốc (templateId, seed…) và nguyên văn
- * câu hỏi kèm đáp án. null nếu câu không có metadata (môn khác, đề cũ).
- * Người gọi phải kiểm tra trước rằng bài thi thuộc về `userId`.
- */
-async function generatedReportColumns(attemptId: string, userId: string, entry: QuestionSnapshotEntry) {
-  const { data, error } = await createSupabaseAdminClient()
-    .from("exam_attempts")
-    .select("answer_snapshot")
-    .eq("id", attemptId)
-    .eq("user_id", userId)
-    .maybeSingle();
-  if (error) throw new Error(error.message);
-  const answer = parseAnswerSnapshot(data?.answer_snapshot)[entry.id];
-  if (!answer?.metadata) return null;
-  const { templateId, seed, difficulty, part, isEuclid } = answer.metadata;
-  return {
-    template_id: templateId,
-    seed,
-    difficulty,
-    part,
-    is_euclid: isEuclid,
-    question_snapshot: {
-      id: entry.id,
-      type: entry.type,
-      topic: entry.topic,
-      content: entry.content,
-      answer_key: answer.answer_key,
-      solution: answer.solution,
-    },
-  };
-}
 
 export async function reportQuestion(input: QuestionReportInput): Promise<ReportResult> {
   const student = await getCurrentStudent();
@@ -484,22 +495,105 @@ export async function reportQuestion(input: QuestionReportInput): Promise<Report
     }
   }
 
-  const common = { attempt_id: attemptId, reason: input.reason, message: input.message };
-  const target: Database["public"]["Tables"]["question_reports"]["Insert"] = generated
-    ? { ...common, generated_question_id: generated.id, generator_id: generated.generator }
-    : { ...common, question_id: input.questionId };
-  const details = generated && attemptId ? await generatedReportColumns(attemptId, student.userId, generated) : null;
-  // `details` chứa seed + đáp án nên client theo phiên không có quyền ghi các cột đó → service_role
-  // (RLS ở truy vấn snapshot phía trên đã xác nhận câu hỏi thuộc bài thi của chính người dùng).
-  const { error } = details
-    ? await createSupabaseAdminClient()
-        .from("question_reports")
-        .insert({ ...target, ...details, user_id: student.userId })
-    : await supabase.from("question_reports").insert(target);
-  if (!error) return { ok: true };
-  if (error.code === "23505") {
-    return { ok: false, message: "Bạn đã báo lỗi câu này rồi, giảng viên đang xem xét." };
+  // Chụp câu hỏi TRƯỚC khi ghi: lỗi dựng snapshot không được làm mất báo lỗi.
+  let details: ReportDetails | null = null;
+  try {
+    details = await captureReportDetails(student.userId, input, attemptId, generated?.generator ?? null);
+  } catch (error) {
+    console.error("[reportQuestion] không dựng được snapshot:", error);
   }
-  console.error("[reportQuestion]", error.message);
-  return { ok: false, message: "Không gửi được báo lỗi. Vui lòng thử lại." };
+
+  // INSERT bằng client theo phiên: policy RLS kiểm tra câu hỏi thuộc bài thi của mình.
+  const common = { attempt_id: attemptId, reason: input.reason, message: input.message };
+  const { data: inserted, error } = await supabase
+    .from("question_reports")
+    .insert(
+      generated
+        ? { ...common, generated_question_id: generated.id, generator_id: generated.generator }
+        : { ...common, question_id: input.questionId },
+    )
+    .select("id")
+    .single();
+  if (error) {
+    if (error.code === "23505") {
+      return { ok: false, message: "Bạn đã báo lỗi câu này rồi, giảng viên đang xem xét." };
+    }
+    console.error("[reportQuestion]", error.message);
+    return { ok: false, message: "Không gửi được báo lỗi. Vui lòng thử lại." };
+  }
+
+  // Snapshot chứa đáp án đúng, còn seed thì suy ra được đáp án → sinh viên không có quyền
+  // ghi/đọc các cột này; ghi bằng service_role.
+  if (details) {
+    const { error: snapError } = await createSupabaseAdminClient()
+      .from("question_reports")
+      .update(details)
+      .eq("id", inserted.id);
+    if (snapError) console.error("[reportQuestion] không lưu được snapshot:", snapError.message);
+  }
+  return { ok: true };
+}
+
+type ReportDetails = Database["public"]["Tables"]["question_reports"]["Update"];
+
+/**
+ * Các cột chỉ server ghi của một báo lỗi: ảnh chụp câu hỏi (định dạng trang /admin/reports
+ * đọc) và, với câu của bộ sinh ĐSTT, nguồn gốc (templateId, seed…) để dựng lại đúng câu đó.
+ * Đọc bằng service_role (cần đáp án đúng). Chỉ đọc
+ * lượt thi của chính `userId`. Đáp án sinh viên: bài đã nộp → bản đã lưu (chính thức);
+ * đang làm → bản trên màn hình (có thể chưa kịp tự lưu), thiếu thì lấy bản đã lưu.
+ */
+async function captureReportDetails(
+  userId: string,
+  input: QuestionReportInput,
+  attemptId: string | null,
+  generatorId: string | null,
+): Promise<ReportDetails | null> {
+  if (!attemptId) return null;
+  const admin = createSupabaseAdminClient();
+  const { data: attempt, error } = await admin
+    .from("exam_attempts")
+    .select("status, sections, question_ids, answers, question_snapshot, answer_snapshot, subject:subjects(slug, name)")
+    .eq("id", attemptId)
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!attempt || !attempt.question_ids.includes(input.questionId)) return null;
+
+  const subject = subjectOf(attempt.subject);
+  const entries = parseQuestionSnapshot(attempt.question_snapshot).filter((e) => e.id === input.questionId);
+  let question: UnifiedQuestion | undefined;
+  let origin: ReportDetails = {};
+  if (entries.length > 0) {
+    const answers = parseAnswerSnapshot(attempt.answer_snapshot);
+    question = fullFromSnapshot(entries, answers, subject.slug)[0];
+    const metadata = answers[input.questionId]?.metadata;
+    if (metadata) {
+      const { templateId, seed, difficulty, part, isEuclid } = metadata;
+      origin = { template_id: templateId, seed, difficulty, part, is_euclid: isEuclid };
+    }
+  } else {
+    const { data: row, error: qError } = await admin
+      .from("questions")
+      .select("id, type, content, answer_key, solution, topic, difficulty, tags")
+      .eq("id", input.questionId)
+      .maybeSingle();
+    if (qError) throw new Error(qError.message);
+    if (row) question = toUnifiedQuestion(row, subject.slug);
+  }
+  if (!question) return null;
+
+  const stored = answerSheetSchema.safeParse(attempt.answers);
+  const saved = stored.success ? stored.data[input.questionId] : undefined;
+  const useClient = attempt.status === "in_progress" && input.response != null;
+  const sections = examSectionsSchema.safeParse(attempt.sections);
+
+  const snapshot: ReportSnapshot = buildReportSnapshot({
+    question,
+    subject,
+    generatorId,
+    sections: sections.success ? sections.data : [],
+    response: useClient ? { value: input.response, from: "client" } : { value: saved, from: "saved" },
+  });
+  return { ...origin, question_snapshot: snapshot as unknown as Json };
 }

@@ -143,6 +143,10 @@ export type Database = {
           question_snapshot: Json | null;
           /** Đáp án + lời giải của câu sinh tự động — authenticated KHÔNG có quyền SELECT. */
           answer_snapshot: Json | null;
+          /** "standard" = đề thi thử chuẩn, "chapters" = đề luyện theo chương. */
+          exam_mode: "standard" | "chapters";
+          /** Các chương đã chọn (rỗng với đề chuẩn). */
+          chapter_keys: string[];
         };
         Insert: {
           id?: string;
@@ -160,9 +164,32 @@ export type Database = {
           result?: Json | null;
           question_snapshot?: Json | null;
           answer_snapshot?: Json | null;
+          exam_mode?: "standard" | "chapters";
+          chapter_keys?: string[];
         };
         Update: Partial<Database["public"]["Tables"]["exam_attempts"]["Insert"]>;
         Relationships: [Rel<"exam_attempts_subject_id_fkey", "subject_id", "subjects">];
+      };
+      chat_messages: {
+        Row: {
+          id: string;
+          room: "general" | "giai-tich" | "dai-so-tuyen-tinh";
+          user_id: string;
+          /** Gán bởi trigger từ class_whitelist.full_name — không nhận từ client. */
+          sender_name: string;
+          content: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          room: "general" | "giai-tich" | "dai-so-tuyen-tinh";
+          user_id?: string;
+          sender_name?: string;
+          content: string;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["chat_messages"]["Insert"]>;
+        Relationships: [];
       };
       question_reports: {
         Row: {
@@ -172,19 +199,20 @@ export type Database = {
           /** Câu do generator sinh (nằm trong snapshot của attempt_id). */
           generated_question_id: string | null;
           generator_id: string | null;
-          /** 6 cột dưới do server ghi cho câu của bộ sinh ĐSTT — authenticated KHÔNG có quyền đọc / ghi. */
+          /** 5 cột dưới do server ghi cho câu của bộ sinh ĐSTT — authenticated KHÔNG có quyền đọc / ghi. */
           template_id: string | null;
           seed: number | null;
           difficulty: "standard_plus" | "hard" | null;
           part: "part1_mcq" | "part2_tf" | "part3_short" | null;
           is_euclid: boolean | null;
-          question_snapshot: Json | null;
           attempt_id: string | null;
           user_id: string;
           reason: string;
           message: string;
-          status: "open" | "reviewing" | "resolved" | "rejected";
+          status: "pending" | "reviewing" | "resolved" | "rejected";
           admin_note: string | null;
+          /** Ảnh chụp câu hỏi lúc báo lỗi (chứa đáp án đúng — chỉ service_role). */
+          question_snapshot: Json | null;
           created_at: string;
           resolved_at: string | null;
         };
@@ -198,13 +226,13 @@ export type Database = {
           difficulty?: "standard_plus" | "hard" | null;
           part?: "part1_mcq" | "part2_tf" | "part3_short" | null;
           is_euclid?: boolean | null;
-          question_snapshot?: Json | null;
           attempt_id?: string | null;
           user_id?: string;
           reason: string;
           message?: string;
-          status?: "open" | "reviewing" | "resolved" | "rejected";
+          status?: "pending" | "reviewing" | "resolved" | "rejected";
           admin_note?: string | null;
+          question_snapshot?: Json | null;
           created_at?: string;
           resolved_at?: string | null;
         };

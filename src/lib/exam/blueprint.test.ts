@@ -12,9 +12,9 @@ const partMax = (b: ExamBlueprint) =>
   b.parts.map((p) => p.count * (p.scoring.kind === "per_question" ? p.scoring.points : p.scoring.scale[4]));
 
 describe("Cấu trúc đề 2 môn đang mở", () => {
-  it("Giải tích BS0.003.2: 50 phút, 1 Phần 40 câu trắc nghiệm × 0,25 = 10 điểm", () => {
+  it("Giải tích BS0.003.2: 60 phút, 1 Phần 40 câu trắc nghiệm × 0,25 = 10 điểm", () => {
     const b = examBlueprintSchema.parse(GIAI_TICH_BLUEPRINT);
-    assert.equal(b.durationMinutes, 50);
+    assert.equal(b.durationMinutes, 60);
     assert.equal(b.parts.length, 1);
     assert.deepEqual(
       { type: b.parts[0].type, count: b.parts[0].count, scoring: b.parts[0].scoring },

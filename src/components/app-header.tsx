@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { APP_NAME, CLASS_NAME } from "@/lib/config";
 import { getCurrentStudent } from "@/lib/data/auth";
 import { isPreviewMode } from "@/lib/supabase/env";
+import { HeaderNav, HeaderNavFallback } from "./header-nav";
 import { Icon, Skeleton } from "./ui";
 
 function initials(name: string) {
@@ -59,11 +60,14 @@ export function AppHeader() {
           <span className="flex size-9 items-center justify-center rounded-xl bg-brand font-serif text-lg font-semibold text-white">
             ∫
           </span>
-          <span className="leading-tight">
+          <span className="hidden leading-tight sm:block">
             <span className="block text-sm font-bold text-ink">{APP_NAME}</span>
             <span className="block text-xs text-ink-soft">{CLASS_NAME}</span>
           </span>
         </Link>
+        <Suspense fallback={<HeaderNavFallback />}>
+          <HeaderNav />
+        </Suspense>
         <div className="ml-auto">
           <Suspense fallback={<Skeleton className="h-9 w-40" />}>
             <UserMenu />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { Badge, Card, Icon, Skeleton, buttonClass } from "@/components/ui";
@@ -10,9 +10,12 @@ import { getPracticeCatalog } from "@/lib/data/practice";
 import { getSubjectBySlug } from "@/lib/data/subjects";
 import { getTheory } from "@/lib/data/theory";
 import { blueprintMaxScore } from "@/lib/exam/blueprint";
+import { examChaptersOf } from "@/lib/exam/chapters";
 import { formatDateTime, formatDuration, formatScore, scoringLabel } from "@/lib/exam/format";
 import { LINALG_SLUG } from "@/lib/exam/linalg-options";
+import { chapterExamSummaries, supportsChapterExam } from "@/lib/generators/chapter-exam";
 import { publicChapters } from "@/lib/practice/practice";
+import { DEDICATED_SUBJECT_HREFS } from "@/lib/subject-routes";
 import type { BlueprintPart, EngineType, Subject } from "@/lib/types/exam";
 import { LinalgExamForm } from "./linalg-exam-form";
 import { PracticePanel } from "./practice-panel";
@@ -61,6 +64,9 @@ async function SubjectDetail({
   await connection();
   const { slug } = await params;
   const { chuong } = await searchParams;
+  // Môn có trang ôn tập riêng (vd. Triết) không dùng luồng đề trắc nghiệm.
+  const dedicatedHref = DEDICATED_SUBJECT_HREFS[slug];
+  if (dedicatedHref) redirect(dedicatedHref);
   const subject = await getSubjectBySlug(slug);
   if (!subject) notFound();
 
@@ -74,6 +80,10 @@ async function SubjectDetail({
   const ongoing = attempts.find((a) => a.isLive);
   const isLinalg = slug === LINALG_SLUG;
   const euclidAllowed = active && isLinalg && (await canUseEuclid());
+  // Đại số tuyến tính có form tạo đề riêng (LinalgExamForm) nên không dùng ô chọn chương.
+  const examChapters = active && !isLinalg && supportsChapterExam(slug) ? examChaptersOf(slug) : null;
+  const summaries =
+    active && examChapters ? chapterExamSummaries(slug, blueprint, examChapters.map((c) => c.key)) : {};
 
   return (
     <>
@@ -189,16 +199,28 @@ async function SubjectDetail({
               </ul>
               <div className="mt-6">
                 {ongoing ? (
-                  <Link href={`/exam/${ongoing.id}`} className={buttonClass("primary", "lg", "w-full")}>
-                    Tiếp tục làm bài
-                    <span className="font-normal text-white/75">
-                      · còn {formatDuration(ongoing.remainingMs)}
-                    </span>
-                  </Link>
+                  <>
+                    {ongoing.examLabel && (
+                      <p className="mb-3 rounded-xl bg-brand-soft/60 px-3.5 py-2 text-sm font-medium text-brand">
+                        {ongoing.examLabel}
+                      </p>
+                    )}
+                    <Link href={`/exam/${ongoing.id}`} className={buttonClass("primary", "lg", "w-full")}>
+                      Tiếp tục làm bài
+                      <span className="font-normal text-white/75">
+                        · còn {formatDuration(ongoing.remainingMs)}
+                      </span>
+                    </Link>
+                  </>
                 ) : isLinalg ? (
                   <LinalgExamForm slug={subject.slug} euclidAllowed={euclidAllowed} />
                 ) : (
-                  <StartExamForm slug={subject.slug} />
+                  <StartExamForm
+                    slug={subject.slug}
+                    standardSummary={`Đề chuẩn: ${blueprint.parts.reduce((n, p) => n + p.count, 0)} câu · ${blueprint.durationMinutes} phút · tối đa ${formatScore(blueprintMaxScore(blueprint))} điểm.`}
+                    chapters={examChapters}
+                    summaries={summaries}
+                  />
                 )}
               </div>
               {practice && (
@@ -229,11 +251,16 @@ async function SubjectDetail({
                           href={live ? `/exam/${a.id}` : `/exam/${a.id}/review`}
                           className="flex items-center justify-between gap-3 px-6 py-3 text-sm hover:bg-paper"
                         >
-                          <span className="text-ink-soft">{formatDateTime(a.startedAt)}</span>
+                          <span className="min-w-0">
+                            <span className="block text-ink-soft">{formatDateTime(a.startedAt)}</span>
+                            <span className="block truncate text-xs font-medium text-ink">
+                              {a.examLabel ?? "Đề thi thử chuẩn"}
+                            </span>
+                          </span>
                           {live ? (
                             <Badge tone="warning">Đang làm</Badge>
                           ) : (
-                            <span className="font-semibold">
+                            <span className="shrink-0 font-semibold">
                               {a.score !== null ? formatScore(a.score) : "—"}
                               <span className="font-normal text-ink-soft">/{formatScore(a.maxScore ?? 0)}</span>
                               <span className="ml-3 text-brand">Xem lời giải →</span>

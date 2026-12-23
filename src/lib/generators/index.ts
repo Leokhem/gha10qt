@@ -19,4 +19,4 @@ export function getGeneratorSuite(subjectSlug: string): GeneratorSuite | null {
 
 export { assembleExam, generateQuestion, type AssembledExam, type GeneratedQuestion } from "./engine";
 export { GeneratorError } from "./types";
-export { createRng, randomSeed, uuidFromRng } from "./random";
+export { createRng, randomIndex, randomSeed, uuidFromRng } from "./random";

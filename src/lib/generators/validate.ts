@@ -22,6 +22,14 @@ export function normalizeOption(text: string): string {
     .replace(/\s+/g, "");
 }
 
+/**
+ * Khóa so trùng đề bài: chuẩn hóa như phương án (bỏ khoảng trắng, \left/\right,
+ * \dfrac ≡ \frac) và không phân biệt hoa thường.
+ */
+export function normalizeStem(stem: string): string {
+  return normalizeOption(stem).toLowerCase();
+}
+
 /** Mọi đoạn văn bản hiển thị của câu hỏi (đề, phương án, mệnh đề, lời giải). */
 export function questionTexts(q: UnifiedQuestion): string[] {
   const texts = [q.stem, q.solution ?? ""];

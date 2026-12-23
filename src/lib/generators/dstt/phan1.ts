@@ -119,8 +119,8 @@ function rank1Power(rng: Rng): McqDraft {
 }
 
 function jordanPower(rng: Rng): McqDraft {
-  const lam = rng.pick([-3, -2, -1, 2, 3]);
-  const n = rng.pick([3, 4]);
+  const lam = rng.pick([-4, -3, -2, -1, 2, 3, 4]);
+  const n = rng.pick([3, 4, 5]);
   const J = M.matrix([
     [lam, 1, 0],
     [0, lam, 1],
@@ -237,6 +237,7 @@ export const dsttI1 = defineMcq({
   title: "Phép toán ma trận, chuyển vị và lũy thừa ma trận",
   topic: "Ma trận và các phép toán",
   difficulty: 2,
+  levels: { transposeProduct: 1, rank1Power: 2, transposeExpression: 2, jordanPower: 3 },
   variants: { rank1Power, jordanPower, transposeProduct, transposeExpression },
 });
 
@@ -414,6 +415,7 @@ export const dsttI2 = defineMcq({
   title: "Tính định thức và giải phương trình định thức",
   topic: "Định thức",
   difficulty: 2,
+  levels: { detValue: 1, arithmeticRowsDet: 2, vandermondeEquation: 2, symmetricDetEquation: 3 },
   variants: { symmetricDetEquation, vandermondeEquation, detValue, arithmeticRowsDet },
 });
 
@@ -514,6 +516,7 @@ export const dsttI3 = defineMcq({
   title: "Ma trận nghịch đảo, điều kiện khả nghịch và hạng ma trận",
   topic: "Ma trận nghịch đảo – Hạng ma trận",
   difficulty: 2,
+  levels: { rankOfMatrix: 1, inverseEntry: 2, invertibleCondition: 2 },
   variants: { inverseEntry, rankOfMatrix, invertibleCondition },
 });
 
@@ -686,6 +689,7 @@ export const dsttI4 = defineMcq({
   title: "Biện luận số nghiệm của hệ phương trình tuyến tính",
   topic: "Hệ phương trình tuyến tính",
   difficulty: 2,
+  levels: { solutionCount: 1, homogeneousNontrivial: 2, infiniteOrNone: 3 },
   variants: { infiniteOrNone, homogeneousNontrivial, solutionCount },
 });
 
@@ -774,8 +778,13 @@ function coordinateChange(rng: Rng): McqDraft {
 }
 
 function basisChoice(rng: Rng): McqDraft {
+  // Cả 4 phương án đều chứa chung vectơ u (nêu trong đề) → đề bài thay đổi theo u.
+  const u = retry(() => {
+    const v = intVector(rng, 3, -2, 3);
+    return nonZeroCount([v]) >= 2 ? v : null;
+  }, "vectơ chung");
   const good = retry(() => {
-    const vs = [0, 1, 2].map(() => intVector(rng, 3, -2, 3));
+    const vs = rng.shuffle([u, intVector(rng, 3, -2, 3), intVector(rng, 3, -2, 3)]);
     if (nonZeroCount(vs) < 6) return null;
     const d = M.det(M.fromColumns(vs));
     return d.isZero() ? null : vs;
@@ -784,7 +793,7 @@ function basisChoice(rng: Rng): McqDraft {
   const singular: { vs: Vector[]; p: number; q: number; v1: Vector; v2: Vector; v3: Vector }[] = [];
   const seen = new Set([setText(good)]);
   retry(() => {
-    const v1 = intVector(rng, 3, -2, 3);
+    const v1 = u;
     const v2 = intVector(rng, 3, -2, 3);
     if (M.rank([v1, v2]) < 2) return null;
     const p = rng.nonZero(-2, 2);
@@ -801,7 +810,7 @@ function basisChoice(rng: Rng): McqDraft {
   const d = M.det(M.fromColumns(good));
 
   return {
-    stem: `Hệ vectơ nào sau đây là một cơ sở của ${m("\\mathbb{R}^3")}?`,
+    stem: `Các hệ vectơ dưới đây đều chứa vectơ ${m(`u = ${tup(u)}`)}. Hệ vectơ nào là một cơ sở của ${m("\\mathbb{R}^3")}?`,
     correct: m(setText(good)),
     distractors: singular.map((s) => m(setText(s.vs))),
     solution: lines(
@@ -828,6 +837,7 @@ export const dsttI5 = defineMcq({
   title: "Độc lập tuyến tính, cơ sở, tọa độ vectơ và đổi cơ sở",
   topic: "Cơ sở và số chiều của không gian tuyến tính",
   difficulty: 2,
+  levels: { basisChoice: 1, independenceParam: 2, coordinateChange: 3 },
   variants: { independenceParam, coordinateChange, basisChoice },
 });
 
@@ -966,6 +976,7 @@ export const dsttI6 = defineMcq({
   title: "Biểu diễn tuyến tính, ánh xạ tuyến tính và ma trận của ánh xạ",
   topic: "Biểu diễn tuyến tính – Ánh xạ tuyến tính",
   difficulty: 2,
+  levels: { linearRepresentation: 1, formulaFromBasis: 2, matrixInBasis: 3 },
   variants: { linearRepresentation, formulaFromBasis, matrixInBasis },
 });
 
@@ -1125,6 +1136,7 @@ export const dsttI7 = defineMcq({
   title: "Đa thức đặc trưng, giá trị riêng và vectơ riêng",
   topic: "Giá trị riêng – Vectơ riêng",
   difficulty: 2,
+  levels: { charPolyChoice: 1, eigenvaluesMultiplicity: 2, detFromShifts: 3 },
   variants: { eigenvaluesMultiplicity, detFromShifts, charPolyChoice },
 });
 
@@ -1267,5 +1279,6 @@ export const dsttI8 = defineMcq({
   title: "Chéo hóa ma trận và ma trận đồng dạng",
   topic: "Chéo hóa ma trận",
   difficulty: 2,
+  levels: { countDiagonal: 2, similarChoice: 2, similarAffine: 3 },
   variants: { similarAffine, countDiagonal, similarChoice },
 });

@@ -2,7 +2,7 @@
 
 > **Nguồn tài liệu:** *Bài tập Giải tích (Kinh tế)* — Bộ môn Toán Giải tích (23 trang, gồm 4 Chương, tổng cộng 148 câu trắc nghiệm và hệ thống bài tập tự luận đi kèm).
 >
-> **Cấu trúc đề mục tiêu:** 40 câu trắc nghiệm 4 lựa chọn (A/B/C/D), thời gian làm bài 50 phút (trung bình $1{,}25\text{ phút} = 75\text{ giây/câu}$).
+> **Cấu trúc đề mục tiêu:** 40 câu trắc nghiệm 4 lựa chọn (A/B/C/D), thời gian làm bài 60 phút (trung bình $1{,}5\text{ phút} = 90\text{ giây/câu}$).
 >
 > **Lưu ý về nguồn dữ liệu gốc:** File PDF không kèm bảng đáp án in sẵn, không có ma trận đề mẫu và không chứa các bài toán lời văn kinh tế (hàm chi phí biên, doanh thu, độ co giãn, thặng dư...). Vì vậy:
 >

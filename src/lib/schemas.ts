@@ -272,12 +272,18 @@ export const attemptResultSchema: z.ZodType<AttemptResult> = z.object({
 /** "gt-1.3" (Giải tích) hoặc "p1_det_scaling" (Đại số tuyến tính). */
 const generatorId = z.string().regex(/^[a-z][a-z0-9]*[-_][A-Za-z0-9._]+$/).max(40);
 
+const hash32 = z.string().regex(/^[0-9a-f]{8}$/);
+
 export const practiceTicketSchema = z.object({
   generatorId,
   seed: z.number().int().min(0).max(0xffffffff),
   difficulty: difficultySchema.nullable(),
-  fingerprint: z.string().regex(/^[0-9a-f]{8}$/),
+  slot: z.number().int().min(0).max(5),
+  fingerprint: hash32,
 });
+
+/** Khóa stem của các câu luyện tập gần nhất (tối đa 5, câu mới nhất đứng cuối). */
+export const practiceRecentStemsSchema = z.array(hash32).max(20).transform((keys) => keys.slice(-5));
 
 /** Danh sách dạng đã chọn (bỏ trùng); giới hạn kích thước để chống payload rác. */
 export const practiceTopicIdsSchema = z
@@ -300,13 +306,36 @@ export const REPORT_REASONS = [
 ] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
 
+export const REPORT_REASON_LABEL: Record<ReportReason, string> = {
+  wrong_answer: "Đáp án / đáp số có vẻ sai",
+  wrong_statement: "Đề bài sai hoặc thiếu dữ kiện",
+  typo: "Lỗi chính tả, câu chữ",
+  latex: "Công thức hiển thị lỗi",
+  unclear: "Đề mơ hồ, khó hiểu",
+  other: "Lý do khác",
+};
+
 export const questionReportSchema = z.object({
   questionId: z.uuid(),
   attemptId: z.string().max(64).nullable(),
   reason: z.enum(REPORT_REASONS),
   message: z.string().trim().max(2000),
+  /**
+   * Đáp án sinh viên đang chọn trên màn hình (có thể chưa kịp lưu). Chỉ dùng để
+   * chụp vào snapshot báo lỗi khi bài chưa nộp; bài đã nộp thì lấy bản đã lưu.
+   */
+  response: questionResponseSchema.nullish(),
 });
 export type QuestionReportInput = z.infer<typeof questionReportSchema>;
+
+export const REPORT_STATUSES = ["pending", "reviewing", "resolved", "rejected"] as const;
+export type ReportStatus = (typeof REPORT_STATUSES)[number];
+
+/** Admin đổi trạng thái báo lỗi. */
+export const reportStatusUpdateSchema = z.object({
+  reportId: z.uuid(),
+  status: z.enum(REPORT_STATUSES),
+});
 
 export const activationSchema = z.object({
   email: z

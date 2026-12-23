@@ -82,6 +82,17 @@ const ICONS = {
   list: "M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01",
   bulb: "M9 18h6m-5 3h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3Z",
   spark: "M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8",
+  rotate: "M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5",
+  zoomIn: "M11 8v6M8 11h6M21 21l-4.3-4.3M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z",
+  zoomOut: "M8 11h6M21 21l-4.3-4.3M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z",
+  fit: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
+  shuffle: "M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5",
+  diagram: "M3 5h6v4H3zM15 3h6v4h-6zM15 10h6v4h-6zM15 17h6v4h-6zM9 7h3v10h3M12 12h3",
+  play: "M7 4.5v15l12-7.5-12-7.5Z",
+  pause: "M8 5v14M16 5v14",
+  send: "M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z",
+  pen: "M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z",
+  trash: "M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14",
 } as const;
 
 export type IconName = keyof typeof ICONS;
@@ -95,7 +106,7 @@ export function Icon({ name, className = "size-4" }: { name: IconName; className
       strokeWidth={1.8}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={className}
+      className={`shrink-0 ${className}`}
       aria-hidden="true"
     >
       <path d={ICONS[name]} />

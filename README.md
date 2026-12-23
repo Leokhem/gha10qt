@@ -141,7 +141,7 @@ và bài đã nộp. Client không bao giờ nhận đáp án trước khi nộp
 
 | Môn | Thời gian | Cấu trúc | Nguồn đề (`engine_type`) |
 | --- | --- | --- | --- |
-| Giải tích (BS0.003.2) | 50 phút | Phần I: 40 câu trắc nghiệm × 0,25đ = 10đ | `generator` |
+| Giải tích (BS0.003.2) | 60 phút | Phần I: 40 câu trắc nghiệm × 0,25đ = 10đ | `generator` |
 | Đại số tuyến tính (BS0.102.2) | 60 phút | Phần I: 8 câu trắc nghiệm × 0,5đ = 4đ · Phần II: 4 câu đúng/sai × 1đ, lũy tiến 1/2/3/4 ý = 0,1/0,25/0,5/1đ = 4đ · Phần III: 4 câu trả lời ngắn × 0,5đ = 2đ | `generator` |
 
 `exam_config.scoringNote` (tùy chọn) hiện cạnh tổng điểm (hiện chưa môn nào dùng). Màn hình

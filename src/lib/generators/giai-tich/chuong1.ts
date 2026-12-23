@@ -6,8 +6,8 @@
  * Nguyên tắc chung: chọn đáp án "đẹp" trước rồi dựng ngược đề; đáp án nhiễu
  * lấy từ các lỗi sai phổ biến nêu trong đặc tả, kèm phương án dự phòng.
  */
-import { expBody, expOf, formatTerm, formatTerms, linearFactor, poly } from "../../math/latexFormat";
-import { Rational, rat } from "../../math/rational";
+import { expBody, expOf, formatTerm, formatTerms, linearFactor, paren, poly } from "../../math/latexFormat";
+import { Rational, rat, type RationalLike } from "../../math/rational";
 import { defineMcqGenerator, type McqDraft } from "../mcq";
 import type { Rng } from "../random";
 import {
@@ -806,7 +806,7 @@ function firstDifferential(rng: Rng): McqDraft {
   const variant = rng.pick(["powerExp", "quotient", "arctanLn"] as const);
 
   if (variant === "powerExp") {
-    const a = rng.int(2, 5);
+    const a = rng.int(2, 9);
     const ax = `${a}x`;
     const stem = `Tính vi phân của hàm số ${m(`y = (${ax})^x`)}.`;
     const solution = [
@@ -830,8 +830,8 @@ function firstDifferential(rng: Rng): McqDraft {
   }
 
   if (variant === "quotient") {
-    const a = rng.nonZero(-3, 3);
-    const b = rng.int(1, 3);
+    const a = rng.nonZero(-5, 5);
+    const b = rng.int(1, 5);
     const E = expBody(a);
     const sq = tex`\sin^2 ${arg(b)}`;
     const opt = (inner: string, den = sq) => dyOption(tex`\dfrac{${E}\left(${inner}\right)}{${den}}`);
@@ -857,7 +857,7 @@ function firstDifferential(rng: Rng): McqDraft {
     };
   }
 
-  const a = rng.int(2, 4);
+  const a = rng.int(2, 7);
   const a2 = a * a;
   const stem = `Tính vi phân của hàm số ${m(tex`y = \arctan\dfrac{\ln x}{${a}}`)}.`;
   const solution = [
@@ -879,9 +879,11 @@ function firstDifferential(rng: Rng): McqDraft {
 }
 
 function secondDifferential(rng: Rng): McqDraft {
-  if (rng.bool()) {
-    const a = rng.int(1, 3);
-    const b = rng.int(1, 3);
+  const variant = rng.pick(["lnQuadratic", "arctanSquare", "expSquare", "lnLinear"] as const);
+
+  if (variant === "lnQuadratic") {
+    const a = rng.int(1, 6);
+    const b = rng.int(1, 6);
     const inside = formatTerms([{ coef: a }, { coef: b, body: "x^2" }]);
     const D = `(${inside})^2`;
     const opt = (num: string, sign = "") => d2yOption(tex`${sign}\dfrac{${num}}{${D}}`);
@@ -901,33 +903,85 @@ function secondDifferential(rng: Rng): McqDraft {
         opt(formatTerms([{ coef: 2 * b * b, body: "x^2" }, { coef: 2 * a * b }])),
         opt(formatTerms([{ coef: 2 * b * b, body: "x^2" }, { coef: 2 * a * b }]), "-"),
         opt(String(2 * a * b)),
+        opt(formatTerms([{ coef: 2 * a * b }, { coef: -4 * b * b, body: "x^2" }])),
       ],
       solution,
       difficulty: 2,
     };
   }
 
-  const a = rng.int(1, 3);
-  const inside = formatTerms([{ coef: 1 }, { coef: a * a, body: "x^4" }]);
-  const D = `(${inside})^2`;
-  const opt = (num: string) => d2yOption(tex`\dfrac{${num}}{${D}}`);
-  const correctNum = formatTerms([{ coef: 2 * a }, { coef: -6 * a ** 3, body: "x^4" }]);
-  const ax = formatTerm(2 * a, "x");
-  const stem = `Tính vi phân cấp hai của hàm số ${m(tex`y = \arctan(${formatTerm(a, "x^2")})`)}.`;
+  if (variant === "arctanSquare") {
+    const a = rng.int(1, 5);
+    const inside = formatTerms([{ coef: 1 }, { coef: a * a, body: "x^4" }]);
+    const D = `(${inside})^2`;
+    const opt = (num: string) => d2yOption(tex`\dfrac{${num}}{${D}}`);
+    const correctNum = formatTerms([{ coef: 2 * a }, { coef: -6 * a ** 3, body: "x^4" }]);
+    const ax = formatTerm(2 * a, "x");
+    const stem = `Tính vi phân cấp hai của hàm số ${m(tex`y = \arctan(${formatTerm(a, "x^2")})`)}.`;
+    const solution = [
+      `${m(tex`y' = \dfrac{${ax}}{${inside}}`)}.`,
+      `${m(tex`y'' = \dfrac{${2 * a}(${inside}) - ${ax} \cdot ${formatTerm(4 * a * a, "x^3")}}{${D}} = \dfrac{${correctNum}}{${D}}`)}.`,
+      `Vậy ${opt(correctNum)}.`,
+    ].join("\n\n");
+    return {
+      stem,
+      correct: opt(correctNum),
+      distractors: [
+        opt(formatTerms([{ coef: 6 * a ** 3, body: "x^4" }, { coef: -2 * a }])),
+        opt(formatTerms([{ coef: 2 * a }, { coef: 6 * a ** 3, body: "x^4" }])),
+        opt(String(2 * a)),
+        opt(formatTerms([{ coef: 2 * a }, { coef: -2 * a ** 3, body: "x^4" }])),
+      ],
+      solution,
+      difficulty: 2,
+    };
+  }
+
+  if (variant === "expSquare") {
+    // y = c·e^{a x^2}: y' = 2ac·x·e^{ax^2}, y'' = c(4a^2 x^2 + 2a)e^{ax^2}.
+    const a = rng.nonZero(-4, 4);
+    const c = rng.int(1, 3);
+    const E = expBody(a, "x^2");
+    const y = formatTerm(c, E);
+    const opt = (x2: number, k: number) =>
+      d2yOption(tex`\left(${formatTerms([{ coef: x2, body: "x^2" }, { coef: k }])}\right)${E}`);
+    const stem = `Tính vi phân cấp hai của hàm số ${m(`y = ${y}`)}.`;
+    const solution = [
+      `${m(tex`y' = ${formatTerm(2 * a * c, `x${E}`)}`)}.`,
+      `${m(tex`y'' = ${formatTerm(2 * a * c, E)} + ${paren(formatTerm(2 * a * c, "x"))} \cdot ${paren(formatTerm(2 * a, "x"))}${E} = \left(${formatTerms([{ coef: 4 * a * a * c, body: "x^2" }, { coef: 2 * a * c }])}\right)${E}`)}.`,
+      `Vậy ${opt(4 * a * a * c, 2 * a * c)}.`,
+    ].join("\n\n");
+    return {
+      stem,
+      correct: opt(4 * a * a * c, 2 * a * c),
+      distractors: [
+        opt(4 * a * a * c, -2 * a * c),
+        opt(2 * a * a * c, 2 * a * c),
+        opt(4 * a * a * c, 0),
+        opt(4 * a * c, 2 * a * c),
+        opt(-4 * a * a * c, 2 * a * c),
+      ],
+      solution,
+      difficulty: 2,
+    };
+  }
+
+  // y = ln(a + bx): y' = b/(a + bx), y'' = -b^2/(a + bx)^2.
+  const a = rng.int(1, 6);
+  const b = rng.nonZero(-6, 6);
+  const inside = formatTerms([{ coef: a }, { coef: b, body: "x" }]);
+  const opt = (num: number, power = 2) =>
+    d2yOption(coefFrac(num, "", power === 1 ? `(${inside})` : `(${inside})^${power}`));
+  const stem = `Tính vi phân cấp hai của hàm số ${m(tex`y = \ln(${inside})`)}.`;
   const solution = [
-    `${m(tex`y' = \dfrac{${ax}}{${inside}}`)}.`,
-    `${m(tex`y'' = \dfrac{${2 * a}(${inside}) - ${ax} \cdot ${formatTerm(4 * a * a, "x^3")}}{${D}} = \dfrac{${correctNum}}{${D}}`)}.`,
-    `Vậy ${opt(correctNum)}.`,
+    `${m(tex`y' = ${coefFrac(b, "", `(${inside})`)}`)}.`,
+    `${m(tex`y'' = ${coefFrac(-b * b, "", `(${inside})^2`)}`)}.`,
+    `Vậy ${opt(-b * b)}.`,
   ].join("\n\n");
   return {
     stem,
-    correct: opt(correctNum),
-    distractors: [
-      opt(formatTerms([{ coef: 6 * a ** 3, body: "x^4" }, { coef: -2 * a }])),
-      opt(formatTerms([{ coef: 2 * a }, { coef: 6 * a ** 3, body: "x^4" }])),
-      opt(String(2 * a)),
-      opt(formatTerms([{ coef: 2 * a }, { coef: -2 * a ** 3, body: "x^4" }])),
-    ],
+    correct: opt(-b * b),
+    distractors: [opt(b * b), opt(-b), opt(-b * b, 1), opt(-1), opt(b), opt(-2 * b * b)],
     solution,
     difficulty: 2,
   };
@@ -1086,7 +1140,7 @@ function substitutionIntegral(rng: Rng): McqDraft {
   const variant = rng.pick(["sqrtArctan", "sinOverSqrt", "expSqrt"] as const);
 
   if (variant === "sqrtArctan") {
-    const a = rng.int(1, 3);
+    const a = rng.int(1, 6);
     const a2 = a * a;
     const atan = (inner: string) => (a === 1 ? tex`\arctan ${inner}` : tex`\arctan\dfrac{${inner}}{${a}}`);
     const body = atan(tex`\sqrt{x}`);
@@ -1112,7 +1166,7 @@ function substitutionIntegral(rng: Rng): McqDraft {
   }
 
   if (variant === "sinOverSqrt") {
-    const a = rng.int(1, 3);
+    const a = rng.int(1, 6);
     const a2 = a * a;
     const ln = tex`\ln\left(\cos x + \sqrt{\cos^2 x + ${a2}}\right)`;
     const ratio = a === 1 ? tex`\cos x` : tex`\dfrac{\cos x}{${a}}`;
@@ -1136,10 +1190,10 @@ function substitutionIntegral(rng: Rng): McqDraft {
     };
   }
 
-  const b = rng.int(1, 2);
-  const d = rng.int(1, 4);
+  const b = rng.int(1, 3);
+  const d = rng.int(1, 5);
   const c = b * b + d;
-  const k = rng.int(1, 3);
+  const k = rng.int(1, 4);
   const radicand = formatTerms([{ coef: 1, body: "e^{2x}" }, { coef: 2 * b, body: "e^x" }, { coef: c }]);
   const sqrt = tex`\sqrt{${radicand}}`;
   const ln = tex`\ln\left(e^x + ${b} + ${sqrt}\right)`;
@@ -1164,41 +1218,128 @@ function substitutionIntegral(rng: Rng): McqDraft {
   };
 }
 
+/** `\dfrac{r·inner}{den}` với hệ số hữu tỉ r gộp vào tử / mẫu (bỏ ngoặc khi hệ số tử bằng 1). */
+function scaledFrac(r: Rational, inner: string, den: string): string {
+  if (r.isZero()) return "0";
+  const a = r.abs();
+  const compound = /[+-]/.test(inner.replace(/^-/, ""));
+  const top = a.num === 1 ? inner : compound ? `${a.num}(${inner})` : `${a.num}${inner}`;
+  const bottom = a.den === 1 ? den : `${a.den}${den}`;
+  const body = bottom === "" ? top : frac(top, bottom);
+  return r.sign < 0 ? `-${body}` : body;
+}
+
+/** Hệ số hữu tỉ đứng trước một biểu thức: 1 → "", 2/3 → "\\dfrac{2}{3}". */
+const coefTex = (r: Rational) => (r.equals(1) ? "" : r.toLatex({ dfrac: true }));
+
+const lnOf = (a: number) => (a === 1 ? tex`\ln x` : tex`\ln(${a}x)`);
+
 function byPartsIntegral(rng: Rng): McqDraft {
-  const variant = rng.pick(["lnOverPower", "sinCosExp", "xExp"] as const);
+  const variant = rng.pick(["lnOverPower", "xSin", "xCos", "xPowerLn", "sinCosExp", "xExp"] as const);
 
   if (variant === "lnOverPower") {
-    const n = rng.int(2, 4);
+    // I = ∫ c·ln(ax)/x^n dx = -c(k·ln(ax) + 1)/(k²·x^k) + C, k = n - 1.
+    const n = rng.int(2, 6);
+    const a = rng.int(1, 4);
+    const c = rng.int(1, 5);
     const k = n - 1;
     const xk = k === 1 ? "x" : `x^${k}`;
-    const opt = (num: string, denCoef: number, sign = "-") =>
-      intOption(`${sign}${frac(num, `${denCoef === 1 ? "" : denCoef}${xk}`)}`);
-    const numPlus = formatTerms([{ coef: k, body: tex`\ln x` }, { coef: 1 }]);
-    const numMinus = formatTerms([{ coef: k, body: tex`\ln x` }, { coef: -1 }]);
-    const stem = `Tính ${m(tex`I = \displaystyle\int \dfrac{\ln x}{x^${n}}\,\mathrm{d}x`)}.`;
+    const L = lnOf(a);
+    const numPlus = formatTerms([{ coef: k, body: L }, { coef: 1 }]);
+    const numMinus = formatTerms([{ coef: k, body: L }, { coef: -1 }]);
+    const opt = (r: Rational, inner: string) => intOption(scaledFrac(r, inner, xk));
+    const r = rat(-c, k * k);
+    const cTex = c === 1 ? "" : String(c);
+    const stem = `Tính ${m(tex`I = \displaystyle\int \dfrac{${cTex}${L}}{x^${n}}\,\mathrm{d}x`)}.`;
     const solution = [
-      `Tích phân từng phần: đặt ${m(tex`u = \ln x`)}, ${m(tex`\mathrm{d}v = x^{-${n}}\,\mathrm{d}x`)} ⇒ ${m(tex`\mathrm{d}u = \dfrac{\mathrm{d}x}{x}`)}, ${m(tex`v = -\dfrac{1}{${k === 1 ? "" : k}${xk}}`)}.`,
-      `${m(tex`I = -\dfrac{\ln x}{${k === 1 ? "" : k}${xk}} + \dfrac{1}{${k}}\displaystyle\int x^{-${n}}\,\mathrm{d}x = -\dfrac{\ln x}{${k === 1 ? "" : k}${xk}} - \dfrac{1}{${k * k === 1 ? "" : k * k}${xk}} + C`)}.`,
-      `Vậy ${opt(numPlus, k * k)}.`,
+      `Tích phân từng phần: đặt ${m(tex`u = ${L}`)}, ${m(tex`\mathrm{d}v = ${c === 1 ? "" : c}x^{-${n}}\,\mathrm{d}x`)} ⇒ ${m(tex`\mathrm{d}u = \dfrac{\mathrm{d}x}{x}`)}, ${m(tex`v = ${scaledFrac(rat(-c, k), "1", xk)}`)}.`,
+      `${m(tex`I = ${scaledFrac(rat(-c, k), L, xk)} + ${coefTex(rat(c, k))}\displaystyle\int x^{-${n}}\,\mathrm{d}x = ${scaledFrac(rat(-c, k), L, xk)} ${scaledFrac(rat(-c, k * k), "1", xk)} + C`)}.`,
+      `Vậy ${opt(r, numPlus)}.`,
     ].join("\n\n");
     return {
       stem,
-      correct: opt(numPlus, k * k),
+      correct: opt(r, numPlus),
       distractors: [
-        opt(numMinus, k * k),
-        opt(numPlus, 1),
-        opt(numPlus, k * k, ""),
-        opt(numPlus, k),
-        opt(tex`\ln x`, k),
-        opt(numMinus, 1),
+        opt(r, numMinus),
+        opt(rat(-c, k), numPlus),
+        opt(r.neg(), numPlus),
+        opt(rat(-c), numPlus),
+        opt(rat(-c, k), L),
+        opt(rat(-c), numMinus),
+        opt(rat(-c, n * n), formatTerms([{ coef: n, body: L }, { coef: 1 }])),
       ],
       solution,
       difficulty: 3,
     };
   }
 
+  if (variant === "xSin" || variant === "xCos") {
+    // ∫ c·x·sin(ax) dx = -(c/a)x·cos(ax) + (c/a²)sin(ax) + C;
+    // ∫ c·x·cos(ax) dx =  (c/a)x·sin(ax) + (c/a²)cos(ax) + C.
+    const a = rng.int(1, 6);
+    const c = rng.int(1, 3);
+    const isSin = variant === "xSin";
+    const f = isSin ? sin(a) : cos(a);
+    const g = isSin ? cos(a) : sin(a);
+    const xg = isSin ? tex`x\cos ${arg(a)}` : tex`x\sin ${arg(a)}`;
+    const s1 = isSin ? -1 : 1;
+    const combo = (p: RationalLike, q: RationalLike) => intOption(formatTerms([{ coef: p, body: xg }, { coef: q, body: f }]));
+    const p = rat(s1 * c, a);
+    const q = rat(c, a * a);
+    const integrand = `${c === 1 ? "" : c}x${isSin ? tex`\sin ${arg(a)}` : tex`\cos ${arg(a)}`}`;
+    const stem = `Tính ${m(tex`I = \displaystyle\int ${integrand}\,\mathrm{d}x`)}.`;
+    const v = formatTerm(rat(isSin ? -1 : 1, a), g);
+    const solution = [
+      `Tích phân từng phần: đặt ${m(`u = ${formatTerm(c, "x")}`)}, ${m(tex`\mathrm{d}v = ${isSin ? sin(a) : cos(a)}\,\mathrm{d}x`)} ⇒ ${m(tex`\mathrm{d}u = ${c === 1 ? "" : c}\,\mathrm{d}x`)}, ${m(`v = ${v}`)}.`,
+      `${m(tex`I = ${formatTerm(p, xg)} ${isSin ? "+" : "-"} ${coefTex(rat(c, a))}\displaystyle\int ${g}\,\mathrm{d}x = ${formatTerms([{ coef: p, body: xg }, { coef: q, body: f }])} + C`)}.`,
+      `Vậy ${combo(p, q)}.`,
+    ].join("\n\n");
+    return {
+      stem,
+      correct: combo(p, q),
+      distractors: [
+        combo(p, q.neg()),
+        combo(p.neg(), q),
+        combo(p, rat(c, a)),
+        combo(rat(s1 * c), rat(c)),
+        combo(p.neg(), q.neg()),
+        combo(p, q.mul(a * a * a)),
+      ],
+      solution,
+      difficulty: 3,
+    };
+  }
+
+  if (variant === "xPowerLn") {
+    // ∫ c·x^p·ln(ax) dx = c·x^{p+1}/(p+1)·ln(ax) - c·x^{p+1}/(p+1)² + C.
+    const p = rng.int(1, 3);
+    const a = rng.int(1, 5);
+    const c = rng.int(1, 3);
+    const q = p + 1;
+    const L = lnOf(a);
+    const xp = p === 1 ? "x" : `x^${p}`;
+    const xq = `x^${q}`;
+    const opt = (u: RationalLike, w: RationalLike) =>
+      intOption(formatTerms([{ coef: u, body: `${xq}${L}` }, { coef: w, body: xq }]));
+    const u = rat(c, q);
+    const w = rat(-c, q * q);
+    const stem = `Tính ${m(tex`I = \displaystyle\int ${c === 1 ? "" : c}${xp}${L}\,\mathrm{d}x`)}.`;
+    const solution = [
+      `Tích phân từng phần: đặt ${m(tex`u = ${L}`)}, ${m(tex`\mathrm{d}v = ${formatTerm(c, xp)}\,\mathrm{d}x`)} ⇒ ${m(tex`\mathrm{d}u = \dfrac{\mathrm{d}x}{x}`)}, ${m(`v = ${formatTerm(u, xq)}`)}.`,
+      `${m(tex`I = ${formatTerm(u, `${xq}${L}`)} - \displaystyle\int ${formatTerm(u, xp)}\,\mathrm{d}x = ${formatTerms([{ coef: u, body: `${xq}${L}` }, { coef: w, body: xq }])} + C`)}.`,
+      `Vậy ${opt(u, w)}.`,
+    ].join("\n\n");
+    return {
+      stem,
+      correct: opt(u, w),
+      distractors: [opt(u, w.neg()), opt(u, rat(-c, q)), opt(rat(c, p), rat(-c, p * p)), opt(u, 0), opt(rat(c), rat(-c)), opt(u.mul(2), w)],
+      solution,
+      difficulty: 3,
+    };
+  }
+
   if (variant === "sinCosExp") {
-    const k = rng.int(1, 3);
+    const k = rng.int(1, 4);
     const E = k === 1 ? tex`e^{\sin x}` : tex`e^{${k}\sin x}`;
     const ks = formatTerm(k, tex`\sin x`);
     const opt = (sign: 1 | -1, den: number) => {
@@ -1227,7 +1368,7 @@ function byPartsIntegral(rng: Rng): McqDraft {
     };
   }
 
-  const a = rng.int(1, 3);
+  const a = rng.int(1, 6);
   const E = expBody(a);
   const opt = (sign: 1 | -1, den: number) => {
     const inner = `(${formatTerms([{ coef: a, body: "x" }, { coef: sign }])})${E}`;

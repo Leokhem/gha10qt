@@ -10,12 +10,14 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "tsx --test src/**/*.test.ts",
     "db:seed:generate": "tsx --conditions=react-server scripts/generate-seed.ts",
-    "verify:linalg": "tsx scripts/verify-linalg-generator.ts"
+    "verify:linalg": "tsx scripts/verify-linalg-generator.ts",
+    "test:triet-grade": "tsx scripts/test-triet-grader.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "katex": "^0.19.1",
+    "mermaid": "^12.4.1",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",

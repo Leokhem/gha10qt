@@ -114,6 +114,8 @@ export interface AttemptSummary {
   id: string;
   subjectSlug: string;
   subjectName: string;
+  /** Null với đề thi thử chuẩn; "Đề luyện theo chương: Chương 1, Chương 3" với đề theo chương. */
+  examLabel: string | null;
   status: AttemptStatus;
   startedAt: string;
   expiresAt: string;
@@ -131,6 +133,8 @@ export interface ExamSession {
   subject: { slug: string; name: string };
   /** Nhãn của đề, ví dụ ["Đề Khó"]; rỗng nếu môn không có lựa chọn đề. */
   labels: string[];
+  /** Nhãn đề theo chương (null với đề chuẩn). */
+  examLabel: string | null;
   startedAt: string;
   expiresAt: string;
   /** Giờ server lúc render, để client bù lệch đồng hồ. */
@@ -145,6 +149,8 @@ export interface ExamSession {
 export interface ReviewData {
   attemptId: string;
   subject: { slug: string; name: string };
+  /** Nhãn đề theo chương (null với đề chuẩn). */
+  examLabel: string | null;
   /** Ghi chú barem của môn (nếu có), hiển thị cạnh tổng điểm. */
   scoringNote: string | null;
   /** Nhãn của đề, ví dụ ["Đề Khó"]; rỗng nếu môn không có lựa chọn đề. */

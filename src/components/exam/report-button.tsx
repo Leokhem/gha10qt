@@ -3,27 +3,24 @@
 import { useId, useRef, useState, useTransition, type FormEvent } from "react";
 import { reportQuestionAction } from "@/app/exam/actions";
 import { Icon, buttonClass } from "@/components/ui";
-import { REPORT_REASONS, type ReportReason } from "@/lib/schemas";
+import { REPORT_REASON_LABEL, REPORT_REASONS, type ReportReason } from "@/lib/schemas";
+import type { QuestionResponse } from "@/lib/types/question";
 
-const REASON_LABEL: Record<ReportReason, string> = {
-  wrong_answer: "Đáp án / đáp số có vẻ sai",
-  wrong_statement: "Đề bài sai hoặc thiếu dữ kiện",
-  typo: "Lỗi chính tả, câu chữ",
-  latex: "Công thức hiển thị lỗi",
-  unclear: "Đề mơ hồ, khó hiểu",
-  other: "Lý do khác",
-};
+const REASON_LABEL = REPORT_REASON_LABEL;
 
 /** Nút "Báo lỗi" + hộp thoại gửi báo lỗi câu hỏi (dùng <dialog> gốc: có sẵn focus trap & Esc). */
 export function ReportButton({
   questionId,
   attemptId,
   label,
+  response,
   compact = false,
 }: {
   questionId: string;
   attemptId: string;
   label: string;
+  /** Đáp án sinh viên đang chọn — chụp kèm báo lỗi để giảng viên đối chiếu. */
+  response?: QuestionResponse;
   compact?: boolean;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -42,7 +39,7 @@ export function ReportButton({
   function submit(event: FormEvent) {
     event.preventDefault();
     startTransition(async () => {
-      const res = await reportQuestionAction({ questionId, attemptId, reason, message });
+      const res = await reportQuestionAction({ questionId, attemptId, reason, message, response: response ?? null });
       if (res.ok) {
         setStatus({
           ok: true,

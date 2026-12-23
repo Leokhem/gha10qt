@@ -247,6 +247,7 @@ export const dsttII1 = defineTrueFalse({
   title: "Tính chất định thức, ma trận nghịch đảo và hạng ma trận tích",
   topic: "Định thức – Hạng ma trận",
   difficulty: 2,
+  levels: { rankProduct: 1, detFactorization: 2 },
   variants: { detFactorization, rankProduct },
 });
 
@@ -399,6 +400,7 @@ export const dsttII2 = defineTrueFalse({
   title: "Hệ Cramer và hệ thuần nhất chứa tham số",
   topic: "Hệ phương trình tuyến tính",
   difficulty: 2,
+  levels: { cramerSystem: 1, homogeneousLambda: 2 },
   variants: { cramerSystem, homogeneousLambda },
 });
 
@@ -545,6 +547,7 @@ export const dsttII3 = defineTrueFalse({
   title: "Cơ sở, chuyển cơ sở và ánh xạ tuyến tính qua ma trận",
   topic: "Cơ sở – Ánh xạ tuyến tính",
   difficulty: 2,
+  levels: { basisChange: 2, linearMapMatrix: 3 },
   variants: { basisChange, linearMapMatrix },
 });
 

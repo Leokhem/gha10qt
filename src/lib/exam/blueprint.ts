@@ -30,11 +30,11 @@ export const DEFAULT_MATH_BLUEPRINT: ExamBlueprint = {
 };
 
 /**
- * Giải tích — BS0.003.2: 50 phút, 1 Phần duy nhất 40 câu trắc nghiệm × 0,25 = 10 điểm.
+ * Giải tích — BS0.003.2: 60 phút, 1 Phần duy nhất 40 câu trắc nghiệm × 0,25 = 10 điểm.
  * Đề được sinh tự động theo ma trận 24 dạng (src/lib/generators/giai-tich).
  */
 export const GIAI_TICH_BLUEPRINT: ExamBlueprint = {
-  durationMinutes: 50,
+  durationMinutes: 60,
   parts: [
     {
       key: "I",

@@ -131,6 +131,7 @@ export function ReviewView({ data }: { data: ReviewData }) {
                 {label}
               </Badge>
             ))}
+            {data.examLabel && <Badge tone="brand">{data.examLabel}</Badge>}
             {data.isPreview && <Badge tone="warning">Xem trước</Badge>}
             {data.scoringNote && (
               <Badge tone="neutral" className="font-medium">
@@ -237,7 +238,7 @@ export function ReviewView({ data }: { data: ReviewData }) {
                         <span className="font-normal text-ink-soft">/{formatScore(r.maxPoints)} đ</span>
                       </span>
                       <div className="ml-auto">
-                        <ReportButton questionId={question.id} attemptId={data.attemptId} label={label} />
+                        <ReportButton questionId={question.id} attemptId={data.attemptId} label={label} response={response} />
                       </div>
                     </header>
 
