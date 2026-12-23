@@ -1,0 +1,661 @@
+{
+  "subject": "linear-algebra",
+  "chapters": [
+    {
+      "chapterNumber": 3,
+      "title": "Chương 3: Không gian tuyến tính",
+      "isEuclid": false,
+      "topics": [
+        {
+          "id": "la-c3-t1",
+          "title": "Cấu trúc tuyến tính của $\\mathbb{R}^n$ và khái niệm không gian tuyến tính",
+          "intuition": "Hồi cấp 3, nhắc tới véc tơ là bạn nghĩ ngay tới mũi tên có hướng. Lên đại học, Đại số tuyến tính 'nâng cấp' khái niệm này: bất kỳ tập hợp đồ vật nào (bộ số $\\mathbb{R}^n$, đa thức, ma trận, hàm số liên tục...) miễn là ta có thể cộng hai đồ vật lại và nhân một đồ vật với một con số sao cho tuân thủ đủ 8 quy tắc quen thuộc (giao hoán, kết hợp, có phần tử không $\\theta$, phần tử đối...) thì đều được gọi là một không gian tuyến tính, và mỗi phần tử trong đó đều gọi là một véc tơ!",
+          "core_formulas": [
+            {
+              "label": "Phép toán tuyến tính chuẩn trong $\\mathbb{R}^n$",
+              "latex": "$$x + y = (x_1+y_1, \\dots, x_n+y_n), \\quad kx = (kx_1, \\dots, kx_n)$$",
+              "note": "Phần tử không là $\\theta = (0, 0, \\dots, 0)$, phần tử đối là $-x = (-x_1, \\dots, -x_n)$."
+            },
+            {
+              "label": "Định nghĩa 3.3 – Không gian tuyến tính (8 tiên đề)",
+              "latex": "$$4 \\text{ tiên đề cộng } (x+y=y+x,\\; \\text{kết hợp},\\; \\exists\\theta,\\; \\exists(-x)) + 4 \\text{ tiên đề nhân } (1x=x,\\; \\text{phân phối},\\; \\text{kết hợp})$$",
+              "note": "Nếu trường hệ số $\\mathbb{K} = \\mathbb{R}$ gọi là không gian thực; $\\mathbb{K} = \\mathbb{C}$ gọi là không gian phức."
+            },
+            {
+              "label": "Các tính chất hệ quả cơ bản (Mệnh đề 3.1 & 3.2)",
+              "latex": "$$0 \\cdot x = \\theta, \\quad (-1) \\cdot x = -x, \\quad k \\cdot \\theta = \\theta$$",
+              "note": "Véc tơ không $\\theta$ và véc tơ đối $-x$ của mỗi phần tử là duy nhất."
+            },
+            {
+              "label": "Các không gian tuyến tính kinh điển hay thi",
+              "latex": "$$\\mathbb{R}^n, \\quad \\mathscr{P}[t;\\mathbb{R}] \\text{ (đa thức)}, \\quad \\mathscr{M}_{m \\times n}(\\mathbb{R}) \\text{ (ma trận)}, \\quad C(a,b) \\text{ (hàm liên tục)}$$",
+              "note": "Với phép cộng và nhân số thông thường, tất cả các tập này đều là không gian tuyến tính thực."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Kiểm tra tính đóng kín của hai phép toán trước",
+              "detail": "Xem $x+y$ và $kx$ có vẫn nằm trong tập $U$ hay không. Nếu không đóng kín thì loại ngay."
+            },
+            {
+              "step": 2,
+              "action": "Soi các tiên đề hay bị vi phạm khi phép toán định nghĩa 'lạ'",
+              "detail": "Đề trắc nghiệm hay cho phép cộng/nhân chế lại: hãy kiểm tra nhanh tiên đề $1\\cdot x = x$, tiên đề tồn tại $\\theta$, và luật phân phối $(k+\\ell)x = kx + \\ell x$."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Nhầm lẫn giữa số $0 \\in \\mathbb{K}$ và véc tơ không $\\theta \\in U$ (ví dụ trong $\\mathscr{M}_2(\\mathbb{R})$, $\\theta$ là ma trận $2 \\times 2$ toàn số $0$, không phải con số $0$).",
+            "Tưởng rằng mọi tập hợp có chứa số $0$ đều là không gian tuyến tính, quên kiểm tra phép nhân với số âm hoặc số thực bất kỳ (ví dụ tập các bộ số nguyên $\\mathbb{Z}^n$ không phải không gian tuyến tính trên $\\mathbb{R}$ vì nhân với $k = 0.5$ sẽ văng ra ngoài $\\mathbb{Z}^n$)."
+          ],
+          "worked_example": {
+            "problem": "Trong $\\mathbb{R}^4$, cho $x = (1, 2, -2, 1)$ và $y = (2, -1, 1, 3)$. Tính véc tơ $z = 2x + 5y$.",
+            "solution_steps": [
+              "Bước 1: Nhân vô hướng từng thành phần: $2x = (2, 4, -4, 2)$ và $5y = (10, -5, 5, 15)$.",
+              "Bước 2: Cộng tương ứng từng tọa độ: $z = (2+10,\\; 4-5,\\; -4+5,\\; 2+15) = (12, -1, 1, 17)$."
+            ],
+            "final_answer": "$z = (12, -1, 1, 17)$"
+          }
+        },
+        {
+          "id": "la-c3-t2",
+          "title": "Không gian con và bao tuyến tính",
+          "intuition": "Không gian con giống như một 'câu lạc bộ khép kín' nằm bên trong không gian lớn $U$: chỉ cần bạn không rỗng (cách dễ nhất là kiểm tra xem 'trụ sở chính' $\\theta$ có nằm trong đó không), và bất cứ khi nào bạn lấy hai thành viên cộng lại hoặc phóng đại một thành viên lên $k$ lần mà kết quả vẫn không bị văng ra ngoài câu lạc bộ, thì nó chính là một không gian con (không cần kiểm tra lại đủ 8 tiên đề!).",
+          "core_formulas": [
+            {
+              "label": "Tiêu chuẩn không gian con (Mệnh đề 3.3 & 3.4)",
+              "latex": "$$M \\le U \\iff \\begin{cases} M \\neq \\emptyset \\text{ (thường kiểm tra } \\theta \\in M) \\\\ kx + \\ell y \\in M, \\quad \\forall x, y \\in M,\\; \\forall k, \\ell \\in \\mathbb{K} \\end{cases}$$",
+              "note": "Tương đương với kiểm tra riêng $x+y \\in M$ (đóng kín phép cộng) và $kx \\in M$ (đóng kín phép nhân vô hướng)."
+            },
+            {
+              "label": "Bao tuyến tính của hệ véc tơ",
+              "latex": "$$L(a_1, a_2, \\dots, a_m) = \\{k_1 a_1 + k_2 a_2 + \\dots + k_m a_m \\mid k_1, \\dots, k_m \\in \\mathbb{K}\\}$$",
+              "note": "Bao tuyến tính là không gian con nhỏ nhất chứa hệ $\\{a_1, \\dots, a_m\\}$. Giao của hai không gian con luôn là một không gian con."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Kiểm tra nhanh véc tơ không $\\theta \\in M$",
+              "detail": "Thay $x = (0, \\dots, 0)$ vào điều kiện của tập $M$. Nếu $\\theta \\notin M$ thì KẾT LUẬN NGAY $M$ không phải không gian con (dừng luôn!)."
+            },
+            {
+              "step": 2,
+              "action": "Soi nhanh dấu hiệu 'phá tuyến tính'",
+              "detail": "Nếu điều kiện có dấu bất đẳng thức ($\\ge 0, > 0$), hằng số tự do khác $0$ (như $x_1 + x_2 = 1$), hoặc bậc hai/tích hai ẩn ($x_1^2, x_1 x_2, |x_1|$) thì thường KHÔNG phải không gian con — chỉ cần chọn 1 phản ví dụ cụ thể (ví dụ nhân với $k = -1$ hoặc $k = 2$) để bác bỏ."
+            },
+            {
+              "step": 3,
+              "action": "Chứng minh đóng kín nếu điều kiện là hệ phương trình tuyến tính thuần nhất",
+              "detail": "Lấy $x, y \\in M$ và $k, \\ell \\in \\mathbb{R}$, thay tọa độ của $kx + \\ell y$ vào phương trình điều kiện để chỉ ra nó vẫn bằng $0$."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Thấy $\\theta \\in M$ là vội kết luận $M$ là không gian con — SAI! Ví dụ tập $N = \\{(x_1, x_2, x_3) \\mid 4x_1 + x_2 - x_3 \\ge 0\\}$ có chứa $(0,0,0)$ nhưng nhân với $k = -2$ sẽ bị đổi chiều thành $< 0$, văng ra ngoài $N$.",
+            "Tưởng rằng HỢP của hai không gian con cũng là không gian con — SAI! Chỉ có GIAO của hai không gian con mới chắc chắn là không gian con (ví dụ hợp của trục $Ox$ và trục $Oy$ trong $\\mathbb{R}^2$ chứa $(1,0)$ và $(0,1)$ nhưng không chứa tổng $(1,1)$)."
+          ],
+          "worked_example": {
+            "problem": "Chứng minh $M = \\{(x_1, x_2, x_3) \\in \\mathbb{R}^3 \\mid 3x_1 - x_2 + 2x_3 = 0\\}$ là không gian con của $\\mathbb{R}^3$.",
+            "solution_steps": [
+              "Bước 1: Kiểm tra khác rỗng: với $\\theta = (0, 0, 0)$, ta có $3\\cdot 0 - 0 + 2\\cdot 0 = 0$, nên $\\theta \\in M \\Rightarrow M \\neq \\emptyset$.",
+              "Bước 2: Lấy tùy ý $x = (x_1, x_2, x_3) \\in M$, $y = (y_1, y_2, y_3) \\in M$ và $k, \\ell \\in \\mathbb{R}$. Ta có $3x_1 - x_2 + 2x_3 = 0$ và $3y_1 - y_2 + 2y_3 = 0$.",
+              "Bước 3: Xét $kx + \\ell y = (kx_1 + \\ell y_1,\\; kx_2 + \\ell y_2,\\; kx_3 + \\ell y_3)$. Thay vào điều kiện của $M$: $3(kx_1 + \\ell y_1) - (kx_2 + \\ell y_2) + 2(kx_3 + \\ell y_3) = k(3x_1 - x_2 + 2x_3) + \\ell(3y_1 - y_2 + 2y_3) = k\\cdot 0 + \\ell\\cdot 0 = 0$.",
+              "Bước 4: Suy ra $kx + \\ell y \\in M$. Theo Mệnh đề 3.4, $M$ là không gian con của $\\mathbb{R}^3$."
+            ],
+            "final_answer": "$M$ là không gian con của $\\mathbb{R}^3$."
+          }
+        },
+        {
+          "id": "la-c3-t3",
+          "title": "Tổ hợp tuyến tính và hệ sinh",
+          "intuition": "Tổ hợp tuyến tính giống như 'pha chế trà sữa theo công thức': bạn có sẵn vài nguyên liệu gốc $a_1, a_2, \\dots, a_m$, bạn lấy $k_1$ phần $a_1$ trộn với $k_2$ phần $a_2$... để tạo ra món $x$. Nếu từ bộ nguyên liệu $(a)$ đó bạn có thể pha chế được MỌI món $x$ bất kỳ trong cả không gian $U$, thì bộ nguyên liệu $(a)$ được gọi là một hệ sinh của $U$.",
+          "core_formulas": [
+            {
+              "label": "Biểu diễn tuyến tính của $x$ qua hệ $(a)$ (Định nghĩa 3.6)",
+              "latex": "$$x = k_1 a_1 + k_2 a_2 + \\dots + k_m a_m \\quad (k_1, \\dots, k_m \\in \\mathbb{K})$$",
+              "note": "Mọi véc tơ $a_i$ trong hệ và véc tơ không $\\theta$ luôn là tổ hợp tuyến tính của hệ $(a)$."
+            },
+            {
+              "label": "Định nghĩa 3.7 – Hệ sinh của không gian $U$",
+              "latex": "$$(a) \\text{ là hệ sinh của } U \\iff \\forall x \\in U,\\; \\exists k_1, \\dots, k_m \\in \\mathbb{K} : x = \\sum_{i=1}^{m} k_i a_i$$",
+              "note": "Trong $\\mathbb{R}^n$, hệ chính tắc $(e) = \\{e_1, \\dots, e_n\\}$ luôn là một hệ sinh."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Thiết lập phương trình véc tơ $k_1 a_1 + \\dots + k_m a_m = x$",
+              "detail": "Đặt ẩn là các hệ số $k_1, k_2, \\dots, k_m$. Với bài chứng minh hệ sinh, lấy véc tơ tổng quát $b = (b_1, \\dots, b_n)$ ở vế phải."
+            },
+            {
+              "step": 2,
+              "action": "Chuyển thành hệ phương trình tuyến tính theo ẩn $k_i$",
+              "detail": "Cân bằng từng tọa độ tương ứng (hoặc viết các véc tơ $a_i$ thành các CỘT của ma trận hệ số $A$, cột tự do là $x$)."
+            },
+            {
+              "step": 3,
+              "action": "Giải hoặc biện luận hệ phương trình",
+              "detail": "Hệ có nghiệm $\\iff$ $x$ là tổ hợp tuyến tính của $(a)$. Hệ luôn có nghiệm với mọi $b \\in \\mathbb{R}^n$ (ví dụ ma trận vuông có $\\det A \\neq 0$, hoặc $\\operatorname{rank}(A) = n$) $\\iff$ $(a)$ là hệ sinh."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Xếp nhầm tọa độ của $a_1, a_2, \\dots, a_m$ theo HÀNG thay vì theo CỘT khi lập hệ phương trình tìm $k_1, \\dots, k_m$.",
+            "Nghĩ rằng biểu diễn tuyến tính phải luôn là duy nhất — sai! Chỉ khi hệ $(a)$ độc lập tuyến tính thì biểu diễn mới duy nhất; nếu hệ phụ thuộc tuyến tính thì có thể có vô số cách biểu diễn."
+          ],
+          "worked_example": {
+            "problem": "Trong $\\mathbb{R}^4$, hãy biểu diễn véc tơ $x = (6, 6, 4, 7)$ thành tổ hợp tuyến tính của hệ $a_1 = (1, 1, 1, 1)$, $a_2 = (1, -1, 1, 2)$, $a_3 = (2, 3, 1, 2)$.",
+            "solution_steps": [
+              "Bước 1: Xét phương trình $k_1 a_1 + k_2 a_2 + k_3 a_3 = x$, ta thu được hệ phương trình theo từng tọa độ: $\\begin{cases} k_1 + k_2 + 2k_3 = 6 \\\\ k_1 - k_2 + 3k_3 = 6 \\\\ k_1 + k_2 + k_3 = 4 \\\\ k_1 + 2k_2 + 2k_3 = 7 \\end{cases}$.",
+              "Bước 2: Lấy phương trình (1) trừ phương trình (3): $k_3 = 2$.",
+              "Bước 3: Lấy phương trình (4) trừ phương trình (1): $k_2 = 1$.",
+              "Bước 4: Thay $k_2 = 1, k_3 = 2$ vào phương trình (3): $k_1 = 4 - 1 - 2 = 1$. Kiểm tra phương trình (2): $1 - 1 + 3\\cdot 2 = 6$ (đúng!)."
+            ],
+            "final_answer": "$x = a_1 + a_2 + 2a_3$"
+          }
+        },
+        {
+          "id": "la-c3-t4",
+          "title": "Hệ độc lập tuyến tính và hệ phụ thuộc tuyến tính",
+          "intuition": "Hãy tưởng tượng một nhóm làm bài tập lớn: nhóm 'độc lập tuyến tính' (ĐLTT) là nhóm cực chất, không có ai thừa thãi — không ai có thể bị thay thế bằng công sức cộng gộp của những người còn lại. Ngược lại, nhóm 'phụ thuộc tuyến tính' (PTTT) là nhóm có ít nhất một 'kẻ ăn bám' (là tổ hợp tuyến tính của các véc tơ khác, hoặc có hẳn véc tơ không $\\theta$ chẳng đóng góp gì).",
+          "core_formulas": [
+            {
+              "label": "Định nghĩa 3.8 – Hệ độc lập tuyến tính",
+              "latex": "$$k_1 a_1 + k_2 a_2 + \\dots + k_m a_m = \\theta \\iff k_1 = k_2 = \\dots = k_m = 0$$",
+              "note": "Phụ thuộc tuyến tính (PTTT) khi tồn tại bộ $(k_1, \\dots, k_m)$ KHÔNG đồng thời bằng $0$ sao cho tổng bằng $\\theta$."
+            },
+            {
+              "label": "Định lý 3.1 – Bản chất của hệ phụ thuộc tuyến tính",
+              "latex": "$$(a) \\text{ PTTT} \\iff \\text{có ít nhất một véc tơ trong } (a) \\text{ là tổ hợp tuyến tính của các véc tơ còn lại}$$",
+              "note": "Hệ chỉ có 1 véc tơ $\\{x\\}$ ĐLTT $\\iff x \\neq \\theta$. Hệ 2 véc tơ $\\{x, y\\}$ PTTT $\\iff x, y$ tỉ lệ nhau."
+            },
+            {
+              "label": "Quy tắc thêm–bớt (Mệnh đề 3.7 & 3.8)",
+              "latex": "$$\\text{Bớt phần tử từ hệ ĐLTT} \\Rightarrow \\text{vẫn ĐLTT} \\quad | \\quad \\text{Thêm phần tử vào hệ PTTT} \\Rightarrow \\text{vẫn PTTT}$$",
+              "note": "Hệ nào chứa véc tơ không $\\theta$ hoặc chứa 2 véc tơ tỉ lệ nhau thì PTTT ngay lập tức."
+            },
+            {
+              "label": "Tính duy nhất của biểu diễn (Mệnh đề 3.5 & 3.6)",
+              "latex": "$$(a) \\text{ ĐLTT} \\Rightarrow \\text{biểu diễn (nếu có) là duy nhất} \\quad | \\quad (a) \\text{ PTTT} \\Rightarrow \\text{có vô số biểu diễn}$$",
+              "note": "Áp dụng cho không gian thực hoặc phức."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Quét nhanh các dấu hiệu PTTT tức thì",
+              "detail": "Kiểm tra xem hệ có chứa $\\theta$ không, có 2 véc tơ tỉ lệ không, hoặc số véc tơ có lớn hơn số chiều $n$ (trong $\\mathbb{R}^n$) không. Nếu có bất kỳ dấu hiệu nào $\\Rightarrow$ chốt luôn PTTT!"
+            },
+            {
+              "step": 2,
+              "action": "Lập ma trận tọa độ $A$ (xếp các véc tơ thành CỘT)",
+              "detail": "Xét hệ thuần nhất $Ak = \\theta$."
+            },
+            {
+              "step": 3,
+              "action": "Dùng định thức (nếu $A$ vuông) hoặc hạng (tổng quát)",
+              "detail": "Nếu $A$ vuông: $\\det A \\neq 0 \\iff$ ĐLTT, $\\det A = 0 \\iff$ PTTT. Tổng quát: $\\operatorname{rank}(A) = m$ (số véc tơ) $\\iff$ ĐLTT; $\\operatorname{rank}(A) < m \\iff$ PTTT."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Ngộ nhận: 'Hệ $\\{a_1, a_2, a_3\\}$ không có cặp nào tỉ lệ nhau thì suy ra ĐLTT' — SAI! Ba véc tơ đôi một không tỉ lệ nhưng vẫn có thể có $a_3 = a_1 + a_2$ (vẫn PTTT!).",
+            "Hiểu ngược chiều quy tắc thêm–bớt: thêm véc tơ vào hệ ĐLTT KHÔNG chắc vẫn ĐLTT, và bớt véc tơ từ hệ PTTT KHÔNG chắc vẫn PTTT.",
+            "Nhầm lẫn trong $\\mathbb{R}^3$: thấy 3 véc tơ có 1 véc tơ chứa vài số $0$ (nhưng khác $\\theta$) lại tưởng nó PTTT."
+          ],
+          "worked_example": {
+            "problem": "Trong $\\mathbb{R}^3$, xét xem hệ $(a) = \\{a_1 = (1, 1, 2),\\; a_2 = (1, 2, 1),\\; a_3 = (2, 1, 1)\\}$ là độc lập tuyến tính hay phụ thuộc tuyến tính?",
+            "solution_steps": [
+              "Bước 1: Xét đẳng thức $k_1 a_1 + k_2 a_2 + k_3 a_3 = \\theta$, ta được hệ thuần nhất với ma trận hệ số (xếp $a_1, a_2, a_3$ theo cột): $A = \\begin{pmatrix} 1 & 1 & 2 \\\\ 1 & 2 & 1 \\\\ 2 & 1 & 1 \\end{pmatrix}$.",
+              "Bước 2: Tính định thức $\\det A = (2 + 2 + 2) - (8 + 1 + 1) = 6 - 10 = -4 \\neq 0$.",
+              "Bước 3: Vì $\\det A \\neq 0$, hệ thuần nhất chỉ có duy nhất nghiệm tầm thường $k_1 = k_2 = k_3 = 0$."
+            ],
+            "final_answer": "Hệ $(a)$ độc lập tuyến tính trong $\\mathbb{R}^3$."
+          }
+        },
+        {
+          "id": "la-c3-t5",
+          "title": "Cơ sở và số chiều của không gian tuyến tính",
+          "intuition": "Cơ sở của một không gian giống như 'bộ khung xương vừa khít nhất': nó vừa đủ mạnh để sinh ra mọi véc tơ trong không gian (hệ sinh), lại vừa tinh gọn tuyệt đối không dư thừa một ai (độc lập tuyến tính). Điều kỳ diệu là dù bạn chọn bộ khung nào đi nữa, số lượng véc tơ trong mọi cơ sở của cùng một không gian $U$ luôn bằng nhau y hệt — con số bất biến đó chính là số chiều $\\dim U$.",
+          "core_formulas": [
+            {
+              "label": "Định nghĩa 3.9 & 3.10 – Cơ sở và số chiều",
+              "latex": "$$(a) \\text{ là cơ sở của } U \\iff (a) \\text{ vừa ĐLTT vừa là hệ sinh của } U; \\quad \\dim U = |(a)|$$",
+              "note": "Các số chiều hay dùng: $\\dim(\\mathbb{R}^n) = n$, $\\dim(\\mathscr{M}_{m\\times n}(\\mathbb{R})) = mn$, $\\dim(\\mathscr{P}_n[t;\\mathbb{R}]) = n+1$."
+            },
+            {
+              "label": "Quy tắc vàng trong không gian $n$ chiều (Định lý 3.3, 3.4, 3.6)",
+              "latex": "$$\\text{Mọi hệ ĐLTT có } \\le n \\text{ véc tơ} \\quad | \\quad \\text{Hệ có } \\ge n+1 \\text{ véc tơ chắc chắn PTTT}$$",
+              "note": "Trong không gian $n$ chiều, ĐÚNG $n$ véc tơ chỉ cần chứng minh 1 trong 2 điều kiện (ĐLTT hoặc hệ sinh) là tự động thành cơ sở!"
+            },
+            {
+              "label": "Bổ sung thành cơ sở và số chiều không gian con (Định lý 3.5, Mệnh đề 3.9–3.10)",
+              "latex": "$$M \\le U \\implies \\dim M \\le \\dim U; \\quad (\\dim M = \\dim U \\iff M = U)$$",
+              "note": "Một hệ ĐLTT gồm $m < n$ véc tơ luôn bổ sung thêm được $n-m$ véc tơ từ một cơ sở khác để thành cơ sở mới."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Kiểm tra số lượng véc tơ so với $\\dim U$",
+              "detail": "Nếu đề hỏi hệ $(a)$ có phải cơ sở của $\\mathbb{R}^n$ không, đếm ngay số véc tơ: khác $n$ thì loại ngay khỏi cần tính!"
+            },
+            {
+              "step": 2,
+              "action": "Với đúng $n$ véc tơ trong $\\mathbb{R}^n$, chỉ cần tính $\\det A$",
+              "detail": "Xếp $n$ véc tơ thành ma trận vuông $A$ cấp $n$. Nếu $\\det A \\neq 0$ thì hệ ĐLTT, mà có đủ $n = \\dim \\mathbb{R}^n$ véc tơ nên kết luận ngay là cơ sở."
+            },
+            {
+              "step": 3,
+              "action": "Tìm cơ sở và số chiều của không gian con nghiệm $Ax = \\theta$",
+              "detail": "Giải hệ thuần nhất bằng khử Gauss và rút ra hệ nghiệm cơ bản $\\{u_1, \\dots, u_{n-r}\\}$. Chính hệ nghiệm cơ bản đó là một cơ sở, và số chiều là $n - r$."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Chứng minh hệ $n$ véc tơ là cơ sở của $\\mathbb{R}^n$ mà làm dài dòng cả hai bước ĐLTT và hệ sinh — hoàn toàn thừa, chỉ cần $\\det A \\neq 0$ kết hợp $\\dim(\\mathbb{R}^n) = n$ là đủ theo Định lý 3.6!",
+            "Nhầm số chiều của không gian đa thức bậc $\\le n$ là $n$ thay vì $n + 1$ (quên mất đa thức hằng $1$, tức $t^0$).",
+            "Nhầm cơ sở chính tắc là cơ sở DUY NHẤT — một không gian (khác $\\{\\theta\\}$) có vô số cơ sở khác nhau."
+          ],
+          "worked_example": {
+            "problem": "Chứng minh hệ $(a) = \\{a_1 = (3, 5, 1),\\; a_2 = (1, -2, 4),\\; a_3 = (1, 4, 3)\\}$ là một cơ sở của $\\mathbb{R}^3$.",
+            "solution_steps": [
+              "Bước 1: Hệ $(a)$ có $3$ véc tơ, đúng bằng $\\dim(\\mathbb{R}^3) = 3$.",
+              "Bước 2: Lập ma trận $A = [a_1, a_2, a_3] = \\begin{pmatrix} 3 & 1 & 1 \\\\ 5 & -2 & 4 \\\\ 1 & 4 & 3 \\end{pmatrix}$.",
+              "Bước 3: Tính định thức $\\det A = (3(-2)3 + 1\\cdot 4\\cdot 1 + 1\\cdot 5\\cdot 4) - (1(-2)1 + 1\\cdot 5\\cdot 3 + 3\\cdot 4\\cdot 4) = (-18 + 4 + 20) - (-2 + 15 + 48) = 6 - 61 = -55 \\neq 0$.",
+              "Bước 4: Vì $\\det A \\neq 0$ nên $(a)$ là hệ độc lập tuyến tính gồm $3$ véc tơ trong không gian $3$ chiều $\\mathbb{R}^3$, suy ra $(a)$ là một cơ sở của $\\mathbb{R}^3$."
+            ],
+            "final_answer": "Hệ $(a)$ là một cơ sở của $\\mathbb{R}^3$ (vì $\\det A = -55 \\neq 0$)."
+          }
+        },
+        {
+          "id": "la-c3-t6",
+          "title": "Tọa độ của véc tơ và ứng dụng ma trận của hệ véc tơ",
+          "intuition": "Khi đã chọn một cơ sở $(a) = \\{a_1, \\dots, a_n\\}$, mọi véc tơ $x$ trong không gian đều có duy nhất một 'địa chỉ nhà' là bộ hệ số $(x_1, \\dots, x_n)$ sao cho $x = x_1 a_1 + \\dots + x_n a_n$. Bộ số đó chính là tọa độ $[x]_a$. Điểm cực hay là tọa độ bảo toàn phép cộng và nhân số, nên ta có thể biến bài toán xét ĐLTT/PTTT trên các không gian trừu tượng (đa thức, ma trận) về bài toán tính hạng ma trận số cực đơn giản!",
+          "core_formulas": [
+            {
+              "label": "Định nghĩa 3.11 – Tọa độ của $x$ trên cơ sở $(a)$",
+              "latex": "$$x = x_1 a_1 + x_2 a_2 + \\dots + x_n a_n \\iff [x]_a = (x_1, x_2, \\dots, x_n)$$",
+              "note": "Trên cơ sở chính tắc $(e)$ của $\\mathbb{R}^n$, tọa độ trùng luôn với chính véc tơ: $[x]_e = x$. Khi viết dạng cột ký hiệu là $x_a$."
+            },
+            {
+              "label": "Tính chất tuyến tính của tọa độ (Mệnh đề 3.11)",
+              "latex": "$$[x + y]_a = [x]_a + [y]_a, \\quad [kx]_a = k[x]_a$$",
+              "note": "Nhờ tính chất này ta có thể tính tọa độ tổ hợp tuyến tính rất nhanh."
+            },
+            {
+              "label": "Ma trận của hệ véc tơ $(b)$ trên cơ sở $(a)$ và Mệnh đề 3.12",
+              "latex": "$$B = [(b_1)_a, (b_2)_a, \\dots, (b_p)_a] \\implies \\begin{cases} \\operatorname{rank}(B) = p \\iff (b) \\text{ ĐLTT} \\\\ \\operatorname{rank}(B) < p \\iff (b) \\text{ PTTT} \\end{cases}$$",
+              "note": "Cột thứ $j$ của $B$ là tọa độ cột của véc tơ $b_j$ trên cơ sở $(a)$."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Tìm tọa độ $[x]_a$ bằng cách giải hệ Cramer",
+              "detail": "Viết $k_1 a_1 + \\dots + k_n a_n = x$, chuyển thành hệ phương trình $n$ ẩn $k_1, \\dots, k_n$ (ma trận hệ số gồm các cột là $a_1, \\dots, a_n$) rồi giải tìm $(k_1, \\dots, k_n)$."
+            },
+            {
+              "step": 2,
+              "action": "Ứng dụng kiểm tra ĐLTT/PTTT cho hệ $p$ véc tơ",
+              "detail": "Xếp tọa độ cột của từng véc tơ trong hệ thành ma trận $B$ cỡ $n \\times p$, khử Gauss tìm $\\operatorname{rank}(B)$ và so sánh với $p$."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Đảo thứ tự các véc tơ trong cơ sở $(a)$: cơ sở là một hệ CÓ THỨ TỰ! Nếu đổi chỗ $a_1$ và $a_2$ thì tọa độ $x_1$ và $x_2$ cũng phải đổi chỗ theo.",
+            "Xếp tọa độ các véc tơ theo HÀNG thay vì theo CỘT khi lập ma trận $B$ của hệ véc tơ (dù không làm sai $\\operatorname{rank}(B)$ nhưng sẽ làm sai hoàn toàn nếu dùng $B$ để giải hệ tìm tọa độ hoặc chuyển cơ sở!)."
+          ],
+          "worked_example": {
+            "problem": "Trong $\\mathbb{R}^3$ cho cơ sở $(a) = \\{a_1 = (1, 2, 1),\\; a_2 = (2, -1, 2),\\; a_3 = (1, 2, 3)\\}$ và véc tơ $x = (4, 3, 6)$. Tìm tọa độ $[x]_a$.",
+            "solution_steps": [
+              "Bước 1: Đặt $[x]_a = (k_1, k_2, k_3)$, ta có $k_1 a_1 + k_2 a_2 + k_3 a_3 = x$.",
+              "Bước 2: Chuyển thành hệ phương trình: $\\begin{cases} k_1 + 2k_2 + k_3 = 4 \\\\ 2k_1 - k_2 + 2k_3 = 3 \\\\ k_1 + 2k_2 + 3k_3 = 6 \\end{cases}$.",
+              "Bước 3: Lấy phương trình (3) trừ phương trình (1): $2k_3 = 2 \\Rightarrow k_3 = 1$.",
+              "Bước 4: Thay $k_3 = 1$ vào hai phương trình đầu: $\\begin{cases} k_1 + 2k_2 = 3 \\\\ 2k_1 - k_2 = 1 \\end{cases} \\Rightarrow k_1 = 1, k_2 = 1$."
+            ],
+            "final_answer": "$[x]_a = (1, 1, 1)$"
+          }
+        },
+        {
+          "id": "la-c3-t7",
+          "title": "Phép chuyển cơ sở và công thức biến đổi tọa độ",
+          "intuition": "Đổi cơ sở giống như đổi đơn vị tiền tệ từ VND sang USD: giá trị thật của món hàng (véc tơ $x$) không đổi, chỉ có con số hiển thị (tọa độ) thay đổi. Ma trận chuyển cơ sở $T_{ab}$ chính là 'bảng tỷ giá' từ cơ sở cũ $(a)$ sang cơ sở mới $(b)$, được lập bằng cách lấy tọa độ của từng véc tơ cơ sở mới $b_j$ biểu diễn qua cơ sở cũ $(a)$ rồi xếp thành từng CỘT. Lưu ý vui dễ nhớ: công thức tọa độ bị 'ngược chiều' với chữ cái: $x_a = T_{ab} x_b$.",
+          "core_formulas": [
+            {
+              "label": "Ma trận chuyển cơ sở $T_{ab}$ từ $(a)$ sang $(b)$",
+              "latex": "$$T_{ab} = [(b_1)_a, (b_2)_a, \\dots, (b_n)_a], \\quad (b) = (a) T_{ab}$$",
+              "note": "$T_{ab}$ luôn là ma trận vuông cấp $n$ khả nghịch ($\\det T_{ab} \\neq 0$)."
+            },
+            {
+              "label": "Quan hệ giữa 2 và 3 ma trận chuyển cơ sở",
+              "latex": "$$T_{ba} = (T_{ab})^{-1}, \\quad T_{ac} = T_{ab} T_{bc} = (T_{ba})^{-1} T_{bc}$$",
+              "note": "Trong $\\mathbb{R}^n$, muốn tìm $T_{ab}$ từ hai cơ sở tường minh $(a), (b)$, luôn bắc cầu qua cơ sở chính tắc $(e)$: $T_{ab} = T_{ea}^{-1} T_{eb}$."
+            },
+            {
+              "label": "Định nghĩa 3.12 – Công thức biến đổi tọa độ",
+              "latex": "$$x_a = T_{ab} x_b \\iff x_b = (T_{ab})^{-1} x_a$$",
+              "note": "$x_a, x_b$ là tọa độ CỘT. Mẹo nhớ: hai chữ $b$ đứng sát nhau ở $T_{ab} x_b$ sẽ 'triệt tiêu' nhau để còn lại chữ $a$ ở vế trái!"
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Lập ma trận chuyển cơ sở $T_{ab}$",
+              "detail": "Nếu đề cho trực tiếp $b_j$ theo $a_i$: xếp thẳng các hệ số của mỗi $b_j$ thành cột $j$ của $T_{ab}$. Nếu đề cho tọa độ của $a_i, b_j$ trong $\\mathbb{R}^n$: lập $T_{ea} = [a_1,\\dots,a_n]$ và $T_{eb} = [b_1,\\dots,b_n]$ theo cột, rồi tính $T_{ab} = T_{ea}^{-1} T_{eb}$."
+            },
+            {
+              "step": 2,
+              "action": "Áp dụng công thức biến đổi tọa độ đúng chiều",
+              "detail": "Biết $x_b$ tìm $x_a$: nhân trực tiếp $x_a = T_{ab} x_b$. Biết $x_a$ tìm $x_b$: tính $x_b = T_{ab}^{-1} x_a$ (hoặc giải hệ Cramer $T_{ab} x_b = x_a$)."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Lập ngược ma trận $T_{ab}$ thành $T_{ba}$ (lấy $a_i$ theo $b_j$ thay vì $b_j$ theo $a_i$) hoặc xếp nhầm theo HÀNG thay vì theo CỘT.",
+            "Nhớ nhầm công thức tọa độ thành $x_b = T_{ab} x_a$ — sai chiều! Luôn dùng mẹo nối chữ: $x_a = T_{a\\mathbf{b}} x_{\\mathbf{b}}$ (hai chữ $b$ chạm nhau).",
+            "Khi tính $T_{ab} = T_{ea}^{-1} T_{eb}$ lại viết nhầm thành $T_{eb} T_{ea}^{-1}$ (sai thứ tự nhân ma trận)."
+          ],
+          "worked_example": {
+            "problem": "Trong không gian 3 chiều $U$, biết ma trận chuyển cơ sở từ $(a)$ sang $(b)$ là $T_{ab} = \\begin{pmatrix} 2 & 1 & -1 \\\\ 4 & 3 & 2 \\\\ 1 & 3 & -2 \\end{pmatrix}$ và $x = 3a_1 + 12a_2 + 5a_3$. Tìm tọa độ $[x]_b$.",
+            "solution_steps": [
+              "Bước 1: Từ $x = 3a_1 + 12a_2 + 5a_3$, suy ra tọa độ cột $x_a = (3, 12, 5)^T$.",
+              "Bước 2: Áp dụng công thức $x_a = T_{ab} x_b$, ta cần tìm $x_b = (x'_1, x'_2, x'_3)^T$ thỏa mãn $\\begin{cases} 2x'_1 + x'_2 - x'_3 = 3 \\\\ 4x'_1 + 3x'_2 + 2x'_3 = 12 \\\\ x'_1 + 3x'_2 - 2x'_3 = 5 \\end{cases}$.",
+              "Bước 3: Cách 1 giải hệ Cramer (hoặc cách 2 tính $T_{ab}^{-1} = \\frac{1}{-23}\\begin{pmatrix} -12 & -1 & 5 \\\\ 10 & -3 & -8 \\\\ 9 & -5 & 2 \\end{pmatrix}$ rồi nhân với $x_a$): $x_b = \\frac{1}{-23} \\begin{pmatrix} -23 \\\\ -46 \\\\ -23 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 2 \\\\ 1 \\end{pmatrix}$."
+            ],
+            "final_answer": "$[x]_b = (1, 2, 1)$"
+          }
+        }
+      ]
+    },
+    {
+      "chapterNumber": 4,
+      "title": "Chương 4: Ánh xạ tuyến tính",
+      "isEuclid": false,
+      "topics": [
+        {
+          "id": "la-c4-t1",
+          "title": "Khái niệm và tính chất của ánh xạ tuyến tính",
+          "intuition": "Ánh xạ tuyến tính giống như một 'cỗ máy chế biến' nhận đầu vào là véc tơ $x \\in U$ và nhả ra đầu ra $f(x) \\in V$ theo nguyên tắc cực kỳ công bằng: gộp hai đầu vào rồi chế biến thì y hệt chế biến từng cái rồi gộp lại ($f(x+y)=f(x)+f(y)$), còn tăng gấp $k$ lần nguyên liệu thì thành phẩm cũng tăng đúng $k$ lần ($f(kx)=kf(x)$). Nhờ tính thẳng tắp đó mà $f$ luôn biến gốc tọa độ thành gốc tọa độ, và chỉ cần biết $f$ làm gì với các véc tơ cơ sở là ta đoán ra được toàn bộ cỗ máy!",
+          "core_formulas": [
+            {
+              "label": "Định nghĩa 4.2 & Mệnh đề 4.1 – Điều kiện tuyến tính",
+              "latex": "$$f(x+y) = f(x) + f(y) \\text{ và } f(kx) = kf(x) \\iff f(kx + \\ell y) = kf(x) + \\ell f(y)$$",
+              "note": "Đúng với mọi $x, y \\in U$ và mọi $k, \\ell \\in \\mathbb{K}$."
+            },
+            {
+              "label": "Tính chất cốt lõi (Định lý 4.2)",
+              "latex": "$$f(\\theta_U) = \\theta_V, \\quad f(-x) = -f(x), \\quad f\\left(\\sum_{i=1}^m k_i a_i\\right) = \\sum_{i=1}^m k_i f(a_i)$$",
+              "note": "Nếu $f(\\theta_U) \\neq \\theta_V$ thì kết luận ngay $f$ KHÔNG phải ánh xạ tuyến tính."
+            },
+            {
+              "label": "Ánh xạ ma trận và tính duy nhất trên cơ sở (Định lý 4.1 & 4.3)",
+              "latex": "$$f_A : \\mathbb{R}^n \\to \\mathbb{R}^m,\\; x \\mapsto Ax$$",
+              "note": "Cho trước ảnh $f(a_i) = b_i$ trên một cơ sở $(a)$ của $U$ thì tồn tại DUY NHẤT một ánh xạ tuyến tính $f : U \\to V$."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Kiểm tra nhanh $f$ có tuyến tính không",
+              "detail": "Thử ngay $f(\\theta)$ xem có bằng $\\theta$ không (tức là kiểm tra xem có hằng số tự do $\\alpha \\neq 0$ cộng thêm không). Nếu có bậc $\\ge 2$, căn thức, trị tuyệt đối, tích hai biến $x_1 x_2$ thì không tuyến tính — chọn một phản ví dụ cụ thể để bác bỏ."
+            },
+            {
+              "step": 2,
+              "action": "Chứng minh $f$ là ánh xạ tuyến tính",
+              "detail": "Lấy $x, y \\in U$ và $k, \\ell \\in \\mathbb{R}$, khai triển vế trái $f(kx + \\ell y)$ rồi tách gọn thành $kf(x) + \\ell f(y)$."
+            },
+            {
+              "step": 3,
+              "action": "Giải phương trình chứa $f(x)$ bằng tính chất tuyến tính",
+              "detail": "Tách các biểu thức kiểu $f(ax + be_i) = af(x) + bf(e_i)$, rút ra $f(x) = v$ rồi giải hệ phương trình tuyến tính tìm $x$."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Nhầm hàm bậc nhất $f(x) = ax + b$ ($b \\neq 0$) ở phổ thông là ánh xạ tuyến tính — trong Đại số tuyến tính, hễ có hằng số tự do $b \\neq 0$ thì $f(0) = b \\neq 0$, KHÔNG phải ánh xạ tuyến tính!",
+            "Quên kiểm tra cả 2 chiều khi tìm tham số $\\alpha$: chỉ suy ra $\\alpha = 0$ từ $f(\\theta) = \\theta$ mà quên khẳng định với $\\alpha = 0$ thì $f$ thỏa mãn 2 điều kiện tuyến tính."
+          ],
+          "worked_example": {
+            "problem": "Cho ánh xạ tuyến tính $f : \\mathbb{R}^3 \\to \\mathbb{R}^3$ xác định bởi $f(x) = (3x_1 - x_2 + 2x_3,\\; 3x_1 + 4x_2 + x_3,\\; x_1 + x_2 - 2x_3)$. Tìm $x \\in \\mathbb{R}^3$ thỏa mãn $f(x + 3e_1) + f(4x - 2e_2) + f(-2x + 4e_3) = (31, 29, -7)$.",
+            "solution_steps": [
+              "Bước 1: Dùng tính tuyến tính rút gọn vế trái: $f(x) + 3f(e_1) + 4f(x) - 2f(e_2) - 2f(x) + 4f(e_3) = 3f(x) + 3f(e_1) - 2f(e_2) + 4f(e_3)$.",
+              "Bước 2: Tính ảnh cơ sở chính tắc: $f(e_1) = (3, 3, 1)$, $f(e_2) = (-1, 4, 1)$, $f(e_3) = (2, 1, -2)$.",
+              "Bước 3: Suy ra $3f(e_1) - 2f(e_2) + 4f(e_3) = (9+2+8,\\; 9-8+4,\\; 3-2-8) = (19, 5, -7)$.",
+              "Bước 4: Đẳng thức trở thành $3f(x) = (31, 29, -7) - (19, 5, -7) = (12, 24, 0) \\Leftrightarrow f(x) = (4, 8, 0)$.",
+              "Bước 5: Giải hệ $\\begin{cases} 3x_1 - x_2 + 2x_3 = 4 \\\\ 3x_1 + 4x_2 + x_3 = 8 \\\\ x_1 + x_2 - 2x_3 = 0 \\end{cases}$ ta được $x_1 = 1, x_2 = 1, x_3 = 1$."
+            ],
+            "final_answer": "$x = (1, 1, 1)$"
+          }
+        },
+        {
+          "id": "la-c4-t2",
+          "title": "Ma trận của ánh xạ tuyến tính trên cặp cơ sở",
+          "intuition": "Để máy tính có thể tính toán được một ánh xạ tuyến tính $f : U \\to V$, ta phải 'số hóa' nó thành một ma trận $A$. Cách làm cực kỳ nhất quán: lấy từng véc tơ cơ sở nguồn $a_1, \\dots, a_n$ cho chạy qua cỗ máy $f$, xem ảnh $f(a_j)$ có tọa độ bao nhiêu trong cơ sở đích $(b)$, rồi dựng đứng từng bộ tọa độ đó làm các CỘT của ma trận $A$. Nhờ thế, muốn tính ảnh của bất kỳ $x$ nào, ta chỉ cần nhân ma trận $(f(x))_b = A x_a$.",
+          "core_formulas": [
+            {
+              "label": "Định lý 4.5 & Định nghĩa 4.4 – Ma trận của $f : U \\to V$ trên cặp cơ sở $(a), (b)$",
+              "latex": "$$A = \\big[\\, f(a_1)_b,\\; f(a_2)_b,\\; \\dots,\\; f(a_n)_b \\,\\big]_{m \\times n}$$",
+              "note": "Số hàng $m = \\dim V$ (đích), số cột $n = \\dim U$ (nguồn). Rất dễ nhớ: $f : \\mathbb{R}^n \\to \\mathbb{R}^m$ thì ma trận cỡ $m \\times n$ (ngược lại chiều mũi tên!)."
+            },
+            {
+              "label": "Công thức tính tọa độ ảnh qua ma trận",
+              "latex": "$$(f(x))_b = A x_a, \\quad \\forall x \\in U$$",
+              "note": "Trên cặp cơ sở chính tắc của $\\mathbb{R}^n \\to \\mathbb{R}^m$, chỉ cần nhặt thẳng hệ số của từng thành phần $f(x)$ xếp thành từng HÀNG là ra ngay $A$."
+            },
+            {
+              "label": "Tự đồng cấu tuyến tính (phép biến đổi tuyến tính)",
+              "latex": "$$f : U \\to U \\implies A \\text{ là ma trận vuông cấp } n \\text{ trên cùng một cơ sở } (a)$$",
+              "note": "Khi nguồn và đích trùng nhau, ta luôn lấy chung một cơ sở $(a)$ cho cả hai."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Xác định đúng cặp cơ sở nguồn $(a)$ và đích $(b)$",
+              "detail": "Kiểm tra cỡ ma trận kết quả phải là $\\dim V \\times \\dim U$ để không bị viết ngược."
+            },
+            {
+              "step": 2,
+              "action": "Tính ảnh $f(a_1), f(a_2), \\dots, f(a_n)$",
+              "detail": "Thay lần lượt từng véc tơ cơ sở nguồn $a_j$ vào công thức của $f$."
+            },
+            {
+              "step": 3,
+              "action": "Tìm tọa độ cột $f(a_j)_b$ trên cơ sở đích $(b)$",
+              "detail": "Nếu $(b)$ là cơ sở chính tắc thì $f(a_j)_b = f(a_j)$ luôn. Nếu $(b)$ bất kỳ, biểu diễn $f(a_j)$ theo $(b)$ (hoặc tính $T_{eb}^{-1} f(a_j)$)."
+            },
+            {
+              "step": 4,
+              "action": "Xếp các tọa độ cột vào ma trận $A$",
+              "detail": "Đặt $f(a_1)_b$ làm cột 1, $f(a_2)_b$ làm cột 2, ..., $f(a_n)_b$ làm cột $n$."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Nhầm cỡ ma trận: $f : \\mathbb{R}^3 \\to \\mathbb{R}^2$ phải ra ma trận cỡ $2 \\times 3$, nhiều bạn viết nhầm thành $3 \\times 2$ (tức là bị chuyển vị $A^T$).",
+            "Xếp tọa độ $f(a_1)_b, f(a_2)_b, \\dots$ theo HÀNG thay vì theo CỘT.",
+            "Quên biểu diễn $f(a_j)$ sang cơ sở đích $(b)$ mà bê nguyên tọa độ chính tắc của $f(a_j)$ ghép vào ma trận."
+          ],
+          "worked_example": {
+            "problem": "Cho $f : \\mathbb{R}^3 \\to \\mathbb{R}^2$ xác định bởi $f(x) = (3x_1 + 5x_2 - 7x_3,\\; x_1 + 2x_3)$. Tìm ma trận của $f$ theo cơ sở $(a) = \\{a_1=(2,3,-1),\\; a_2=(1,0,2),\\; a_3=(1,1,1)\\}$ của $\\mathbb{R}^3$ và cơ sở $(b) = \\{b_1=(0,2),\\; b_2=(-1,0)\\}$ của $\\mathbb{R}^2$.",
+            "solution_steps": [
+              "Bước 1: Tính ảnh các véc tơ cơ sở nguồn: $f(a_1) = (6+15+7,\\; 2-2) = (28, 0)$; $f(a_2) = (3+0-14,\\; 1+4) = (-11, 5)$; $f(a_3) = (3+5-7,\\; 1+2) = (1, 3)$.",
+              "Bước 2: Biểu diễn qua $(b) = \\{(0,2), (-1,0)\\}$: $f(a_1) = 0\\cdot b_1 - 28\\cdot b_2 \\Rightarrow f(a_1)_b = (0, -28)^T$.",
+              "Bước 3: Tương tự, $f(a_2) = \\frac{5}{2} b_1 + 11 b_2 \\Rightarrow f(a_2)_b = (5/2,\\; 11)^T$; và $f(a_3) = \\frac{3}{2} b_1 - b_2 \\Rightarrow f(a_3)_b = (3/2,\\; -1)^T$.",
+              "Bước 4: Xếp 3 tọa độ cột lại thành ma trận cỡ $2 \\times 3$."
+            ],
+            "final_answer": "$B = \\begin{pmatrix} 0 & \\frac{5}{2} & \\frac{3}{2} \\\\ -28 & 11 & -1 \\end{pmatrix}$"
+          }
+        },
+        {
+          "id": "la-c4-t3",
+          "title": "Ma trận của tự đồng cấu khi chuyển cơ sở và ma trận đồng dạng",
+          "intuition": "Cùng một phép biến đổi tuyến tính $f : U \\to U$, nhưng nhìn dưới hai hệ trục cơ sở khác nhau $(a)$ và $(b)$ sẽ cho ra hai ma trận vuông $A$ và $B$ có các con số trông khác hẳn nhau. Tuy nhiên bản chất của chúng là một, nên $A$ và $B$ gắn kết với nhau bởi công thức 'kẹp bánh mì' $B = T^{-1} A T$. Hai ma trận liên hệ kiểu này gọi là hai ma trận đồng dạng — tuy khác vẻ ngoài nhưng có cùng định thức, cùng hạng, cùng vết và cùng đa thức đặc trưng!",
+          "core_formulas": [
+            {
+              "label": "Định lý 4.6 – Công thức chuyển ma trận của tự đồng cấu",
+              "latex": "$$B = T_{ab}^{-1} A T_{ab}$$",
+              "note": "$A$ là ma trận của $f$ trên cơ sở cũ $(a)$, $B$ là ma trận trên cơ sở mới $(b)$, $T_{ab}$ là ma trận chuyển từ $(a)$ sang $(b)$."
+            },
+            {
+              "label": "Định nghĩa 4.5 – Ma trận đồng dạng",
+              "latex": "$$B \\sim A \\iff \\exists T \\text{ khả nghịch sao cho } B = T^{-1} A T$$",
+              "note": "Quan hệ đồng dạng có tính phản xạ ($A \\sim A$), đối xứng ($B \\sim A \\Rightarrow A \\sim B$) và bắc cầu ($A \\sim B, B \\sim C \\Rightarrow A \\sim C$)."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Xác định ma trận $A$ ở cơ sở cũ $(a)$",
+              "detail": "Nếu đề cho công thức $f(x)$ trong $\\mathbb{R}^n$, lập nhanh ma trận $A$ trên cơ sở chính tắc $(e)$."
+            },
+            {
+              "step": 2,
+              "action": "Lập ma trận chuyển cơ sở $T = T_{ab}$ (từ cũ sang mới)",
+              "detail": "Xếp tọa độ cột của các véc tơ cơ sở mới $(b)$ trên cơ sở cũ $(a)$ thành các cột của $T$."
+            },
+            {
+              "step": 3,
+              "action": "Tính $T^{-1}$ rồi nhân theo đúng thứ tự $B = T^{-1} A T$",
+              "detail": "Nhân $T^{-1} A$ trước rồi nhân tiếp với $T$ (hoặc $AT$ trước rồi nhân $T^{-1}$ bên trái)."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Đặt ngược vị trí $T^{-1}$ và $T$ thành $B = T A T^{-1}$ — công thức này chỉ đúng nếu $T$ là ma trận chuyển NGƯỢC $T_{ba}$, còn với $T_{ab}$ bắt buộc phải là $T_{ab}^{-1} A T_{ab}$!",
+            "Lập $T_{ab}$ bằng cách xếp các véc tơ cơ sở mới theo HÀNG thay vì theo CỘT.",
+            "Tưởng rằng mọi ma trận có cùng định thức đều đồng dạng với nhau — SAI! Cùng định thức chỉ là điều kiện cần, không phải điều kiện đủ."
+          ],
+          "worked_example": {
+            "problem": "Cho phép biến đổi tuyến tính $f : \\mathbb{R}^2 \\to \\mathbb{R}^2$ có ma trận trên cơ sở chính tắc là $A = \\begin{pmatrix} 3 & -1 \\\\ 2 & 0 \\end{pmatrix}$. Tìm ma trận $B$ của $f$ trên cơ sở mới $(b) = \\{b_1 = (1, 1),\\; b_2 = (1, 2)\\}$.",
+            "solution_steps": [
+              "Bước 1: Lập ma trận chuyển từ cơ sở chính tắc sang cơ sở $(b)$ (xếp $b_1, b_2$ theo cột): $T = \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix}$.",
+              "Bước 2: Tính nghịch đảo $T^{-1}$: có $\\det T = 1\\cdot 2 - 1\\cdot 1 = 1$, nên $T^{-1} = \\begin{pmatrix} 2 & -1 \\\\ -1 & 1 \\end{pmatrix}$.",
+              "Bước 3: Tính $B = T^{-1} A T = \\begin{pmatrix} 2 & -1 \\\\ -1 & 1 \\end{pmatrix} \\begin{pmatrix} 3 & -1 \\\\ 2 & 0 \\end{pmatrix} \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix}$.",
+              "Bước 4: Nhân hai ma trận đầu: $\\begin{pmatrix} 4 & -2 \\\\ -1 & 1 \\end{pmatrix} \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix} = \\begin{pmatrix} 2 & 0 \\\\ 0 & 1 \\end{pmatrix}$."
+            ],
+            "final_answer": "$B = \\begin{pmatrix} 2 & 0 \\\\ 0 & 1 \\end{pmatrix}$"
+          }
+        },
+        {
+          "id": "la-c4-t4",
+          "title": "Giá trị riêng, véc tơ riêng và không gian riêng",
+          "intuition": "Khi một phép biến đổi tuyến tính $f$ tác động lên các véc tơ, đa số véc tơ sẽ bị xoay lệch sang hướng khác. Nhưng có những véc tơ 'cứng đầu' (khác $\\theta$) không hề bị đổi phương mà chỉ bị kéo dài ra hoặc co ngắn lại đúng $\\lambda$ lần: $f(x) = \\lambda x$. Những véc tơ đặc biệt đó là véc tơ riêng (VTR), còn hệ số co giãn $\\lambda$ là giá trị riêng (GTR). Tập hợp tất cả các VTR ứng với cùng một $\\lambda$ ghép thêm $\\theta$ tạo thành không gian riêng $E_\\lambda$.",
+          "core_formulas": [
+            {
+              "label": "Định nghĩa 4.6 – Giá trị riêng và véc tơ riêng",
+              "latex": "$$f(x) = \\lambda x \\quad (\\text{với } x \\neq \\theta) \\iff (A - \\lambda I)x = \\theta$$",
+              "note": "BẮT BUỘC $x \\neq \\theta$. Mỗi GTR $\\lambda$ có vô số VTR, nhưng mỗi VTR $x$ chỉ ứng với DUY NHẤT một GTR $\\lambda$."
+            },
+            {
+              "label": "Đa thức đặc trưng và phương trình đặc trưng",
+              "latex": "$$P_A(\\lambda) = \\det(A - \\lambda I) = 0$$",
+              "note": "Là phương trình bậc $n$ ẩn $\\lambda$. Nếu đổi cơ sở, đa thức đặc trưng và các giá trị riêng KHÔNG đổi."
+            },
+            {
+              "label": "Không gian riêng $E_\\lambda$",
+              "latex": "$$E_\\lambda = \\{x \\in U \\mid f(x) = \\lambda x\\} = \\text{tập nghiệm của } (A - \\lambda I)x = \\theta$$",
+              "note": "$E_\\lambda$ là một không gian con khác $\\{\\theta\\}$ của $U$ (chú ý: $E_\\lambda$ chứa $\\theta$, nhưng $\\theta$ KHÔNG phải véc tơ riêng)."
+            },
+            {
+              "label": "Số nghiệm của phương trình đặc trưng thực",
+              "latex": "$$P_A(\\lambda) = (-1)^n (\\lambda - a_1)\\cdots(\\lambda - a_p)\\big[(\\lambda - a_{p+1})^2 + b_{p+1}^2\\big]\\cdots\\big[(\\lambda - a_{p+q})^2 + b_{p+q}^2\\big]$$",
+              "note": "Với ma trận thực cấp $n$, nếu có nghiệm phức thực sự $z_k = a_k + b_k i$ thì số phức liên hợp $\\bar{z}_k = a_k - b_k i$ cũng là nghiệm ($n = p + 2q$)."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Lập ma trận $A$ (nếu đề cho ánh xạ $f$) và tính $P_A(\\lambda) = \\det(A - \\lambda I)$",
+              "detail": "Trừ $\\lambda$ vào tất cả các phần tử trên ĐƯỜNG CHÉO CHÍNH của $A$, rồi tính định thức. Mẹo kiểm tra cấp 3: $P_A(\\lambda) = -\\lambda^3 + \\operatorname{tr}(A)\\lambda^2 - S_2\\lambda + \\det(A)$."
+            },
+            {
+              "step": 2,
+              "action": "Giải phương trình đặc trưng $P_A(\\lambda) = 0$",
+              "detail": "Tìm các nghiệm thực $\\lambda_1, \\lambda_2, \\dots$ và ghi rõ số bội $m_j$ của từng nghiệm."
+            },
+            {
+              "step": 3,
+              "action": "Với mỗi $\\lambda_j$, giải hệ thuần nhất $(A - \\lambda_j I)x = \\theta$",
+              "detail": "Thay số $\\lambda_j$ vào $A - \\lambda_j I$, khử Gauss để tìm công thức nghiệm tổng quát. Khi kết luận VTR, BẮT BUỘC ghi điều kiện các tham số tự do không đồng thời bằng $0$ để đảm bảo $x \\neq \\theta$!"
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Bẫy cực dễ mất điểm: Quên điều kiện $x \\neq \\theta$ khi kết luận véc tơ riêng (ví dụ chỉ ghi $u = x_3(1, 2, 1)$ mà quên ghi $x_3 \\neq 0$, hoặc với 2 tham số quên ghi $x_2^2 + x_3^2 \\neq 0$).",
+            "Trừ $\\lambda$ vào MỌI phần tử của $A$ thay vì chỉ trừ vào ĐƯỜNG CHÉO CHÍNH $A - \\lambda I$.",
+            "Nghĩ rằng $\\lambda = 0$ không thể là giá trị riêng — SAI! $\\lambda = 0$ hoàn toàn có thể là giá trị riêng (khi $\\det A = 0$), chỉ có VÉC TƠ RIÊNG mới bắt buộc khác $\\theta$."
+          ],
+          "worked_example": {
+            "problem": "Tìm giá trị riêng và véc tơ riêng của ma trận $A = \\begin{pmatrix} 3 & 1 & 3 \\\\ 2 & 2 & 3 \\\\ 4 & 2 & 7 \\end{pmatrix}$.",
+            "solution_steps": [
+              "Bước 1: Tính đa thức đặc trưng $P_A(\\lambda) = \\begin{vmatrix} 3-\\lambda & 1 & 3 \\\\ 2 & 2-\\lambda & 3 \\\\ 4 & 2 & 7-\\lambda \\end{vmatrix} = -\\lambda^3 + 12\\lambda^2 - 21\\lambda + 10 = -(\\lambda - 1)^2(\\lambda - 10)$.",
+              "Bước 2: Giải $P_A(\\lambda) = 0$ được hai giá trị riêng: $\\lambda_1 = 1$ (bội $m_1 = 2$) và $\\lambda_2 = 10$ (bội $m_2 = 1$).",
+              "Bước 3: Với $\\lambda_1 = 1$, khử Gauss $A - I = \\begin{pmatrix} 2 & 1 & 3 \\\\ 2 & 1 & 3 \\\\ 4 & 2 & 6 \\end{pmatrix} \\to \\begin{pmatrix} 2 & 1 & 3 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{pmatrix}$. Suy ra $2x_1 + x_2 + 3x_3 = 0 \\Rightarrow x_1 = -\\frac{1}{2}x_2 - \\frac{3}{2}x_3$. Véc tơ riêng ứng với $\\lambda_1 = 1$ là $u_1 = x_2(-\\frac{1}{2}, 1, 0) + x_3(-\\frac{3}{2}, 0, 1)$ với $x_2^2 + x_3^2 \\neq 0$.",
+              "Bước 4: Với $\\lambda_2 = 10$, khử Gauss $A - 10I = \\begin{pmatrix} -7 & 1 & 3 \\\\ 2 & -8 & 3 \\\\ 4 & 2 & -3 \\end{pmatrix} \\to \\begin{pmatrix} -7 & 1 & 3 \\\\ 0 & 2 & -1 \\\\ 0 & 0 & 0 \\end{pmatrix}$. Suy ra $x_2 = \\frac{1}{2}x_3$ và $x_1 = \\frac{1}{2}x_3$. Véc tơ riêng ứng với $\\lambda_2 = 10$ là $u_2 = x_3(\\frac{1}{2}, \\frac{1}{2}, 1)$ với $x_3 \\neq 0$."
+            ],
+            "final_answer": "$\\lambda_1 = 1 \\Rightarrow u_1 = x_2\\left(-\\frac{1}{2}, 1, 0\\right) + x_3\\left(-\\frac{3}{2}, 0, 1\\right)$ ($x_2^2+x_3^2 \\neq 0$); $\\lambda_2 = 10 \\Rightarrow u_2 = x_3\\left(\\frac{1}{2}, \\frac{1}{2}, 1\\right)$ ($x_3 \\neq 0$)."
+          }
+        },
+        {
+          "id": "la-c4-t5",
+          "title": "Bài toán chéo hóa ma trận và điều kiện chéo hóa được",
+          "intuition": "Ma trận đường chéo là 'giấc mơ' của dân làm Toán vì tính lũy thừa $B^{100}$ chỉ việc lũy thừa từng số trên đường chéo. Chéo hóa ma trận $A$ tức là tìm một góc nhìn (cơ sở mới $T$) sao cho $A$ biến thành ma trận đường chéo đồng dạng $B = T^{-1}AT$. Để làm được điều này, ta cần gom đủ $n$ véc tơ riêng độc lập tuyến tính làm $n$ cột của $T$: nếu $A$ có đủ $n$ giá trị riêng thực phân biệt thì chắc chắn thành công 100%, còn nếu có nghiệm bội $m_j$ thì ta phải kiểm tra xem nghiệm bội đó có 'đẻ' ra đủ $m_j$ véc tơ riêng độc lập hay không!",
+          "core_formulas": [
+            {
+              "label": "Định lý 4.7 & Hệ quả 4.1 – Chéo hóa bằng cơ sở véc tơ riêng",
+              "latex": "$$T^{-1} A T = B = \\operatorname{diag}(\\lambda_1, \\lambda_2, \\dots, \\lambda_n)$$",
+              "note": "$A$ chéo hóa được $\\iff$ tồn tại cơ sở của $\\mathbb{R}^n$ gồm $n$ véc tơ riêng của $A$. Cột thứ $i$ của $T$ là véc tơ riêng ứng với $\\lambda_i$ ở vị trí $(i, i)$ của $B$."
+            },
+            {
+              "label": "Điều kiện đủ siêu nhanh (Định lý 4.8 & Hệ quả 4.2)",
+              "latex": "$$A \\text{ có } n \\text{ giá trị riêng thực phân biệt} \\implies A \\text{ chéo hóa được}$$",
+              "note": "Vì các véc tơ riêng ứng với các giá trị riêng phân biệt thì luôn độc lập tuyến tính."
+            },
+            {
+              "label": "Định lý 4.9 – Điều kiện cần và đủ để ma trận thực cấp $n$ chéo hóa được",
+              "latex": "$$\\begin{cases} \\text{i) } m_1 + m_2 + \\dots + m_k = n \\text{ (đủ } n \\text{ nghiệm thực tính cả bội)} \\\\ \\text{ii) } \\operatorname{rank}(A - \\lambda_j I) = n - m_j, \\quad \\forall j = 1, 2, \\dots, k \\end{cases}$$",
+              "note": "Lưu ý: với nghiệm đơn ($m_j = 1$) thì $\\operatorname{rank}(A - \\lambda_j I) = n - 1$ luôn tự động đúng; thực tế bạn chỉ cần kiểm tra điều kiện (ii) cho các nghiệm BỘI $m_j \\ge 2$!"
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Tìm tất cả các giá trị riêng thực và số bội $m_j$",
+              "detail": "Giải $\\det(A - \\lambda I) = 0$. Nếu có nghiệm phức (tức $\\sum m_j < n$) $\\Rightarrow$ dừng ngay, kết luận $A$ KHÔNG chéo hóa được (trên $\\mathbb{R}$)."
+            },
+            {
+              "step": 2,
+              "action": "Kiểm tra điều kiện hạng cho các giá trị riêng bội $m_j \\ge 2$",
+              "detail": "Nếu mọi nghiệm đều là nghiệm đơn ($n$ nghiệm phân biệt) $\\Rightarrow$ chắc chắn chéo hóa được! Nếu có nghiệm bội $m_j \\ge 2$, tính $\\operatorname{rank}(A - \\lambda_j I)$: nếu khác $n - m_j$ thì kết luận KHÔNG chéo hóa được."
+            },
+            {
+              "step": 3,
+              "action": "Lập ma trận làm chéo $T$ và ma trận đường chéo $B$",
+              "detail": "Tìm cơ sở cho từng không gian riêng $E_{\\lambda_j}$ (chọn $m_j$ véc tơ riêng độc lập), xếp chúng thành $n$ CỘT của $T$, và xếp các $\\lambda_j$ tương ứng ĐÚNG THỨ TỰ lên đường chéo chính của $B$."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Bẫy kinh điển trong Đúng/Sai: 'Nếu $A$ có nghiệm bội thì $A$ không chéo hóa được' — SAI! Ma trận có nghiệm bội vẫn chéo hóa được bình thường miễn là $\\operatorname{rank}(A - \\lambda_j I) = n - m_j$ (ví dụ ma trận đơn vị $I_3$ có nghiệm bội 3 là $\\lambda=1$ nhưng bản thân nó đã là ma trận đường chéo rồi!).",
+            "Xếp lệch thứ tự cột của $T$ với thứ tự $\\lambda_i$ trên đường chéo $B$: cột 1 của $T$ là VTR của $\\lambda_1$ thì phần tử $b_{11}$ của $B$ bắt buộc phải là $\\lambda_1$.",
+            "Dùng công thức $\\operatorname{rank}(A - \\lambda_j I) = m_j$ thay vì $n - m_j$ (nhầm lẫn giữa hạng ma trận và số chiều không gian riêng $n - r = m_j$)."
+          ],
+          "worked_example": {
+            "problem": "Xét xem ma trận $A = \\begin{pmatrix} 3 & -1 & 2 \\\\ 1 & 1 & 2 \\\\ -4 & 4 & 1 \\end{pmatrix}$ có chéo hóa được không?",
+            "solution_steps": [
+              "Bước 1: Tính đa thức đặc trưng $P_A(\\lambda) = \\begin{vmatrix} 3-\\lambda & -1 & 2 \\\\ 1 & 1-\\lambda & 2 \\\\ -4 & 4 & 1-\\lambda \\end{vmatrix} = -\\lambda^3 + 5\\lambda^2 - 8\\lambda + 4 = -(\\lambda - 1)(\\lambda - 2)^2$.",
+              "Bước 2: Các giá trị riêng thực là $\\lambda_1 = 1$ (bội $m_1 = 1$) và $\\lambda_2 = 2$ (bội $m_2 = 2$). Tổng số bội $m_1 + m_2 = 1 + 2 = 3 = n$ (thỏa điều kiện i).",
+              "Bước 3: Kiểm tra điều kiện (ii) cho nghiệm bội $\\lambda_2 = 2$: lập $A - 2I = \\begin{pmatrix} 1 & -1 & 2 \\\\ 1 & -1 & 2 \\\\ -4 & 4 & -1 \\end{pmatrix}$. Khử Gauss ($-H_1+H_2\\to H_2$, $4H_1+H_3\\to H_3$) được $\\begin{pmatrix} 1 & -1 & 2 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 7 \\end{pmatrix} \\to \\begin{pmatrix} 1 & -1 & 2 \\\\ 0 & 0 & 1 \\\\ 0 & 0 & 0 \\end{pmatrix}$.",
+              "Bước 4: Ta thấy $\\operatorname{rank}(A - 2I) = 2 \\neq n - m_2 = 3 - 2 = 1$ (vi phạm điều kiện ii của Định lý 4.9)."
+            ],
+            "final_answer": "Ma trận $A$ không chéo hóa được (vì $\\operatorname{rank}(A - 2I) = 2 \\neq 3 - 2$)."
+          }
+        }
+      ]
+    }
+  ]
+}

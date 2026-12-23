@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, useTransition, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { AnswerInput } from "@/components/exam/answer-inputs";
 import { MathText } from "@/components/math-text";
 import { McqReview, ShortAnswerReview, TrueFalseReview } from "@/components/review/answer-review";
@@ -209,13 +209,18 @@ export function PracticePanel({
   slug,
   chapters,
   hasDifficulty,
+  initialChapter,
 }: {
   slug: string;
   chapters: PracticeChapter[];
   hasDifficulty: boolean;
+  /** Chương được chọn sẵn khi mở trang. */
+  initialChapter?: string;
 }) {
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_LINALG_OPTIONS.difficulty);
-  const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set());
+  const [selected, setSelected] = useState<ReadonlySet<string>>(
+    () => new Set(chapters.find((c) => c.key === initialChapter)?.topics.map((t) => t.id)),
+  );
   const [current, setCurrent] = useState<PracticeQuestionPayload | null>(null);
   const [response, setResponse] = useState<QuestionResponse | null>(null);
   const [checked, setChecked] = useState<PracticeCheckPayload | null>(null);
@@ -224,6 +229,12 @@ export function PracticePanel({
   const [loading, startLoading] = useTransition();
   const [checking, startChecking] = useTransition();
   const areaRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Phần này được stream sau khi chuyển trang nên lúc router xử lý #luyen-tap nó chưa có mặt.
+  useEffect(() => {
+    if (window.location.hash === "#luyen-tap") sectionRef.current?.scrollIntoView();
+  }, []);
 
   const orderedIds = useMemo(() => chapters.flatMap((c) => c.topics.map((t) => t.id)), [chapters]);
   const busy = loading || checking;
@@ -270,7 +281,7 @@ export function PracticePanel({
   const generateLabel = selected.size === 0 ? "Chọn ít nhất 1 dạng bài" : `${selected.size} dạng đã chọn`;
 
   return (
-    <section id="luyen-tap" aria-labelledby="practice-heading" className="mt-14 scroll-mt-24">
+    <section ref={sectionRef} id="luyen-tap" aria-labelledby="practice-heading" className="mt-14 scroll-mt-24">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-xs font-bold tracking-wide text-brand uppercase">Practice mode</p>

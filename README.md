@@ -73,6 +73,7 @@ src/
     api/auth/activate, signout     # Route Handlers
     (app)/dashboard                # mã HP, tín chỉ, badge VI/EN, nhóm tự chọn; lọc HK1–HK7 + "Môn đang mở"
     (app)/subjects/[slug]          # cấu trúc đề, bắt đầu/tiếp tục, lịch sử, Luyện tập theo chương/dạng bài
+    (app)/subjects/[slug]/theory   # Lý thuyết dễ hiểu: mục lục, tìm kiếm, đánh dấu "Đã hiểu"
     exam/[attemptId]               # Phòng thi
     exam/[attemptId]/review        # Xem lại lời giải
     exam/actions.ts                # Server Actions: bắt đầu, tự lưu, nộp, báo lỗi
@@ -80,6 +81,7 @@ src/
     types/question.ts              # ★ UnifiedQuestion, PublicQuestion, QuestionResponse
     types/exam.ts                  # blueprint, sections, kết quả chấm, EngineType
     schemas.ts                     # zod cho JSON trong DB và payload từ client
+    theory-data.ts                 # nạp & gộp data/theory/theory_*.json
     exam/blueprint.ts              # cấu trúc đề từng môn
     math/                          # lõi toán: Rational (gcd, LaTeX), latexFormat (dấu, hệ số 1, số hạng 0)
     generators/                    # ★ engine tự sinh đề: engine.ts, random.ts (seed), validate.ts
@@ -185,6 +187,17 @@ bằng zod lúc nạp. Hai môn đang mở (`giai-tich`, `dai-so-tuyen-tinh`) d�
 (test bảo đảm tương đương `exam_config` của đặc tả) và engine `generator` (đặc tả ghi `hybrid`; ma trận generator đã
 phủ 100% đề nên thiếu câu là lỗi cấu hình thay vì bù câu mẫu). Sửa danh mục: sửa file JSON → `npm run db:seed:generate`.
 `seed.sql` chỉ xóa môn cũ không còn trong danh mục nếu môn đó chưa có câu hỏi và chưa có bài làm.
+
+### Lý thuyết
+
+`/subjects/[slug]/theory` đọc mọi file `data/theory/theory_*.json`. **Thêm nội dung chỉ cần thả file vào thư mục** (bản đang
+chạy thật thì build lại), không sửa code:
+
+- `subject` quyết định môn: `"linear-algebra"`, `"calculus"`, hoặc slug của môn (ví dụ `"giai-tich"`).
+- Các chương từ mọi file được gộp và xếp theo `chapterNumber`; tab "Lý thuyết" tự hiện ở môn đang mở có dữ liệu.
+- Chương có `"isEuclid": true` bị lọc ở server với tài khoản không có `include_euclid`, nên không có trong mục lục lẫn tìm kiếm.
+- File sai cấu trúc bị bỏ qua và ghi log; chạy `npm test` để kiểm tra cấu trúc và mọi công thức LaTeX trước khi đưa lên.
+- Các bài đã bấm "Đã hiểu" lưu trong `localStorage` của trình duyệt, không đồng bộ giữa các máy.
 
 ### Luyện tập theo chương / dạng bài
 

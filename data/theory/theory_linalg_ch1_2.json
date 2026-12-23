@@ -1,0 +1,632 @@
+{
+  "subject": "linear-algebra",
+  "chapters": [
+    {
+      "chapterNumber": 1,
+      "title": "Chương 1: Ma trận và Định thức",
+      "isEuclid": false,
+      "topics": [
+        {
+          "id": "la-c1-t1",
+          "title": "Khái niệm ma trận và các dạng ma trận đặc biệt",
+          "intuition": "Hãy tưởng tượng ma trận giống như một bảng Excel chứa các con số được xếp gọn gàng theo $m$ hàng ngang và $n$ cột dọc. Thay vì xử lý từng con số rời rạc, ta đóng gói cả bảng dữ liệu vào một 'hộp' duy nhất đặt tên là $A$ để cộng, trừ, nhân một lần cho tiện. Các dạng đặc biệt như ma trận đơn vị $I_n$ đóng vai trò y hệt số $1$, còn ma trận không $\\theta$ đóng vai trò như số $0$ trong thế giới bảng số này.",
+          "core_formulas": [
+            {
+              "label": "Ký hiệu tổng quát ma trận cỡ $m \\times n$",
+              "latex": "$$A = (a_{ij})_{m \\times n} = \\begin{pmatrix} a_{11} & a_{12} & \\dots & a_{1n} \\\\ a_{21} & a_{22} & \\dots & a_{2n} \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ a_{m1} & a_{m2} & \\dots & a_{mn} \\end{pmatrix}$$",
+              "note": "Chỉ số đứng trước $i$ là hàng (ngang), chỉ số đứng sau $j$ là cột (dọc). Luôn đọc 'hàng trước, cột sau'."
+            },
+            {
+              "label": "Đường chéo chính và đường chéo phụ",
+              "latex": "$$\\text{Chính: } a_{11}, a_{22}, \\dots, a_{nn} \\quad | \\quad \\text{Phụ: } a_{n1}, a_{n-1,2}, \\dots, a_{1n}$$",
+              "note": "Chỉ tồn tại ở ma trận vuông cấp $n$ ($m = n$)."
+            },
+            {
+              "label": "Ma trận đơn vị cấp $n$ ($I_n$)",
+              "latex": "$$I_n = \\begin{pmatrix} 1 & 0 & \\dots & 0 \\\\ 0 & 1 & \\dots & 0 \\\\ \\vdots & \\vdots & \\ddots & \\vdots \\\\ 0 & 0 & \\dots & 1 \\end{pmatrix}_{n \\times n}$$",
+              "note": "Đường chéo chính toàn số $1$, mọi vị trí còn lại đều bằng $0$."
+            },
+            {
+              "label": "Ma trận tam giác trên, tam giác dưới và đường chéo",
+              "latex": "$$\\text{Tam giác trên: } a_{ij}=0 \\text{ với } i>j \\quad | \\quad \\text{Tam giác dưới: } a_{ij}=0 \\text{ với } i<j$$",
+              "note": "Ma trận đường chéo là ma trận vừa tam giác trên vừa tam giác dưới ($a_{ij}=0$ khi $i \\neq j$)."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Xác định cỡ ma trận",
+              "detail": "Đếm số hàng ngang ($m$) trước, rồi đếm số cột dọc ($n$) sau để ghi cỡ $m \\times n$."
+            },
+            {
+              "step": 2,
+              "action": "Đọc chính xác tọa độ phần tử $a_{ij}$",
+              "detail": "Dóng từ hàng thứ $i$ (từ trên xuống) giao với cột thứ $j$ (từ trái sang) để lấy đúng phần tử."
+            },
+            {
+              "step": 3,
+              "action": "Phân loại dạng đặc biệt",
+              "detail": "Kiểm tra xem $m=n$ không (ma trận vuông). Nếu vuông, nhìn vùng phía dưới và phía trên đường chéo chính xem có toàn số $0$ hay không để nhận diện tam giác trên, tam giác dưới hay đường chéo."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Đọc nhầm cỡ ma trận thành 'cột × hàng' thay vì 'hàng × cột' (ví dụ ma trận 2 hàng 3 cột phải là $2 \\times 3$, không phải $3 \\times 2$).",
+            "Nhầm lẫn tên gọi: ma trận tam giác TRÊN có các số khác $0$ nằm ở nửa TRÊN (nửa dưới toàn số $0$), nhiều bạn nhìn thấy số $0$ ở dưới lại gọi nhầm là tam giác dưới.",
+            "Nghĩ rằng ma trận đường chéo thì các phần tử trên đường chéo chính bắt buộc phải khác $0$ — thực tế chúng vẫn có thể bằng $0$ (ma trận không vuông cấp $n$ cũng là một ma trận đường chéo)."
+          ],
+          "worked_example": {
+            "problem": "Cho ma trận $A = \\begin{pmatrix} 2 & -1 & 4 \\\\ 0 & 5 & -3 \\\\ 0 & 0 & 7 \\end{pmatrix}$. Hãy xác định cỡ của $A$, phần tử $a_{23}$, đường chéo chính và phân loại dạng ma trận của $A$.",
+            "solution_steps": [
+              "Bước 1: Đếm thấy $A$ có $3$ hàng và $3$ cột, nên $A$ là ma trận vuông cấp $3$ (cỡ $3 \\times 3$).",
+              "Bước 2: Phần tử $a_{23}$ nằm ở hàng $2$, cột $3$, nên $a_{23} = -3$.",
+              "Bước 3: Các phần tử trên đường chéo chính là $a_{11} = 2$, $a_{22} = 5$, $a_{33} = 7$.",
+              "Bước 4: Mọi phần tử nằm phía dưới đường chéo chính ($a_{21}, a_{31}, a_{32}$) đều bằng $0$, nên $A$ là ma trận tam giác trên."
+            ],
+            "final_answer": "Cỡ $3 \\times 3$, $a_{23} = -3$, đường chéo chính $(2, 5, 7)$, là ma trận tam giác trên."
+          }
+        },
+        {
+          "id": "la-c1-t2",
+          "title": "Các phép toán trên ma trận (Cộng, trừ, nhân, chuyển vị, lũy thừa)",
+          "intuition": "Cộng trừ hai ma trận cực kỳ dân dã: cứ cùng cỡ thì lấy đúng ô tương ứng cộng trừ với nhau; nhân một số $k$ thì phóng đại toàn bộ các ô lên $k$ lần. Riêng phép nhân hai ma trận $AB$ thì không nhân từng ô mà là 'hàng của thằng trước quét cột của thằng sau' rồi cộng dồn lại. Vì quy tắc quét hàng–cột này mà thứ tự nhân cực kỳ quan trọng: đổi chỗ $AB$ thành $BA$ thường ra kết quả khác hẳn, thậm chí không nhân được.",
+          "core_formulas": [
+            {
+              "label": "Cộng, trừ và nhân vô hướng",
+              "latex": "$$(A \\pm B)_{ij} = a_{ij} \\pm b_{ij}, \\quad (kA)_{ij} = k \\cdot a_{ij}$$",
+              "note": "Cộng và trừ yêu cầu $A, B$ phải có cùng cỡ $m \\times n$."
+            },
+            {
+              "label": "Phép nhân hai ma trận $C = AB$",
+              "latex": "$$c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \\dots + a_{in}b_{nj} = \\sum_{k=1}^{n} a_{ik}b_{kj}$$",
+              "note": "Điều kiện nhân được: số cột của $A$ bằng số hàng của $B$. Nếu $A$ cỡ $m \\times n$ và $B$ cỡ $n \\times p$ thì $AB$ cỡ $m \\times p$."
+            },
+            {
+              "label": "Ma trận chuyển vị $A^T$",
+              "latex": "$$A = (a_{ij})_{m \\times n} \\Rightarrow A^T = (b_{ij})_{n \\times m} \\text{ với } b_{ij} = a_{ji}$$",
+              "note": "Biến hàng thành cột (cột thành hàng). Lưu ý: $(AB)^T = B^T A^T$ (đảo ngược thứ tự)."
+            },
+            {
+              "label": "Lũy thừa ma trận vuông",
+              "latex": "$$A^0 = I, \\quad A^1 = A, \\quad A^k = \\underbrace{A \\cdot A \\cdots A}_{k \\text{ lần}} \\quad (k \\in \\mathbb{N}^*)$$",
+              "note": "Chỉ định nghĩa cho ma trận vuông $A$. Nhân với đơn vị: $AI_n = A$, $I_m A = A$."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Kiểm tra điều kiện cỡ trước khi tính",
+              "detail": "Với tích $A_{m \\times n} B_{n \\times p}$, viết hai cỡ cạnh nhau: hai số ở giữa phải khớp ($n=n$), hai số ở ngoài là cỡ kết quả ($m \\times p$)."
+            },
+            {
+              "step": 2,
+              "action": "Tính từng phần tử $c_{ij}$ theo quy tắc hàng–cột",
+              "detail": "Lấy hàng $i$ của $A$ nhân tương ứng với cột $j$ của $B$ rồi cộng lại. Làm lần lượt từ trái sang phải, trên xuống dưới."
+            },
+            {
+              "step": 3,
+              "action": "Tìm quy luật khi gặp lũy thừa bậc cao $A^k$",
+              "detail": "Tính $A^2, A^3$ để phát hiện quy luật (ví dụ $A^2 = cA$ như ma trận có các hàng tỉ lệ nhau, từ đó suy ra $A^k = c^{k-1}A$)."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Tưởng phép nhân ma trận có tính giao hoán nên tự ý đổi $AB = BA$, hoặc áp dụng hằng đẳng thức $(A+B)^2 = A^2 + 2AB + B^2$ (sai! Đúng phải là $A^2 + AB + BA + B^2$).",
+            "Suy luận từ $AB = \\theta$ ra $A = \\theta$ hoặc $B = \\theta$ — trong ma trận, hai ma trận khác không nhân nhau vẫn có thể ra ma trận không!",
+            "Nhân hai ma trận bằng cách nhân từng phần tử tương ứng $a_{ij}b_{ij}$ giống phép cộng (sai hoàn toàn).",
+            "Quên rằng $A^0 = I$ (ma trận đơn vị), không phải số $1$."
+          ],
+          "worked_example": {
+            "problem": "Cho $A = \\begin{pmatrix} 1 & 2 \\\\ 0 & -1 \\end{pmatrix}$ và $B = \\begin{pmatrix} 2 & 1 & 0 \\\\ -1 & 3 & 2 \\end{pmatrix}$. Tính tích $AB$ và cho biết tích $BA$ có tồn tại không?",
+            "solution_steps": [
+              "Bước 1: Kiểm tra cỡ: $A$ cỡ $2 \\times 2$, $B$ cỡ $2 \\times 3$. Số cột của $A$ ($2$) bằng số hàng của $B$ ($2$) nên $AB$ tồn tại và có cỡ $2 \\times 3$.",
+              "Bước 2: Tính hàng 1 của $AB$ (dùng hàng 1 của $A$ là $(1, 2)$ quét 3 cột của $B$): $c_{11} = 1\\cdot 2 + 2\\cdot(-1) = 0$; $c_{12} = 1\\cdot 1 + 2\\cdot 3 = 7$; $c_{13} = 1\\cdot 0 + 2\\cdot 2 = 4$.",
+              "Bước 3: Tính hàng 2 của $AB$ (dùng hàng 2 của $A$ là $(0, -1)$ quét 3 cột của $B$): $c_{21} = 0\\cdot 2 + (-1)\\cdot(-1) = 1$; $c_{22} = 0\\cdot 1 + (-1)\\cdot 3 = -3$; $c_{23} = 0\\cdot 0 + (-1)\\cdot 2 = -2$.",
+              "Bước 4: Xét $BA$: $B$ có $3$ cột còn $A$ chỉ có $2$ hàng ($3 \\neq 2$), nên tích $BA$ không tồn tại."
+            ],
+            "final_answer": "$AB = \\begin{pmatrix} 0 & 7 & 4 \\\\ 1 & -3 & -2 \\end{pmatrix}$, còn $BA$ không tồn tại."
+          }
+        },
+        {
+          "id": "la-c1-t3",
+          "title": "Định thức, phần bù đại số, quy tắc Sarrus và khai triển Laplace",
+          "intuition": "Định thức $\\det(A)$ là một con số duy nhất được 'chưng cất' ra từ một ma trận vuông, giống như chỉ số sức khỏe tổng hợp của ma trận đó (về hình học, nó đo hệ số phóng đại diện tích/thể tích). Với ma trận cấp $2$ ta nhân chéo trừ nhau, cấp $3$ có quy tắc Sarrus, còn cấp $4$ trở lên ta dùng khai triển Laplace để 'chẻ nhỏ' định thức to thành các định thức bé hơn.",
+          "core_formulas": [
+            {
+              "label": "Phần bù đại số của phần tử $a_{ij}$",
+              "latex": "$$A_{ij} = (-1)^{i+j} M_{ij}$$",
+              "note": "$M_{ij}$ là định thức con cấp $n-1$ thu được sau khi gạch bỏ hàng $i$ và cột $j$. Dấu $(-1)^{i+j}$ đan xen như bàn cờ vua, bắt đầu bằng $+$ ở $a_{11}$."
+            },
+            {
+              "label": "Định thức cấp 2 và cấp 3 (Quy tắc Sarrus)",
+              "latex": "$$\\begin{vmatrix} a_{11} & a_{12} \\\\ a_{21} & a_{22} \\end{vmatrix} = a_{11}a_{22} - a_{12}a_{21}$$",
+              "note": "Cấp 3: $\\det A = (a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32}) - (a_{13}a_{22}a_{31} + a_{12}a_{21}a_{33} + a_{11}a_{23}a_{32})$."
+            },
+            {
+              "label": "Định lý 1.1 – Khai triển Laplace theo hàng $i$ hoặc cột $j$",
+              "latex": "$$\\det A = \\sum_{k=1}^{n} a_{ik} A_{ik} = \\sum_{k=1}^{n} a_{kj} A_{kj}$$",
+              "note": "Mẹo sinh tồn: luôn chọn hàng hoặc cột nào có NHIỀU SỐ $0$ NHẤT để khai triển cho đỡ tính toán."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Chọn công cụ theo cấp định thức",
+              "detail": "Cấp 2: tích chéo chính trừ tích chéo phụ. Cấp 3: dùng quy tắc Sarrus. Cấp $\\ge 4$: tìm hàng/cột nhiều số $0$ nhất để khai triển Laplace."
+            },
+            {
+              "step": 2,
+              "action": "Gắn dấu bàn cờ $(-1)^{i+j}$ cẩn thận",
+              "detail": "Với mỗi phần tử khác $0$ trên hàng/cột đã chọn, tính $i+j$: chẵn thì giữ dấu $+$, lẻ thì đặt dấu $-$."
+            },
+            {
+              "step": 3,
+              "action": "Gạch hàng–cột và tính định thức con $M_{ij}$",
+              "detail": "Nhân $a_{ij}$ với $(-1)^{i+j} M_{ij}$ rồi cộng tất cả các số hạng lại."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Quên dấu $(-1)^{i+j}$ khi tính phần bù đại số $A_{ij}$, nhất là khi khai triển theo hàng 2, cột 2 hoặc hàng 4.",
+            "Áp dụng quy tắc Sarrus cho định thức cấp $4$ — quy tắc Sarrus CHỈ ĐÚNG cho cấp $3$, dùng cho cấp $4$ là sai bét!",
+            "Nhầm ký hiệu: ma trận dùng ngoặc tròn $(\\dots)$ hoặc vuông $[\\dots]$, còn định thức dùng hai vạch thẳng $|\\dots|$ và kết quả là MỘT CON SỐ, không phải ma trận."
+          ],
+          "worked_example": {
+            "problem": "Tính định thức cấp $4$: $D = \\begin{vmatrix} 0 & 2 & 0 & 0 \\\\ 2 & 4 & 3 & -3 \\\\ 1 & 2 & 5 & 4 \\\\ 3 & -1 & 2 & 3 \\end{vmatrix}$.",
+            "solution_steps": [
+              "Bước 1: Quan sát thấy hàng 1 có tới ba số $0$, chỉ duy nhất $a_{12} = 2 \\neq 0$. Ta khai triển Laplace theo hàng 1.",
+              "Bước 2: Xác định dấu phần bù của $a_{12}$: $i+j = 1+2 = 3$ (lẻ) nên dấu là $(-1)^3 = -1$.",
+              "Bước 3: Gạch bỏ hàng 1 và cột 2, ta được: $D = 2 \\cdot (-1)^{1+2} \\begin{vmatrix} 2 & 3 & -3 \\\\ 1 & 5 & 4 \\\\ 3 & 2 & 3 \\end{vmatrix} = -2 \\begin{vmatrix} 2 & 3 & -3 \\\\ 1 & 5 & 4 \\\\ 3 & 2 & 3 \\end{vmatrix}$.",
+              "Bước 4: Tính định thức cấp 3 bằng quy tắc Sarrus: $(2\\cdot 5\\cdot 3 + 3\\cdot 4\\cdot 3 + (-3)\\cdot 1\\cdot 2) - ((-3)\\cdot 5\\cdot 3 + 3\\cdot 1\\cdot 3 + 2\\cdot 4\\cdot 2) = (30 + 36 - 6) - (-45 + 9 + 16) = 60 - (-20) = 80$.",
+              "Bước 5: Nhân với $-2$ ở ngoài: $D = -2 \\cdot 80 = -160$."
+            ],
+            "final_answer": "$D = -160$"
+          }
+        },
+        {
+          "id": "la-c1-t4",
+          "title": "Tính chất của định thức và phương pháp tính định thức cấp cao",
+          "intuition": "Nếu gặp định thức cấp 4, cấp 5 toàn số khác $0$ hoặc chứa tham số $x$, khai triển trực tiếp sẽ nổ tung phép tính. Các tính chất của định thức giống như 'chiêu biến hình': ta có thể lấy một hàng cộng $k$ lần hàng khác để tạo ra hàng loạt số $0$ mà giá trị định thức không hề thay đổi, biến nó thành ma trận tam giác rồi nhân luôn đường chéo chính cho gọn.",
+          "core_formulas": [
+            {
+              "label": "Định thức ma trận tam giác và chuyển vị",
+              "latex": "$$\\det(A_{\\text{tam giác}}) = a_{11}a_{22}\\cdots a_{nn}, \\quad \\det(A^T) = \\det(A)$$",
+              "note": "Mọi tính chất đúng cho hàng đều đúng y hệt cho cột."
+            },
+            {
+              "label": "Các phép biến đổi sơ cấp tác động lên định thức",
+              "latex": "$$\\text{Đổi 2 hàng/cột} \\Rightarrow \\text{đổi dấu } (-1); \\quad \\text{Rút } k \\text{ từ 1 hàng/cột} \\Rightarrow \\text{nhân } k \\text{ ra ngoài}$$",
+              "note": "Cộng $k$ lần hàng (cột) này vào hàng (cột) khác KHÔNG làm thay đổi giá trị định thức."
+            },
+            {
+              "label": "Các trường hợp định thức bằng $0$ ngay lập tức",
+              "latex": "$$\\det A = 0 \\text{ nếu có 1 hàng/cột toàn } 0, \\text{ hoặc 2 hàng/cột giống nhau hay tỉ lệ nhau}$$",
+              "note": "Cực hay gặp trong câu trắc nghiệm nhận diện nhanh."
+            },
+            {
+              "label": "Định thức của tích và lũy thừa (Định lý 1.2)",
+              "latex": "$$\\det(AB) = \\det(A)\\cdot\\det(B), \\quad \\det(A^k) = (\\det A)^k, \\quad \\det(cA) = c^n \\det(A)$$",
+              "note": "Với $A, B$ vuông cùng cấp $n$. Đặc biệt chú ý số mũ $n$ ở $\\det(cA) = c^n \\det A$!"
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Nhìn cấu trúc đối xứng hoặc chứa tham số $x$",
+              "detail": "Nếu tổng các phần tử trên mọi hàng (hoặc mọi cột) bằng nhau, cộng dồn tất cả các hàng (cột) vào hàng 1 (cột 1) rồi rút nhân tử chung ra ngoài."
+            },
+            {
+              "step": 2,
+              "action": "Biến đổi sơ cấp tạo nhiều số $0$",
+              "detail": "Chọn một phần tử bằng $1$ (hoặc $-1$) làm mốc, dùng phép $kH_i + H_j \\to H_j$ (hoặc theo cột) để khử các phần tử còn lại trên cột (hàng) đó về $0$."
+            },
+            {
+              "step": 3,
+              "action": "Hạ cấp hoặc nhân đường chéo chính",
+              "detail": "Khi đã đưa về dạng tam giác thì nhân đường chéo chính; hoặc khai triển Laplace theo hàng/cột chỉ còn 1 phần tử khác $0$."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Bẫy kinh điển: Viết $\\det(kA) = k\\det(A)$ thay vì $k^n\\det(A)$ (vì rút $k$ ra từ CẢ $n$ hàng, mỗi hàng cho một thừa số $k$).",
+            "Bẫy kinh điển: Viết $\\det(A + B) = \\det(A) + \\det(B)$ — SAI! Định thức chỉ tách tổng theo TỪNG MỘT HÀNG (giữ nguyên các hàng còn lại), không tách theo tổng cả ma trận.",
+            "Quên đổi dấu khi đổi chỗ hai hàng hoặc hai cột."
+          ],
+          "worked_example": {
+            "problem": "Tính giá trị định thức chứa tham số $x$: $D = \\begin{vmatrix} x & 1 & 1 & 1 \\\\ 1 & x & 1 & 1 \\\\ 1 & 1 & x & 1 \\\\ 1 & 1 & 1 & x \\end{vmatrix}$.",
+            "solution_steps": [
+              "Bước 1: Thấy tổng mỗi cột đều bằng $x+3$. Cộng hàng 2, hàng 3, hàng 4 vào hàng 1 ($H_1 + H_2 + H_3 + H_4 \\to H_1$), định thức không đổi: hàng 1 trở thành $(x+3, x+3, x+3, x+3)$.",
+              "Bước 2: Rút thừa số chung $(x+3)$ của hàng 1 ra ngoài, hàng 1 còn lại $(1, 1, 1, 1)$.",
+              "Bước 3: Lấy hàng 1 làm chuẩn, trừ hàng 1 vào các hàng 2, 3, 4 ($-H_1 + H_i \\to H_i$ với $i=2,3,4$), ta được ma trận tam giác trên: $D = (x+3) \\begin{vmatrix} 1 & 1 & 1 & 1 \\\\ 0 & x-1 & 0 & 0 \\\\ 0 & 0 & x-1 & 0 \\\\ 0 & 0 & 0 & x-1 \\end{vmatrix}$.",
+              "Bước 4: Nhân các phần tử trên đường chéo chính của ma trận tam giác trên: $1 \\cdot (x-1) \\cdot (x-1) \\cdot (x-1) = (x-1)^3$."
+            ],
+            "final_answer": "$D = (x+3)(x-1)^3$"
+          }
+        },
+        {
+          "id": "la-c1-t5",
+          "title": "Ma trận nghịch đảo và giải phương trình ma trận",
+          "intuition": "Trong thế giới ma trận không có phép chia $B/A$. Để 'khử' ma trận $A$ trong phương trình $AX=B$, ta phải nhân thêm ma trận nghịch đảo $A^{-1}$ — đóng vai trò giống như số $1/a$ trong đại số phổ thông sao cho $A \\cdot A^{-1} = I$. Nhưng không phải ma trận vuông nào cũng có nghịch đảo: giống như không thể chia cho $0$, ma trận $A$ chỉ khả nghịch khi định thức $\\det A \\neq 0$.",
+          "core_formulas": [
+            {
+              "label": "Định nghĩa và điều kiện khả nghịch",
+              "latex": "$$A \\text{ khả nghịch} \\iff \\det A \\neq 0, \\quad A A^{-1} = A^{-1} A = I$$",
+              "note": "Chỉ xét cho ma trận vuông cấp $n$. Nếu $A^{-1}$ tồn tại thì nó là duy nhất."
+            },
+            {
+              "label": "Công thức tìm ma trận nghịch đảo qua ma trận phụ hợp (Định lý 1.3)",
+              "latex": "$$A^{-1} = \\frac{1}{\\det A} A^* = \\frac{1}{\\det A} (A_{ij})^T$$",
+              "note": "$A^*$ là ma trận phụ hợp: tính đủ $n^2$ phần bù đại số $A_{ij} = (-1)^{i+j} M_{ij}$ rồi nhớ CHUYỂN VỊ (đổi hàng thành cột)."
+            },
+            {
+              "label": "Mẹo nhanh nghịch đảo ma trận cấp 2",
+              "latex": "$$A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\Rightarrow A^{-1} = \\frac{1}{ad-bc} \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$$",
+              "note": "Đổi chỗ đường chéo chính, đổi dấu đường chéo phụ, rồi chia cho định thức $ad-bc$."
+            },
+            {
+              "label": "3 dạng phương trình ma trận cơ bản",
+              "latex": "$$AX = B \\Rightarrow X = A^{-1}B \\quad | \\quad XA = B \\Rightarrow X = BA^{-1} \\quad | \\quad AXB = C \\Rightarrow X = A^{-1}CB^{-1}$$",
+              "note": "Nguyên tắc sống còn: $A$ đứng bên TRÁI $X$ thì nhân $A^{-1}$ vào bên TRÁI vế kia; $A$ đứng bên PHẢI $X$ thì nhân $A^{-1}$ vào bên PHẢI."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Tính $\\det A$ kiểm tra khả nghịch",
+              "detail": "Nếu $\\det A = 0$ thì kết luận ngay $A$ không khả nghịch và dừng. Nếu $\\det A \\neq 0$ thì chuyển sang bước 2."
+            },
+            {
+              "step": 2,
+              "action": "Lập ma trận phụ hợp $A^*$",
+              "detail": "Tính tất cả các phần bù đại số $A_{ij} = (-1)^{i+j}M_{ij}$, xếp vào bảng rồi CHUYỂN VỊ để thu được $A^*$."
+            },
+            {
+              "step": 3,
+              "action": "Tính $A^{-1}$ và nhân đúng vế để tìm $X$",
+              "detail": "Viết $A^{-1} = \\frac{1}{\\det A}A^*$. Khi giải phương trình ma trận, giữ nguyên phân số $\\frac{1}{\\det A}$ ở ngoài, nhân phần ma trận nguyên trước cho đỡ nhầm phân số."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Quên chuyển vị $(A_{ij})^T$ khi lập ma trận phụ hợp $A^*$ — lỗi sai phổ biến nhất khi làm tự luận cấp $3 \\times 3$!",
+            "Nhân sai thứ tự khi giải phương trình: gặp $XA = B$ lại viết $X = A^{-1}B$ (sai, phải là $X = BA^{-1}$).",
+            "Quên đảo thứ tự trong công thức nghịch đảo của tích: $(AB)^{-1} = B^{-1}A^{-1}$, không phải $A^{-1}B^{-1}$."
+          ],
+          "worked_example": {
+            "problem": "Giải phương trình ma trận $\\begin{pmatrix} 2 & 3 \\\\ 1 & 5 \\end{pmatrix} X = \\begin{pmatrix} 5 & 1 \\\\ 6 & 4 \\end{pmatrix}$.",
+            "solution_steps": [
+              "Bước 1: Đặt $A = \\begin{pmatrix} 2 & 3 \\\\ 1 & 5 \\end{pmatrix}$ và $B = \\begin{pmatrix} 5 & 1 \\\\ 6 & 4 \\end{pmatrix}$. Tính $\\det A = 2\\cdot 5 - 3\\cdot 1 = 7 \\neq 0$, nên $A$ khả nghịch.",
+              "Bước 2: Áp dụng công thức cấp 2 (đổi chỗ chéo chính, đổi dấu chéo phụ): $A^{-1} = \\frac{1}{7} \\begin{pmatrix} 5 & -3 \\\\ -1 & 2 \\end{pmatrix}$.",
+              "Bước 3: Vì $A$ đứng bên trái $X$, nhân $A^{-1}$ vào bên trái hai vế: $X = A^{-1}B = \\frac{1}{7} \\begin{pmatrix} 5 & -3 \\\\ -1 & 2 \\end{pmatrix} \\begin{pmatrix} 5 & 1 \\\\ 6 & 4 \\end{pmatrix}$.",
+              "Bước 4: Nhân hai ma trận: $\\begin{pmatrix} 25-18 & 5-12 \\\\ -5+12 & -1+8 \\end{pmatrix} = \\begin{pmatrix} 7 & -7 \\\\ 7 & 7 \\end{pmatrix}$. Chia cho $7$ ta được kết quả đẹp."
+            ],
+            "final_answer": "$X = \\begin{pmatrix} 1 & -1 \\\\ 1 & 1 \\end{pmatrix}$"
+          }
+        },
+        {
+          "id": "la-c1-t6",
+          "title": "Hạng của ma trận và phương pháp khử Gauss",
+          "intuition": "Hạng của ma trận ($\\operatorname{rank}(A)$) đo 'lượng thông tin thật sự' mà ma trận đó chứa — nói nôm na là số hàng độc lập, không bị trùng lặp hay là bản sao kết hợp của các hàng khác. Thay vì ngồi thử hàng chục định thức con theo định nghĩa, ta dùng phép khử Gauss biến ma trận về dạng bậc thang (hình cái cầu thang số $0$ ở góc dưới bên trái), rồi đếm xem còn lại bao nhiêu hàng khác $0$ — đó chính là hạng!",
+          "core_formulas": [
+            {
+              "label": "Định nghĩa hạng theo định thức con (Định nghĩa 1.10)",
+              "latex": "$$\\operatorname{rank}(A) = k \\iff \\exists \\text{ định thức con cấp } k \\neq 0 \\text{ và mọi định thức con cấp } > k \\text{ đều } = 0$$",
+              "note": "Quy ước $\\operatorname{rank}(\\theta) = 0$. Luôn có $0 \\le \\operatorname{rank}(A) \\le \\min\\{m, n\\}$."
+            },
+            {
+              "label": "Hạng của ma trận bậc thang",
+              "latex": "$$\\operatorname{rank}(A_{\\text{bậc thang}}) = \\text{số hàng khác không của } A$$",
+              "note": "Trong ma trận bậc thang, phần tử khác $0$ đầu tiên của mỗi hàng (hệ số trụ) phải nằm lệch sang phải so với hệ số trụ của hàng ngay trên nó; hàng toàn số $0$ nằm dưới cùng."
+            },
+            {
+              "label": "Định lý 1.4 – Bảo toàn hạng qua biến đổi sơ cấp",
+              "latex": "$$A \\xrightarrow{\\text{biến đổi sơ cấp}} B \\implies \\operatorname{rank}(A) = \\operatorname{rank}(B)$$",
+              "note": "3 phép biến đổi sơ cấp (trên hàng hoặc cột): đổi chỗ 2 hàng, nhân 1 hàng với $k \\neq 0$, cộng $k$ lần hàng này vào hàng khác."
+            },
+            {
+              "label": "Liên hệ nhanh với định thức cho ma trận vuông cấp $n$",
+              "latex": "$$\\det A \\neq 0 \\iff \\operatorname{rank}(A) = n \\quad | \\quad \\det A = 0 \\iff \\operatorname{rank}(A) < n$$",
+              "note": "Cực kỳ hữu ích cho câu hỏi tìm tham số $m$ để ma trận vuông có hạng nhỏ hơn $n$."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Chọn trụ xoay cột đầu tiên khác $0$",
+              "detail": "Nếu $a_{11} = 0$, đổi chỗ hàng 1 với một hàng bên dưới có phần tử cột 1 khác $0$ (ưu tiên số $1$ hoặc $-1$ lên hàng 1 để khỏi dính phân số)."
+            },
+            {
+              "step": 2,
+              "action": "Khử sạch phía dưới trụ xoay về $0$",
+              "detail": "Dùng phép $kH_1 + H_i \\to H_i$ để đưa toàn bộ phần tử dưới $a_{11}$ về $0$."
+            },
+            {
+              "step": 3,
+              "action": "Lặp lại cho hàng 2, hàng 3,... cho đến khi ra bậc thang",
+              "detail": "Che hàng 1 đi, lặp lại bước 1–2 cho phần ma trận còn lại cho tới khi mọi phần tử dưới đường cầu thang đều là $0$. Đếm số hàng khác $0$ để kết luận $\\operatorname{rank}(A)$."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Dừng khử Gauss quá sớm khi hàng 2 và hàng 3 có phần tử đầu khác $0$ nằm CÙNG MỘT CỘT — đó chưa phải ma trận bậc thang nên đếm số hàng khác $0$ sẽ bị sai (dư hạng)!",
+            "Khi biến đổi một hàng $H_i$, lại quên thực hiện trên toàn bộ các phần tử của hàng đó hoặc nhân hàng $H_i$ với số $k = 0$ (cấm tuyệt đối nhân với $0$!).",
+            "Trong bài tìm tham số $m$ để $\\operatorname{rank}(A) = k$, quên xét trường hợp hệ số chia chứa $m$ có thể bằng $0$."
+          ],
+          "worked_example": {
+            "problem": "Tìm hạng của ma trận $A = \\begin{pmatrix} 1 & 1 & 2 & 1 \\\\ 2 & 1 & 2 & -1 \\\\ 3 & 2 & 4 & 0 \\end{pmatrix}$.",
+            "solution_steps": [
+              "Bước 1: Lấy $a_{11} = 1$ làm trụ xoay. Khử cột 1 dưới $a_{11}$ bằng $-2H_1 + H_2 \\to H_2$ và $-3H_1 + H_3 \\to H_3$: $\\begin{pmatrix} 1 & 1 & 2 & 1 \\\\ 0 & -1 & -2 & -3 \\\\ 0 & -1 & -2 & -3 \\end{pmatrix}$.",
+              "Bước 2: Lấy trụ hàng 2 là $-1$. Khử phần tử ngay dưới nó ở hàng 3 bằng $-H_2 + H_3 \\to H_3$: $\\begin{pmatrix} 1 & 1 & 2 & 1 \\\\ 0 & -1 & -2 & -3 \\\\ 0 & 0 & 0 & 0 \\end{pmatrix} = B$.",
+              "Bước 3: Ma trận $B$ đã ở dạng bậc thang và có đúng $2$ hàng khác không (hàng 1 và hàng 2)."
+            ],
+            "final_answer": "$\\operatorname{rank}(A) = 2$"
+          }
+        }
+      ]
+    },
+    {
+      "chapterNumber": 2,
+      "title": "Chương 2: Hệ phương trình tuyến tính",
+      "isEuclid": false,
+      "topics": [
+        {
+          "id": "la-c2-t1",
+          "title": "Khái niệm chung và Định lý Kronecker – Capelli",
+          "intuition": "Một hệ phương trình tuyến tính $m$ phương trình $n$ ẩn thực chất có thể nén gọn vào đúng một phương trình ma trận $Ax = b$. Muốn biết hệ có nghiệm hay 'vô phương cứu chữa' (vô nghiệm), ta ghép cột hệ số tự do $b$ vào bên phải ma trận $A$ thành ma trận mở rộng $\\bar{A} = (A|b)$. Định lý Kronecker – Capelli nói rất ngắn gọn: cột $b$ không làm tăng hạng của $A$ ($\\operatorname{rank}(A) = \\operatorname{rank}(\\bar{A})$) thì hệ có nghiệm; còn nếu cột $b$ làm hạng nhảy lên thêm 1 bậc thì chắc chắn xuất hiện dòng vô lý $0 = d \\neq 0$, hệ vô nghiệm!",
+          "core_formulas": [
+            {
+              "label": "Dạng ma trận và ma trận hệ số mở rộng",
+              "latex": "$$Ax = b, \\quad \\bar{A} = (A \\mid b)_{m \\times (n+1)}$$",
+              "note": "$A$ là ma trận hệ số cỡ $m \\times n$, $x = (x_1, \\dots, x_n)^T$ là cột ẩn, $b = (b_1, \\dots, b_m)^T$ là cột tự do."
+            },
+            {
+              "label": "Định lý 2.1 (Định lý Kronecker – Capelli)",
+              "latex": "$$\\text{Hệ } Ax = b \\text{ có nghiệm} \\iff \\operatorname{rank}(A) = \\operatorname{rank}(\\bar{A})$$",
+              "note": "Nếu $\\operatorname{rank}(A) < \\operatorname{rank}(\\bar{A})$ (thực tế luôn là $\\operatorname{rank}(\\bar{A}) = \\operatorname{rank}(A) + 1$) thì hệ vô nghiệm."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Lập ma trận mở rộng $\\bar{A} = (A|b)$",
+              "detail": "Xếp đúng hệ số của từng ẩn $x_1, x_2, \\dots, x_n$ theo đúng cột; ẩn nào khuyết trong phương trình thì điền số $0$, ngăn cách cột tự do $b$ bằng gạch dọc."
+            },
+            {
+              "step": 2,
+              "action": "Khử Gauss trên hàng của $\\bar{A}$ về dạng bậc thang $\\bar{C} = (C|d)$",
+              "detail": "Chỉ dùng biến đổi sơ cấp theo hàng để đưa phần $A$ về dạng bậc thang $C$."
+            },
+            {
+              "step": 3,
+              "action": "So sánh $\\operatorname{rank}(A)$ và $\\operatorname{rank}(\\bar{A})$",
+              "detail": "Đếm số hàng khác $0$ của $C$ (là $\\operatorname{rank}(A)$) và của cả $\\bar{C}$ (là $\\operatorname{rank}(\\bar{A})$) để kết luận sự tồn tại nghiệm."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Viết sai ma trận $A$ do quên điền số $0$ vào vị trí các ẩn bị khuyết hoặc quên chuyển hạng tử tự do sang vế phải trước khi lập cột $b$.",
+            "Hiểu nhầm rằng $\\operatorname{rank}(A) = \\operatorname{rank}(\\bar{A})$ là đủ để hệ có nghiệm duy nhất — sai! Đẳng thức đó chỉ đảm bảo hệ CÓ NGHIỆM (có thể duy nhất hoặc vô số nghiệm).",
+            "Đổi chỗ hai cột của ma trận mở rộng $\\bar{A}$ mà quên rằng đổi cột làm xáo trộn thứ tự các ẩn, thậm chí đổi nhầm cột tự do $b$ vào bên trong $A$."
+          ],
+          "worked_example": {
+            "problem": "Kiểm tra sự tồn tại nghiệm của hệ: $\\begin{cases} -2x_1 + x_2 + x_3 = 1 \\\\ x_1 - 2x_2 + x_3 = 1 \\\\ x_1 + x_2 - 2x_3 = 1 \\end{cases}$.",
+            "solution_steps": [
+              "Bước 1: Lập ma trận mở rộng $\\bar{A} = \\left(\\begin{array}{ccc|c} -2 & 1 & 1 & 1 \\\\ 1 & -2 & 1 & 1 \\\\ 1 & 1 & -2 & 1 \\end{array}\\right)$.",
+              "Bước 2: Đổi chỗ $H_1 \\leftrightarrow H_2$ để đưa số $1$ lên góc trên trái: $\\left(\\begin{array}{ccc|c} 1 & -2 & 1 & 1 \\\\ -2 & 1 & 1 & 1 \\\\ 1 & 1 & -2 & 1 \\end{array}\\right)$.",
+              "Bước 3: Khử cột 1 bằng $2H_1 + H_2 \\to H_2$ và $-H_1 + H_3 \\to H_3$: $\\left(\\begin{array}{ccc|c} 1 & -2 & 1 & 1 \\\\ 0 & -3 & 3 & 3 \\\\ 0 & 3 & -3 & 0 \\end{array}\\right)$.",
+              "Bước 4: Cộng $H_2 + H_3 \\to H_3$: $\\left(\\begin{array}{ccc|c} 1 & -2 & 1 & 1 \\\\ 0 & -3 & 3 & 3 \\\\ 0 & 0 & 0 & 3 \\end{array}\\right) = (C|d)$.",
+              "Bước 5: Ta có $\\operatorname{rank}(A) = \\operatorname{rank}(C) = 2$, nhưng $\\operatorname{rank}(\\bar{A}) = \\operatorname{rank}(\\bar{C}) = 3$. Vì $2 \\neq 3$, theo định lý Kronecker – Capelli hệ vô nghiệm."
+            ],
+            "final_answer": "Hệ phương trình vô nghiệm (vì $\\operatorname{rank}(A) = 2 \\neq 3 = \\operatorname{rank}(\\bar{A})$)."
+          }
+        },
+        {
+          "id": "la-c2-t2",
+          "title": "Phương pháp Cramer",
+          "intuition": "Phương pháp Cramer là 'đặc sản' dành riêng cho các hệ vuông (số phương trình bằng đúng số ẩn) và đẹp nhất khi ma trận hệ số có định thức $D = \\det A \\neq 0$. Khi đó hệ chắc chắn có duy nhất một nghiệm, và mỗi ẩn $x_j$ chỉ việc tính tỷ số $D_j / D$, trong đó $D_j$ nhận được bằng cách 'nhấc' cột hệ số thứ $j$ ra và 'nhét' cột vế phải $b$ vào đúng chỗ đó.",
+          "core_formulas": [
+            {
+              "label": "Điều kiện hệ Cramer (Định nghĩa 2.2)",
+              "latex": "$$A \\text{ là ma trận vuông cấp } n \\text{ và } D = \\det(A) \\neq 0$$",
+              "note": "Nếu $D = 0$ thì KHÔNG phải hệ Cramer và không được chia cho $D$."
+            },
+            {
+              "label": "Công thức nghiệm Cramer (Định lý 2.2)",
+              "latex": "$$x_j = \\frac{D_j}{D}, \\quad j = 1, 2, \\dots, n$$",
+              "note": "$D_j$ là định thức thu được từ $A$ sau khi thay cột thứ $j$ bằng cột tự do $b$."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Tính định thức chính $D = \\det A$",
+              "detail": "Kiểm tra $A$ có vuông không và tính $D$. Nếu $D \\neq 0$ thì khẳng định hệ là hệ Cramer, có nghiệm duy nhất."
+            },
+            {
+              "step": 2,
+              "action": "Tính các định thức phụ $D_1, D_2, \\dots, D_n$",
+              "detail": "Lần lượt thay cột 1, cột 2, ..., cột $n$ của $A$ bằng cột tự do $b$ rồi tính từng định thức."
+            },
+            {
+              "step": 3,
+              "action": "Tính nghiệm và thử lại",
+              "detail": "Chia $x_j = D_j / D$, rút gọn phân số và thay nhanh vào một phương trình gốc để chắc chắn không tính nhầm dấu."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Thay nhầm HÀNG thứ $j$ thay vì CỘT thứ $j$ khi lập $D_j$ — sai hoàn toàn!",
+            "Kết luận vội vàng rằng $D = 0$ thì hệ vô nghiệm — SAI! Khi $D = 0$, hệ vẫn có thể VÔ SỐ NGHIỆM (cần khử Gauss để kiểm tra thêm).",
+            "Quên rằng hệ Cramer chỉ áp dụng khi số phương trình bằng số ẩn ($m = n$)."
+          ],
+          "worked_example": {
+            "problem": "Giải hệ phương trình bằng phương pháp Cramer: $\\begin{cases} x_1 + 3x_2 + 2x_3 = 1 \\\\ 2x_1 + x_2 + 3x_3 = 0 \\\\ 3x_1 + 2x_2 + x_3 = -1 \\end{cases}$.",
+            "solution_steps": [
+              "Bước 1: Tính định thức chính $D = \\begin{vmatrix} 1 & 3 & 2 \\\\ 2 & 1 & 3 \\\\ 3 & 2 & 1 \\end{vmatrix} = (1 + 27 + 8) - (6 + 6 + 6) = 18 \\neq 0$. Vậy đây là hệ Cramer có nghiệm duy nhất.",
+              "Bước 2: Thay cột 1 bằng $(1, 0, -1)^T$: $D_1 = \\begin{vmatrix} 1 & 3 & 2 \\\\ 0 & 1 & 3 \\\\ -1 & 2 & 1 \\end{vmatrix} = (1 - 9 + 0) - (-2 + 6 + 0) = -12$.",
+              "Bước 3: Thay cột 2 bằng $(1, 0, -1)^T$: $D_2 = \\begin{vmatrix} 1 & 1 & 2 \\\\ 2 & 0 & 3 \\\\ 3 & -1 & 1 \\end{vmatrix} = (0 + 9 - 4) - (0 - 3 + 2) = 6$.",
+              "Bước 4: Thay cột 3 bằng $(1, 0, -1)^T$: $D_3 = \\begin{vmatrix} 1 & 3 & 1 \\\\ 2 & 1 & 0 \\\\ 3 & 2 & -1 \\end{vmatrix} = (-1 + 0 + 4) - (3 + 0 - 6) = 6$.",
+              "Bước 5: Tính nghiệm: $x_1 = \\frac{-12}{18} = -\\frac{2}{3}$, $x_2 = \\frac{6}{18} = \\frac{1}{3}$, $x_3 = \\frac{6}{18} = \\frac{1}{3}$."
+            ],
+            "final_answer": "$(x_1, x_2, x_3) = \\left(-\\frac{2}{3}, \\frac{1}{3}, \\frac{1}{3}\\right)$"
+          }
+        },
+        {
+          "id": "la-c2-t3",
+          "title": "Phương pháp khử Gauss và biện luận số nghiệm",
+          "intuition": "Khử Gauss là 'vũ khí vạn năng' giải được mọi loại hệ phương trình tuyến tính (vuông hay chữ nhật, có tham số hay không). Bạn cứ biến đổi sơ cấp trên các hàng của $\\bar{A} = (A|b)$ cho đến khi phần $A$ thành hình bậc thang, rồi nhìn vào hai thứ: có hàng nào dạng $(0 \\dots 0 \\mid d \\neq 0)$ không (nếu có thì vô nghiệm), và số hàng khác $0$ là $r$ so với số ẩn $n$ (nếu $r = n$ thì 1 nghiệm duy nhất, nếu $r < n$ thì dư ra $n-r$ ẩn tự do nên vô số nghiệm).",
+          "core_formulas": [
+            {
+              "label": "3 trường hợp biện luận số nghiệm sau khi đưa $\\bar{A} \\to \\bar{C} = (C|d)$",
+              "latex": "$$\\begin{cases} r(A) < r(\\bar{A}) & \\Rightarrow \\text{Vô nghiệm} \\\\ r(A) = r(\\bar{A}) = n & \\Rightarrow \\text{Nghiệm duy nhất} \\\\ r(A) = r(\\bar{A}) = r < n & \\Rightarrow \\text{Vô số nghiệm (có } n - r \\text{ ẩn tự do)} \\end{cases}$$",
+              "note": "$n$ là tổng số ẩn của hệ, $r = \\operatorname{rank}(A)$ là số hàng khác $0$ của phần $C$."
+            },
+            {
+              "label": "Phân biệt ẩn cơ sở (ẩn chính) và ẩn tự do (ẩn phụ)",
+              "latex": "$$\\text{Số ẩn cơ sở} = r, \\quad \\text{Số ẩn tự do} = n - r$$",
+              "note": "Ẩn gắn với các hệ số đầu dẫn (trụ xoay) của bậc thang là ẩn cơ sở; các ẩn còn lại là ẩn tự do (cho nhận giá trị tùy ý trong $\\mathbb{R}$)."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Lập $\\bar{A} = (A|b)$ và khử Gauss CHỈ BẰNG HÀNG",
+              "detail": "Thực hiện đổi chỗ 2 hàng, nhân 1 hàng với $\\lambda \\neq 0$, hoặc cộng $k$ lần hàng này vào hàng khác để đưa $\\bar{A}$ về bậc thang $\\bar{C} = (C|d)$. Tuyệt đối không biến đổi cột!"
+            },
+            {
+              "step": 2,
+              "action": "Biện luận (nếu có tham số)",
+              "detail": "Xét các giá trị tham số làm phần tử ở hàng cuối của $C$ hoặc cột $d$ bằng $0$ hay khác $0$, rồi so sánh $r(A), r(\\bar{A}), n$."
+            },
+            {
+              "step": 3,
+              "action": "Viết lại hệ bậc thang và giải ngược từ dưới lên",
+              "detail": "Chuyển tất cả các ẩn tự do sang vế phải, rồi giải lần lượt các ẩn cơ sở từ phương trình cuối ngược lên phương trình đầu."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Lỡ tay dùng phép biến đổi SƠ CẤP TRÊN CỘT khi giải hệ — điều này làm hỏng nghiệm của hệ phương trình!",
+            "Quên không biến đổi cột tự do $b$ cùng lúc với các hàng của $A$.",
+            "Trong bài giải và biện luận có tham số $a$, chọn sai ẩn tự do (lấy ẩn cơ sở làm ẩn tự do khiến hệ rút ra bị mâu thuẫn hoặc thiếu nghiệm)."
+          ],
+          "worked_example": {
+            "problem": "Giải và biện luận theo tham số $a$: $\\begin{cases} x_1 + x_2 + x_3 - x_4 = 2 \\\\ 2x_1 + 3x_2 + 2x_3 + 4x_4 = 6 \\\\ 5x_1 + 7x_2 + 5x_3 + 7x_4 = a \\end{cases}$.",
+            "solution_steps": [
+              "Bước 1: Lập ma trận mở rộng $\\bar{A} = \\left(\\begin{array}{cccc|c} 1 & 1 & 1 & -1 & 2 \\\\ 2 & 3 & 2 & 4 & 6 \\\\ 5 & 7 & 5 & 7 & a \\end{array}\\right)$.",
+              "Bước 2: Khử cột 1 ($-2H_1 + H_2 \\to H_2$, $-5H_1 + H_3 \\to H_3$): $\\left(\\begin{array}{cccc|c} 1 & 1 & 1 & -1 & 2 \\\\ 0 & 1 & 0 & 6 & 2 \\\\ 0 & 2 & 0 & 12 & a-10 \\end{array}\\right)$.",
+              "Bước 3: Khử hàng 3 bằng $-2H_2 + H_3 \\to H_3$: $\\left(\\begin{array}{cccc|c} 1 & 1 & 1 & -1 & 2 \\\\ 0 & 1 & 0 & 6 & 2 \\\\ 0 & 0 & 0 & 0 & a-14 \\end{array}\\right)$.",
+              "Bước 4: Biện luận: Nếu $a \\neq 14$ thì $r(A) = 2 \\neq 3 = r(\\bar{A})$ nên hệ vô nghiệm. Nếu $a = 14$ thì $r(A) = r(\\bar{A}) = 2 < 4$ nên hệ có vô số nghiệm phụ thuộc $4-2=2$ ẩn tự do là $x_3, x_4 \\in \\mathbb{R}$.",
+              "Bước 5: Với $a = 14$, hệ tương đương $\\begin{cases} x_1 + x_2 = 2 - x_3 + x_4 \\\\ x_2 = 2 - 6x_4 \\end{cases} \\Leftrightarrow \\begin{cases} x_1 = -x_3 + 7x_4 \\\\ x_2 = 2 - 6x_4 \\\\ x_3, x_4 \\in \\mathbb{R} \\end{cases}$."
+            ],
+            "final_answer": "Với $a \\neq 14$: vô nghiệm. Với $a = 14$: $(x_1, x_2, x_3, x_4) = (-x_3 + 7x_4,\\; 2 - 6x_4,\\; x_3,\\; x_4)$ với $x_3, x_4 \\in \\mathbb{R}$."
+          }
+        },
+        {
+          "id": "la-c2-t4",
+          "title": "Hệ phương trình tuyến tính thuần nhất và hệ nghiệm cơ bản",
+          "intuition": "Hệ thuần nhất là hệ có toàn bộ vế phải bằng $0$ ($Ax = \\theta$). Hệ này KHÔNG BAO GIỜ vô nghiệm vì bộ toàn số $0$ ($x = \\theta$, gọi là nghiệm tầm thường) lúc nào cũng đúng. Câu hỏi quan trọng nhất là: ngoài số $0$ ra, hệ còn nghiệm nào khác (nghiệm không tầm thường) không? Câu trả lời: có nghiệm không tầm thường khi và chỉ khi có ít nhất một ẩn tự do ($r < n$), và khi đó mọi nghiệm đều được 'lắp ghép' từ $n - r$ véc tơ nghiệm gốc gọi là hệ nghiệm cơ bản.",
+          "core_formulas": [
+            {
+              "label": "Điều kiện có nghiệm không tầm thường của hệ $Ax = \\theta$",
+              "latex": "$$\\text{Có nghiệm } x \\neq \\theta \\iff \\operatorname{rank}(A) < n$$",
+              "note": "Nếu $A$ là ma trận vuông cấp $n$ (Định lý 2.3): có nghiệm không tầm thường $\\iff \\det A = 0$."
+            },
+            {
+              "label": "Cấu trúc nghiệm tổng quát và hệ nghiệm cơ bản",
+              "latex": "$$x = \\lambda_1 u_1 + \\lambda_2 u_2 + \\dots + \\lambda_{n-r} u_{n-r}, \\quad (\\lambda_1, \\dots, \\lambda_{n-r} \\in \\mathbb{R})$$",
+              "note": "Tập $\\{u_1, u_2, \\dots, u_{n-r}\\}$ gồm đúng $n-r$ nghiệm riêng độc lập gọi là hệ nghiệm cơ bản."
+            },
+            {
+              "label": "Tính chất đóng kín của tập nghiệm (Mệnh đề 2.1)",
+              "latex": "$$Au = \\theta, Av = \\theta \\implies A(u+v) = \\theta \\text{ và } A(\\lambda u) = \\theta$$",
+              "note": "Tổng hai nghiệm và tích một nghiệm với số thực vẫn là nghiệm của hệ thuần nhất."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Khử Gauss trên ma trận hệ số $A$ (bỏ qua cột $0$)",
+              "detail": "Vì vế phải toàn số $0$ nên biến đổi hàng không bao giờ làm thay đổi cột $0$, ta chỉ cần khử Gauss trên $A$ về bậc thang $C$."
+            },
+            {
+              "step": 2,
+              "action": "Giải ẩn cơ sở theo $n-r$ ẩn tự do",
+              "detail": "Nếu $r = n$ thì kết luận ngay nghiệm duy nhất $x = \\theta$. Nếu $r < n$, biểu diễn các ẩn cơ sở theo $n-r$ ẩn tự do."
+            },
+            {
+              "step": 3,
+              "action": "Tách nhân tử ẩn tự do để rút ra hệ nghiệm cơ bản",
+              "detail": "Viết cột nghiệm $x$ thành tổng các tích giữa từng ẩn tự do với véc tơ cột tương ứng (tương đương việc lần lượt cho một ẩn tự do bằng $1$, các ẩn tự do còn lại bằng $0$)."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Nhầm lẫn câu hỏi: hệ có 'nghiệm duy nhất' khi $\\det A \\neq 0$ (chính là $x=\\theta$), còn có 'nghiệm không tầm thường' khi $\\det A = 0$.",
+            "Đếm sai số véc tơ trong hệ nghiệm cơ bản: số véc tơ luôn bằng $n - r$ (số ẩn trừ hạng), không phải bằng $r$ hay $m - r$!",
+            "Viết thiếu các ẩn tự do trong tọa độ véc tơ $u_i$ (ví dụ nếu $x_3, x_4$ là ẩn tự do thì trong $u_1$ ứng với $x_3$, vị trí thứ 3 phải là $1$ và vị trí thứ 4 phải là $0$)."
+          ],
+          "worked_example": {
+            "problem": "Tìm hệ nghiệm cơ bản và nghiệm tổng quát của hệ thuần nhất: $\\begin{cases} x_1 + x_2 + 2x_3 - 3x_4 = 0 \\\\ x_1 - x_2 + 4x_3 + 5x_4 = 0 \\end{cases}$.",
+            "solution_steps": [
+              "Bước 1: Khử Gauss ma trận hệ số $A = \\begin{pmatrix} 1 & 1 & 2 & -3 \\\\ 1 & -1 & 4 & 5 \\end{pmatrix} \\xrightarrow{-H_1+H_2\\to H_2} \\begin{pmatrix} 1 & 1 & 2 & -3 \\\\ 0 & -2 & 2 & 8 \\end{pmatrix}$.",
+              "Bước 2: Có $r = 2 < n = 4$, nên có $4 - 2 = 2$ ẩn tự do là $x_3, x_4 \\in \\mathbb{R}$.",
+              "Bước 3: Giải ngược: từ hàng 2 có $-2x_2 + 2x_3 + 8x_4 = 0 \\Rightarrow x_2 = x_3 + 4x_4$. Thay lên hàng 1: $x_1 = -x_2 - 2x_3 + 3x_4 = -3x_3 - x_4$.",
+              "Bước 4: Tách theo $x_3, x_4$: $x = \\begin{pmatrix} -3x_3 - x_4 \\\\ x_3 + 4x_4 \\\\ x_3 \\\\ x_4 \\end{pmatrix} = x_3 \\begin{pmatrix} -3 \\\\ 1 \\\\ 1 \\\\ 0 \\end{pmatrix} + x_4 \\begin{pmatrix} -1 \\\\ 4 \\\\ 0 \\\\ 1 \\end{pmatrix}$."
+            ],
+            "final_answer": "Hệ nghiệm cơ bản $\\{u_1 = (-3, 1, 1, 0)^T,\\; u_2 = (-1, 4, 0, 1)^T\\}$; nghiệm tổng quát $x = \\lambda_1 u_1 + \\lambda_2 u_2$ ($\\lambda_1, \\lambda_2 \\in \\mathbb{R}$)."
+          }
+        },
+        {
+          "id": "la-c2-t5",
+          "title": "Cấu trúc nghiệm của hệ phương trình tuyến tính không thuần nhất",
+          "intuition": "Hãy hình dung tập nghiệm của hệ thuần nhất $Ax = \\theta$ là một đường thẳng (hoặc mặt phẳng) đi qua gốc tọa độ $O$. Khi bạn đổi vế phải từ $0$ thành $b \\neq \\theta$, tập nghiệm mới chẳng qua chỉ là đường thẳng/mặt phẳng đó được 'nhấc bổng và tịnh tiến' đi một đoạn bằng đúng một nghiệm riêng $u_0$ nào đó. Vì vậy công thức cấu trúc cực kỳ gọn: Nghiệm tổng quát không thuần nhất = 1 nghiệm riêng $u_0$ + nghiệm tổng quát của hệ thuần nhất tương ứng.",
+          "core_formulas": [
+            {
+              "label": "Công thức cấu trúc nghiệm tổng quát của hệ $Ax = b$ ($b \\neq \\theta$)",
+              "latex": "$$x = u_0 + \\lambda_1 u_1 + \\lambda_2 u_2 + \\dots + \\lambda_{n-r} u_{n-r}, \\quad (\\lambda_1, \\dots, \\lambda_{n-r} \\in \\mathbb{R})$$",
+              "note": "$u_0$ là MỘT nghiệm riêng bất kỳ của $Ax = b$; $\\{u_1, \\dots, u_{n-r}\\}$ là hệ nghiệm cơ bản của hệ thuần nhất tương ứng $Ax = \\theta$."
+            },
+            {
+              "label": "Hiệu hai nghiệm riêng của hệ không thuần nhất",
+              "latex": "$$Au_0 = b, Av_0 = b \\implies A(u_0 - v_0) = \\theta$$",
+              "note": "Hiệu của hai nghiệm bất kỳ của hệ $Ax = b$ luôn là một nghiệm của hệ thuần nhất $Ax = \\theta$."
+            }
+          ],
+          "how_to_solve": [
+            {
+              "step": 1,
+              "action": "Giải hệ $Ax = b$ bằng khử Gauss đến dạng công thức nghiệm",
+              "detail": "Đưa $\\bar{A} = (A|b)$ về bậc thang, kiểm tra điều kiện có nghiệm và biểu diễn các ẩn cơ sở theo các ẩn tự do."
+            },
+            {
+              "step": 2,
+              "action": "Tách riêng phần hằng số và phần chứa ẩn tự do",
+              "detail": "Phần hằng số tự do (khi cho toàn bộ ẩn tự do bằng $0$) chính là một nghiệm riêng $u_0$."
+            },
+            {
+              "step": 3,
+              "action": "Gom hệ số trước mỗi ẩn tự do",
+              "detail": "Các véc tơ đi kèm mỗi ẩn tự do chính là hệ nghiệm cơ bản $u_1, \\dots, u_{n-r}$ của hệ thuần nhất $Ax = \\theta$. Ghép lại thành $x = u_0 + \\sum \\lambda_i u_i$."
+            }
+          ],
+          "casio_tip": "",
+          "common_traps": [
+            "Nghĩ rằng tổng hai nghiệm của hệ không thuần nhất $Ax = b$ vẫn là nghiệm của $Ax = b$ — SAI! $A(u+v) = b + b = 2b \\neq b$. Chỉ có HIỆU hai nghiệm mới là nghiệm của hệ thuần nhất $Ax = \\theta$.",
+            "Bối rối khi thấy đáp án của bạn ra $u_0$ khác với đáp án sách giáo khoa: $u_0$ không duy nhất! Miễn là $Au_0 = b$ và phần hệ nghiệm cơ bản sinh cùng không gian nghiệm thì cả hai đáp án đều đúng hoàn toàn."
+          ],
+          "worked_example": {
+            "problem": "Viết công thức cấu trúc nghiệm của hệ không thuần nhất: $\\begin{cases} x_1 + x_2 + x_3 = 3 \\\\ 2x_1 + 3x_2 + x_3 = 7 \\end{cases}$.",
+            "solution_steps": [
+              "Bước 1: Lập $\\bar{A} = \\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 3 \\\\ 2 & 3 & 1 & 7 \\end{array}\\right) \\xrightarrow{-2H_1 + H_2 \\to H_2} \\left(\\begin{array}{ccc|c} 1 & 1 & 1 & 3 \\\\ 0 & 1 & -1 & 1 \\end{array}\\right)$.",
+              "Bước 2: Có $r = 2 < n = 3$, chọn $x_3 \\in \\mathbb{R}$ làm ẩn tự do.",
+              "Bước 3: Từ hàng 2: $x_2 = 1 + x_3$. Thay lên hàng 1: $x_1 = 3 - x_2 - x_3 = 3 - (1 + x_3) - x_3 = 2 - 2x_3$.",
+              "Bước 4: Tách phần hằng số và phần chứa $x_3$: $x = \\begin{pmatrix} 2 - 2x_3 \\\\ 1 + x_3 \\\\ x_3 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 1 \\\\ 0 \\end{pmatrix} + x_3 \\begin{pmatrix} -2 \\\\ 1 \\\\ 1 \\end{pmatrix}$."
+            ],
+            "final_answer": "$x = (2, 1, 0)^T + \\lambda(-2, 1, 1)^T$ với $\\lambda \\in \\mathbb{R}$ (trong đó $u_0 = (2, 1, 0)^T$, hệ nghiệm cơ bản $\\{(-2, 1, 1)^T\\}$)."
+          }
+        }
+      ]
+    }
+  ]
+}

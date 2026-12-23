@@ -40,6 +40,11 @@ body {
   font-size: 1.08em;
 }
 
+/* Phông KaTeX thiếu nhiều chữ Việt có dấu nên \text{…} bị trộn hai phông; dùng hẳn phông chữ của trang */
+.theory-lesson .katex .text .mord:not(.mathnormal) {
+  font-family: var(--font-serif);
+}
+
 /* Thẻ câu hỏi: lề đỏ như vở ô ly */
 .paper-margin {
   background-image: linear-gradient(

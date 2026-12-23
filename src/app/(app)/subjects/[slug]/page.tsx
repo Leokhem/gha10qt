@@ -8,6 +8,7 @@ import { canUseEuclid } from "@/lib/data/auth";
 import { listMyAttempts } from "@/lib/data/exams";
 import { getPracticeCatalog } from "@/lib/data/practice";
 import { getSubjectBySlug } from "@/lib/data/subjects";
+import { getTheory } from "@/lib/data/theory";
 import { blueprintMaxScore } from "@/lib/exam/blueprint";
 import { formatDateTime, formatDuration, formatScore, scoringLabel } from "@/lib/exam/format";
 import { LINALG_SLUG } from "@/lib/exam/linalg-options";
@@ -16,6 +17,7 @@ import type { BlueprintPart, EngineType, Subject } from "@/lib/types/exam";
 import { LinalgExamForm } from "./linalg-exam-form";
 import { PracticePanel } from "./practice-panel";
 import { StartExamForm } from "./start-exam-form";
+import { SubjectTabs } from "./subject-tabs";
 
 export const metadata: Metadata = { title: "Môn học" };
 
@@ -31,7 +33,7 @@ const ENGINE_LABEL: Record<EngineType, string> = {
   hybrid: "đề sinh tự động theo ma trận, bổ sung từ ngân hàng câu hỏi",
 };
 
-export default function SubjectPage({ params }: PageProps<"/subjects/[slug]">) {
+export default function SubjectPage({ params, searchParams }: PageProps<"/subjects/[slug]">) {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 pt-8 pb-20">
       <Suspense
@@ -43,21 +45,31 @@ export default function SubjectPage({ params }: PageProps<"/subjects/[slug]">) {
           </div>
         }
       >
-        <SubjectDetail params={params} />
+        <SubjectDetail params={params} searchParams={searchParams} />
       </Suspense>
     </main>
   );
 }
 
-async function SubjectDetail({ params }: { params: Promise<{ slug: string }> }) {
+async function SubjectDetail({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   await connection();
   const { slug } = await params;
+  const { chuong } = await searchParams;
   const subject = await getSubjectBySlug(slug);
   if (!subject) notFound();
 
   const blueprint = subject.examConfig;
   const active = subject.status === "active" && blueprint !== null;
   const practice = active ? await getPracticeCatalog(slug) : null;
+  // ?chuong=… (từ nút "Luyện đề chương này ngay" của trang lý thuyết): chọn sẵn chương ở phần luyện tập.
+  const practiceChapter = practice?.chapters.find((c) => c.key === chuong)?.key;
+  const theory = active ? await getTheory(slug) : null;
   const attempts = active ? await listMyAttempts({ subjectSlug: slug }) : [];
   const ongoing = attempts.find((a) => a.isLive);
   const isLinalg = slug === LINALG_SLUG;
@@ -105,6 +117,8 @@ async function SubjectDetail({ params }: { params: Promise<{ slug: string }> }) 
           </p>
         </div>
       </div>
+
+      {theory && <SubjectTabs slug={slug} current="practice" />}
 
       {!active ? (
         <Card className="mt-10 flex flex-col items-center px-6 py-16 text-center">
@@ -237,7 +251,13 @@ async function SubjectDetail({ params }: { params: Promise<{ slug: string }> }) 
       )}
 
       {practice && (
-        <PracticePanel slug={subject.slug} chapters={publicChapters(practice)} hasDifficulty={practice.hasDifficulty} />
+        <PracticePanel
+          key={practiceChapter}
+          slug={subject.slug}
+          chapters={publicChapters(practice)}
+          hasDifficulty={practice.hasDifficulty}
+          initialChapter={practiceChapter}
+        />
       )}
     </>
   );
