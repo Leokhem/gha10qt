@@ -83,14 +83,14 @@
       "exam_config": {
         "duration_minutes": 60,
         "max_score": 10,
-        "note": "Barem tạm tính 2–4–4",
+        "note": "Barem 4–4–2",
         "sections": [
           {
             "id": "part1",
             "title": "Phần I: Trắc nghiệm nhiều lựa chọn",
             "type": "mcq",
             "count": 8,
-            "points_each": 0.25
+            "points_each": 0.5
           },
           {
             "id": "part2",
@@ -112,7 +112,7 @@
             "title": "Phần III: Trả lời ngắn",
             "type": "short_answer",
             "count": 4,
-            "points_each": 1.0
+            "points_each": 0.5
           }
         ]
       },

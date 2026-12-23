@@ -46,6 +46,12 @@ Dashboard → môn học → Phòng thi → Xem lại lời giải.
      ('sv002@truong.edu.vn', '20230002', 'Trần Thị B');
    ```
    Email phải viết thường, MSSV viết hoa (có ràng buộc CHECK).
+5. (Tùy chọn) Mở Không gian Euclid của môn ĐSTT cho sinh viên Tự động hóa. Mặc định là `false`; chỉ sửa được
+   bằng SQL Editor hoặc service_role:
+   ```sql
+   update public.class_whitelist set include_euclid = true
+   where email = lower('sv001@truong.edu.vn') returning email, include_euclid;
+   ```
 
 ### Luồng đăng nhập 2 bước (không cần mở email)
 
@@ -88,6 +94,7 @@ supabase/
   migrations/…_init_exam_schema.sql
   migrations/…_generator_engine.sql # engine_type, snapshot đề, báo lỗi câu sinh tự động
   migrations/…_subject_metadata.sql # mã HP, tên EN, khối, ngôn ngữ, tự chọn, học trước, features
+  migrations/…_euclid_access.sql    # cờ include_euclid, thông tin tái tạo câu trong báo lỗi, barem ĐSTT 4–4–2
   seed.sql                         # sinh tự động từ docs/specs/subjects_seed.json + src/data
 ```
 
@@ -117,11 +124,11 @@ Văn bản dùng `$…$` / `$$…$$` cho LaTeX và `**…**` để in đậm.
 
 | Bảng | anon | authenticated (sinh viên) |
 | --- | --- | --- |
-| `class_whitelist` | ✗ | ✗ — không grant, không policy |
+| `class_whitelist` | ✗ | ✗ — không grant, không policy (gồm cả cờ `include_euclid`) |
 | `subjects` | ✗ | đọc, nếu là thành viên lớp |
 | `questions` | ✗ | đọc **các cột public** của câu nằm trong bài thi của chính mình; `answer_key`, `solution` bị thu hồi quyền theo cột |
 | `exam_attempts` | ✗ | đọc bài của mình **trừ cột `answer_snapshot`** (thu hồi quyền theo cột); chỉ `UPDATE (answers)` khi còn giờ (+30 giây ân hạn) |
-| `question_reports` | ✗ | tạo báo lỗi cho câu trong bài thi của mình — câu ngân hàng (`question_id`) hoặc câu sinh tự động (`generated_question_id`, phải có trong snapshot của lượt thi); 1 báo lỗi mở/câu; đọc báo lỗi của mình |
+| `question_reports` | ✗ | tạo báo lỗi cho câu trong bài thi của mình — câu ngân hàng (`question_id`) hoặc câu sinh tự động (`generated_question_id`, phải có trong snapshot của lượt thi); 1 báo lỗi mở/câu; đọc báo lỗi của mình, trừ `seed`, `template_id`, `question_snapshot`… (đủ để dựng lại đáp án nên chỉ server ghi/đọc) |
 
 Tạo bài, bốc đề, chấm điểm, đọc lời giải: server dùng secret key **sau khi** kiểm tra quyền sở hữu
 và bài đã nộp. Client không bao giờ nhận đáp án trước khi nộp.
@@ -133,9 +140,9 @@ và bài đã nộp. Client không bao giờ nhận đáp án trước khi nộp
 | Môn | Thời gian | Cấu trúc | Nguồn đề (`engine_type`) |
 | --- | --- | --- | --- |
 | Giải tích (BS0.003.2) | 50 phút | Phần I: 40 câu trắc nghiệm × 0,25đ = 10đ | `generator` |
-| Đại số tuyến tính (BS0.102.2) | 60 phút | Phần I: 8 câu trắc nghiệm × 0,25đ = 2đ · Phần II: 4 câu đúng/sai × 1đ, lũy tiến 1/2/3/4 ý = 0,1/0,25/0,5/1đ = 4đ · Phần III: 4 câu trả lời ngắn × 1đ = 4đ | `generator` |
+| Đại số tuyến tính (BS0.102.2) | 60 phút | Phần I: 8 câu trắc nghiệm × 0,5đ = 4đ · Phần II: 4 câu đúng/sai × 1đ, lũy tiến 1/2/3/4 ý = 0,1/0,25/0,5/1đ = 4đ · Phần III: 4 câu trả lời ngắn × 0,5đ = 2đ | `generator` |
 
-`exam_config.scoringNote` (tùy chọn) hiện cạnh tổng điểm — ĐSTT dùng *"Barem tạm tính 2–4–4"*. Màn hình
+`exam_config.scoringNote` (tùy chọn) hiện cạnh tổng điểm (hiện chưa môn nào dùng). Màn hình
 kết quả hiển thị điểm từng Phần kèm số câu đúng (trắc nghiệm, trả lời ngắn) hoặc số ý đúng (đúng/sai, /16 ý).
 Môn `bank` mà ngân hàng ít câu hơn cấu trúc thì lấy hết số câu hiện có.
 
@@ -154,7 +161,10 @@ ma trận, thiếu thì bù từ ngân hàng). Bộ generator đăng ký theo sl
 - Giải tích: 24 dạng, 40 câu chia 14 – 10 – 8 – 8 theo 4 chương. **Điều chỉnh so với spec:** bỏ Dạng 1.9
   (tích phân xác định & suy rộng loại 1), Dạng 1.8 tăng lên 2 câu (1 đổi biến phi tuyến + 1 từng phần).
   Mỗi câu sinh ngược từ đáp án đẹp, 3 phương án nhiễu lấy từ lỗi sai phổ biến, lời giải từng bước bằng LaTeX.
-- ĐSTT chưa có bộ generator nên đang dùng `bank`. Viết bộ generator mới: tạo
+- ĐSTT: đề 4–4–2 lấy từ `src/lib/math/linear-algebra` qua `src/lib/generators/linalg-exam.ts`, có hai mức
+  `standard_plus` / `hard`. Tài khoản có `include_euclid` được chọn gộp Euclid (4/16 câu), bỏ Euclid hoặc luyện riêng
+  Euclid; server kiểm tra lại quyền khi tạo đề. Xem trước giao diện này bằng `PREVIEW_INCLUDE_EUCLID=true`.
+- Viết bộ generator cho môn mới: tạo
   `src/lib/generators/<môn>/`, khai báo `GeneratorSuite`, đăng ký trong `GENERATOR_SUITES`, rồi
   `update subjects set engine_type = 'generator' where slug = '…';`.
 
@@ -165,6 +175,7 @@ ma trận, thiếu thì bù từ ngân hàng). Bộ generator đăng ký theo sl
   chặn JSON sai dạng), hoặc thêm vào `src/data/sample-questions.ts` rồi `npm run db:seed:generate`.
 - **Xử lý báo lỗi:** xem bảng `question_reports` (status `open` → `resolved` / `rejected`). Báo lỗi câu sinh
   tự động có `generator_id` (ví dụ `gt-2.4`) và `attempt_id` → đọc câu đó trong `exam_attempts.question_snapshot`.
+  Câu của đề ĐSTT có thêm `template_id`, `seed`, `difficulty`, `part`, `is_euclid` và `question_snapshot` để dựng lại đúng câu.
 
 ### Danh mục môn học
 

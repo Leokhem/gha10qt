@@ -24,7 +24,7 @@ describe("Cấu trúc đề 2 môn đang mở", () => {
     assert.equal(b.scoringNote, undefined);
   });
 
-  it("Đại số tuyến tính BS0.102.2: 60 phút, barem 2 – 4 – 4", () => {
+  it("Đại số tuyến tính BS0.102.2: 60 phút, barem 4 – 4 – 2", () => {
     const b = examBlueprintSchema.parse(DAI_SO_TUYEN_TINH_BLUEPRINT);
     assert.equal(b.durationMinutes, 60);
     assert.deepEqual(
@@ -35,12 +35,11 @@ describe("Cấu trúc đề 2 môn đang mở", () => {
         ["III", "short_answer", 4],
       ],
     );
-    assert.deepEqual(b.parts[0].scoring, { kind: "per_question", points: 0.25 });
+    assert.deepEqual(b.parts[0].scoring, { kind: "per_question", points: 0.5 });
     assert.deepEqual(b.parts[1].scoring, { kind: "true_false_scale", scale: [0, 0.1, 0.25, 0.5, 1] });
-    assert.deepEqual(b.parts[2].scoring, { kind: "per_question", points: 1 });
-    assert.deepEqual(partMax(b), [2, 4, 4]);
+    assert.deepEqual(b.parts[2].scoring, { kind: "per_question", points: 0.5 });
+    assert.deepEqual(partMax(b), [4, 4, 2]);
     assert.equal(blueprintMaxScore(b), 10);
-    assert.equal(b.scoringNote, "Barem tạm tính 2–4–4");
   });
 
   it("danh mục môn: Giải tích và ĐSTT đều sinh đề bằng generator", () => {
@@ -115,7 +114,7 @@ function sheet(mcqCorrect: number, tfCorrectPerQuestion: number[], shortCorrect:
   return out;
 }
 
-describe("Chấm ĐSTT theo barem 2 – 4 – 4 và thống kê thô", () => {
+describe("Chấm ĐSTT theo barem 4 – 4 – 2 và thống kê thô", () => {
   it("làm đúng hết → 10 điểm", () => {
     const result = gradeAttempt(sections, byId, sheet(8, [4, 4, 4, 4], 4));
     assert.equal(result.score, 10);
@@ -123,9 +122,9 @@ describe("Chấm ĐSTT theo barem 2 – 4 – 4 và thống kê thô", () => {
     assert.deepEqual(
       result.sections.map((s) => [s.key, s.score, s.maxScore]),
       [
-        ["I", 2, 2],
+        ["I", 4, 4],
         ["II", 4, 4],
-        ["III", 4, 4],
+        ["III", 2, 2],
       ],
     );
   });
@@ -134,17 +133,17 @@ describe("Chấm ĐSTT theo barem 2 – 4 – 4 và thống kê thô", () => {
     const result = gradeAttempt(sections, byId, sheet(5, [1, 2, 3, 4], 2));
     const tf = result.sections.find((s) => s.key === "II")!;
     assert.equal(tf.score, 1.85);
-    assert.equal(result.sections.find((s) => s.key === "I")!.score, 1.25);
-    assert.equal(result.sections.find((s) => s.key === "III")!.score, 2);
-    assert.equal(result.score, 5.1);
+    assert.equal(result.sections.find((s) => s.key === "I")!.score, 2.5);
+    assert.equal(result.sections.find((s) => s.key === "III")!.score, 1);
+    assert.equal(result.score, 5.35);
 
     const tallies = tallySections(sections, result);
     assert.deepEqual(
       tallies.map((t) => [t.key, t.unit, t.correct, t.total, t.score, t.maxScore]),
       [
-        ["I", "question", 5, 8, 1.25, 2],
+        ["I", "question", 5, 8, 2.5, 4],
         ["II", "statement", 10, 16, 1.85, 4],
-        ["III", "question", 2, 4, 2, 4],
+        ["III", "question", 2, 4, 1, 2],
       ],
     );
     assert.equal(tallies[1].fullyCorrect, 1);

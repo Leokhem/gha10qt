@@ -4,13 +4,13 @@
  *   question_snapshot  — mảng phần PUBLIC của từng câu (giống cột questions.content
  *                        + topic/difficulty/tags + mã generator). Client theo phiên
  *                        được đọc để hiển thị đề.
- *   answer_snapshot    — map id → { answer_key, solution }. Bị thu hồi quyền SELECT
+ *   answer_snapshot    — map id → { answer_key, solution, metadata? }. Bị thu hồi quyền SELECT
  *                        ở tầng column grant (giống questions.answer_key/solution):
  *                        chỉ service_role đọc khi chấm điểm / xem lại sau khi nộp.
  *
  * Cùng định dạng được dùng cho chế độ xem trước (lưu trong bộ nhớ server).
  */
-import { answerSnapshotSchema, questionSnapshotSchema } from "../schemas";
+import { answerSnapshotSchema, questionSnapshotSchema, type GeneratedMetadata } from "../schemas";
 import type { GeneratedQuestion } from "../generators/engine";
 import type { Json } from "../supabase/database.types";
 import type { PublicQuestion, UnifiedQuestion } from "../types/question";
@@ -26,7 +26,7 @@ export interface QuestionSnapshotEntry {
   generator: string | null;
 }
 
-export type AnswerSnapshot = Record<string, { answer_key: Json; solution: string }>;
+export type AnswerSnapshot = Record<string, { answer_key: Json; solution: string; metadata?: GeneratedMetadata }>;
 
 export interface ExamSnapshot {
   questions: QuestionSnapshotEntry[];
@@ -36,7 +36,7 @@ export interface ExamSnapshot {
 export function toSnapshot(generated: GeneratedQuestion[]): ExamSnapshot {
   const questions: QuestionSnapshotEntry[] = [];
   const answers: AnswerSnapshot = {};
-  for (const { generatorId, question } of generated) {
+  for (const { generatorId, question, metadata } of generated) {
     const cols = toQuestionColumns(question);
     questions.push({
       id: cols.id,
@@ -47,7 +47,11 @@ export function toSnapshot(generated: GeneratedQuestion[]): ExamSnapshot {
       tags: cols.tags,
       generator: generatorId,
     });
-    answers[cols.id] = { answer_key: cols.answer_key as unknown as Json, solution: cols.solution };
+    answers[cols.id] = {
+      answer_key: cols.answer_key as unknown as Json,
+      solution: cols.solution,
+      ...(metadata ? { metadata } : {}),
+    };
   }
   return { questions, answers };
 }

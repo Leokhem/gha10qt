@@ -25,6 +25,8 @@ export type Database = {
           is_activated: boolean;
           activated_at: string | null;
           auth_user_id: string | null;
+          /** Được luyện Không gian Euclid — chỉ admin / service_role sửa được. */
+          include_euclid: boolean;
           created_at: string;
         };
         Insert: {
@@ -35,6 +37,7 @@ export type Database = {
           is_activated?: boolean;
           activated_at?: string | null;
           auth_user_id?: string | null;
+          include_euclid?: boolean;
           created_at?: string;
         };
         Update: Partial<Database["public"]["Tables"]["class_whitelist"]["Insert"]>;
@@ -169,6 +172,13 @@ export type Database = {
           /** Câu do generator sinh (nằm trong snapshot của attempt_id). */
           generated_question_id: string | null;
           generator_id: string | null;
+          /** 6 cột dưới do server ghi cho câu của bộ sinh ĐSTT — authenticated KHÔNG có quyền đọc / ghi. */
+          template_id: string | null;
+          seed: number | null;
+          difficulty: "standard_plus" | "hard" | null;
+          part: "part1_mcq" | "part2_tf" | "part3_short" | null;
+          is_euclid: boolean | null;
+          question_snapshot: Json | null;
           attempt_id: string | null;
           user_id: string;
           reason: string;
@@ -183,6 +193,12 @@ export type Database = {
           question_id?: string | null;
           generated_question_id?: string | null;
           generator_id?: string | null;
+          template_id?: string | null;
+          seed?: number | null;
+          difficulty?: "standard_plus" | "hard" | null;
+          part?: "part1_mcq" | "part2_tf" | "part3_short" | null;
+          is_euclid?: boolean | null;
+          question_snapshot?: Json | null;
           attempt_id?: string | null;
           user_id?: string;
           reason: string;

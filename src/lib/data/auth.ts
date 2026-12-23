@@ -59,3 +59,22 @@ export const getCurrentStudent = cache(async (): Promise<Student> => {
     isPreview: false,
   };
 });
+
+/**
+ * Người dùng có được luyện Không gian Euclid không (class_whitelist.include_euclid).
+ *
+ * Truy vấn riêng thay vì gộp vào `getCurrentStudent`: nếu đọc lỗi (ví dụ chưa chạy
+ * migration) thì chỉ tắt Euclid, không làm cả lớp bị đăng xuất.
+ */
+export const canUseEuclid = cache(async (): Promise<boolean> => {
+  const student = await getCurrentStudent();
+  if (student.isPreview) return process.env.PREVIEW_INCLUDE_EUCLID === "true";
+
+  const { data, error } = await createSupabaseAdminClient()
+    .from("class_whitelist")
+    .select("include_euclid")
+    .eq("auth_user_id", student.userId)
+    .maybeSingle();
+  if (error) console.error("[canUseEuclid]", error.message);
+  return data?.include_euclid === true;
+});

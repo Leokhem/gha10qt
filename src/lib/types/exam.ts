@@ -25,7 +25,7 @@ export interface BlueprintPart {
 export interface ExamBlueprint {
   durationMinutes: number;
   parts: BlueprintPart[];
-  /** Ghi chú nhỏ về barem hiển thị cạnh điểm, ví dụ "Barem tạm tính 2–4–4". */
+  /** Ghi chú nhỏ về barem hiển thị cạnh điểm, ví dụ "Barem tạm tính". */
   scoringNote?: string;
 }
 
@@ -129,6 +129,8 @@ export interface AttemptSummary {
 export interface ExamSession {
   attemptId: string;
   subject: { slug: string; name: string };
+  /** Nhãn của đề, ví dụ ["Đề Khó"]; rỗng nếu môn không có lựa chọn đề. */
+  labels: string[];
   startedAt: string;
   expiresAt: string;
   /** Giờ server lúc render, để client bù lệch đồng hồ. */
@@ -145,6 +147,8 @@ export interface ReviewData {
   subject: { slug: string; name: string };
   /** Ghi chú barem của môn (nếu có), hiển thị cạnh tổng điểm. */
   scoringNote: string | null;
+  /** Nhãn của đề, ví dụ ["Đề Khó"]; rỗng nếu môn không có lựa chọn đề. */
+  labels: string[];
   startedAt: string;
   submittedAt: string;
   sections: ExamSection[];

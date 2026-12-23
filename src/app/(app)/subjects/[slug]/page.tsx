@@ -4,12 +4,15 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { Badge, Card, Icon, Skeleton, buttonClass } from "@/components/ui";
+import { canUseEuclid } from "@/lib/data/auth";
 import { listMyAttempts } from "@/lib/data/exams";
 import { getSubjectBySlug } from "@/lib/data/subjects";
 import { blueprintMaxScore } from "@/lib/exam/blueprint";
-import { formatDateTime, formatDuration, formatScore } from "@/lib/exam/format";
+import { formatDateTime, formatDuration, formatScore, scoringLabel } from "@/lib/exam/format";
+import { LINALG_SLUG } from "@/lib/exam/linalg-options";
 import { practiceChapters } from "@/lib/practice/practice";
 import type { BlueprintPart, EngineType, Subject } from "@/lib/types/exam";
+import { LinalgExamForm } from "./linalg-exam-form";
 import { PracticePanel } from "./practice-panel";
 import { StartExamForm } from "./start-exam-form";
 
@@ -26,12 +29,6 @@ const ENGINE_LABEL: Record<EngineType, string> = {
   generator: "mỗi lượt là một đề mới hoàn toàn do máy tự sinh, kèm lời giải từng bước",
   hybrid: "đề sinh tự động theo ma trận, bổ sung từ ngân hàng câu hỏi",
 };
-
-function scoringLabel(part: BlueprintPart) {
-  if (part.scoring.kind === "per_question") return `${formatScore(part.scoring.points)} đ/câu`;
-  const [, one, two, three, four] = part.scoring.scale;
-  return `1 ý: ${formatScore(one)} · 2 ý: ${formatScore(two)} · 3 ý: ${formatScore(three)} · 4 ý: ${formatScore(four)}`;
-}
 
 export default function SubjectPage({ params }: PageProps<"/subjects/[slug]">) {
   return (
@@ -62,6 +59,8 @@ async function SubjectDetail({ params }: { params: Promise<{ slug: string }> }) 
   const chapters = active ? practiceChapters(slug) : null;
   const attempts = active ? await listMyAttempts({ subjectSlug: slug }) : [];
   const ongoing = attempts.find((a) => a.isLive);
+  const isLinalg = slug === LINALG_SLUG;
+  const euclidAllowed = active && isLinalg && (await canUseEuclid());
 
   return (
     <>
@@ -143,7 +142,7 @@ async function SubjectDetail({ params }: { params: Promise<{ slug: string }> }) 
                       Phần {part.key}. {part.title}
                     </p>
                     <p className="text-sm text-ink-soft">{TYPE_LABEL[part.type]}</p>
-                    <p className="mt-1 text-xs text-ink-soft">{scoringLabel(part)}</p>
+                    <p className="mt-1 text-xs text-ink-soft">{scoringLabel(part.scoring)}</p>
                   </div>
                   <span className="shrink-0 text-right text-sm">
                     <span className="block font-serif text-2xl leading-none font-semibold">{part.count}</span>
@@ -170,7 +169,7 @@ async function SubjectDetail({ params }: { params: Promise<{ slug: string }> }) 
                 </li>
                 <li className="flex gap-2">
                   <Icon name="flag" className="mt-0.5 size-4 shrink-0 text-brand" />
-                  Thấy đề sai? Bấm “Báo lỗi” ngay trong phòng thi.
+                  Thấy đề sai? Bấm “Báo lỗi câu hỏi” ngay trong phòng thi.
                 </li>
               </ul>
               <div className="mt-6">
@@ -181,6 +180,8 @@ async function SubjectDetail({ params }: { params: Promise<{ slug: string }> }) 
                       · còn {formatDuration(ongoing.remainingMs)}
                     </span>
                   </Link>
+                ) : isLinalg ? (
+                  <LinalgExamForm slug={subject.slug} euclidAllowed={euclidAllowed} />
                 ) : (
                   <StartExamForm slug={subject.slug} />
                 )}

@@ -7,6 +7,8 @@ import { saveAnswersAction, submitExamAction } from "@/app/exam/actions";
 import { MathText } from "@/components/math-text";
 import { Badge, Icon, buttonClass } from "@/components/ui";
 import { answerState, responseFor } from "@/lib/exam/answer-state";
+import { formatScore, scoringLabel } from "@/lib/exam/format";
+import { maxPointsFor } from "@/lib/grading/grade";
 import type { ExamSession } from "@/lib/types/exam";
 import type { AnswerSheet, PublicQuestion, QuestionResponse } from "@/lib/types/question";
 import { AnswerInput } from "./answer-inputs";
@@ -240,6 +242,7 @@ export function ExamRoom({ session, initialRemainingMs }: { session: ExamSession
   }
 
   const slot = slots[Math.min(current, slots.length - 1)];
+  const section = session.sections.find((s) => s.key === slot.sectionKey);
   const question = slot.question;
   const response = responseFor(question, answers[question.id]);
   const isFlagged = flagged.includes(question.id);
@@ -268,6 +271,11 @@ export function ExamRoom({ session, initialRemainingMs }: { session: ExamSession
             <p className="text-xs font-semibold tracking-wide text-ink-soft uppercase">Phòng thi</p>
             <p className="truncate font-semibold">
               {session.subject.name}
+              {session.labels.map((label) => (
+                <Badge key={label} tone="brand" className="ml-2 align-middle">
+                  {label}
+                </Badge>
+              ))}
               {session.isPreview && (
                 <Badge tone="warning" className="ml-2 align-middle">
                   Xem trước
@@ -306,11 +314,41 @@ export function ExamRoom({ session, initialRemainingMs }: { session: ExamSession
         </div>
       )}
 
-      <div className="mx-auto grid w-full max-w-6xl flex-1 gap-6 px-4 pt-6 pb-28 lg:grid-cols-[minmax(0,1fr)_300px] lg:pb-12">
+      <div className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 gap-6 px-4 pt-6 pb-28 lg:grid-cols-[minmax(0,1fr)_300px] lg:pb-12">
         {/* ---- Câu hỏi hiện tại ---- */}
         <main>
+          {navSections.length > 1 && (
+            <div role="group" aria-label="Các phần của đề" className="mb-4 grid grid-cols-3 gap-2">
+              {navSections.map((s) => {
+                const scoring = session.sections.find((x) => x.key === s.key)?.scoring;
+                const active = s.key === slot.sectionKey;
+                return (
+                  <button
+                    key={s.key}
+                    type="button"
+                    onClick={() => selectById(s.items[0].id)}
+                    aria-current={active ? "true" : undefined}
+                    className={`rounded-xl border px-3 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                      active ? "border-brand bg-brand-soft" : "border-line bg-white hover:border-brand/40"
+                    }`}
+                  >
+                    <span className="block text-sm font-bold text-ink">
+                      Phần {s.key}
+                      {scoring && (
+                        <span className="font-normal text-ink-soft"> · {formatScore(s.items.length * maxPointsFor(scoring))} đ</span>
+                      )}
+                    </span>
+                    <span className="block text-xs text-ink-soft tabular-nums">
+                      Xong {s.items.filter((i) => i.state === "complete").length}/{s.items.length} câu
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
           <p className="mb-3 text-sm text-ink-soft">
             <span className="font-semibold text-ink">Phần {slot.sectionKey}.</span> {slot.sectionTitle}
+            {section && ` (${scoringLabel(section.scoring)})`}
           </p>
 
           <article

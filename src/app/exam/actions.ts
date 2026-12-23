@@ -14,6 +14,7 @@ import {
   type ReportResult,
   type SaveResult,
 } from "@/lib/data/exams";
+import { linalgOptionsSchema } from "@/lib/exam/linalg-options";
 import { answerSheetSchema, questionReportSchema } from "@/lib/schemas";
 
 const attemptIdSchema = z.string().min(1).max(64);
@@ -24,10 +25,16 @@ export type StartExamState = { error: string } | null;
 export async function startExamAction(_prev: StartExamState, formData: FormData): Promise<StartExamState> {
   const slug = slugSchema.safeParse(formData.get("slug"));
   if (!slug.success) return { error: "Môn học không hợp lệ." };
+  // Chỉ form Đại số tuyến tính gửi hai trường này; các môn khác nhận giá trị mặc định và bỏ qua.
+  const options = linalgOptionsSchema.safeParse({
+    difficulty: formData.get("difficulty") ?? undefined,
+    euclid: formData.get("euclid") ?? undefined,
+  });
+  if (!options.success) return { error: "Lựa chọn đề không hợp lệ. Hãy tải lại trang." };
 
   let attemptId: string;
   try {
-    attemptId = await startExam(slug.data);
+    attemptId = await startExam(slug.data, options.data);
   } catch (error) {
     if (error instanceof ExamError) return { error: error.message };
     throw error;

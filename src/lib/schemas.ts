@@ -228,9 +228,22 @@ export const questionSnapshotSchema = z
   )
   .max(200);
 
+/** Nguồn gốc của một câu sinh tự động: cùng (templateId, seed, difficulty) sinh lại đúng câu đó. */
+export const generatedMetadataSchema = z.object({
+  templateId: z.string().max(40),
+  seed: z.number().int().min(0).max(0xffffffff),
+  difficulty: z.enum(["standard_plus", "hard"]),
+  part: z.enum(["part1_mcq", "part2_tf", "part3_short"]),
+  isEuclid: z.boolean(),
+});
+export type GeneratedMetadata = z.infer<typeof generatedMetadataSchema>;
+
 /** Đáp án + lời giải của câu sinh tự động — chỉ service_role đọc được. */
 export const answerSnapshotSchema = z
-  .record(z.uuid(), z.object({ answer_key: z.json(), solution: z.string() }))
+  .record(
+    z.uuid(),
+    z.object({ answer_key: z.json(), solution: z.string(), metadata: generatedMetadataSchema.optional() }),
+  )
   .refine((map) => Object.keys(map).length <= 200, "Quá nhiều câu trong snapshot");
 
 const resultStatus = z.enum(["correct", "partial", "incorrect", "unanswered"]);

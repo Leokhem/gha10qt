@@ -4,6 +4,7 @@
  * nên không có chuỗi tùy ý nào của người dùng lọt vào KaTeX.
  */
 import { isBlank, parseNumber } from "../grading/number";
+import type { SectionScoring } from "../types/exam";
 import type {
   ComparisonOp,
   ShortAnswerKey,
@@ -14,6 +15,15 @@ import type {
 /** 0.25 → "0,25" (kiểu Việt Nam). */
 export function formatScore(value: number, digits = 2): string {
   return value.toLocaleString("vi-VN", { maximumFractionDigits: digits, minimumFractionDigits: 0 });
+}
+
+/** "0,5 đ/câu" hoặc "1 ý: 0,1 đ · 2 ý: 0,25 đ · 3 ý: 0,5 đ · 4 ý: 1 đ". */
+export function scoringLabel(scoring: SectionScoring): string {
+  if (scoring.kind === "per_question") return `${formatScore(scoring.points)} đ/câu`;
+  return scoring.scale
+    .slice(1)
+    .map((points, i) => `${i + 1} ý: ${formatScore(points)} đ`)
+    .join(" · ");
 }
 
 /** Tìm phân số p/q (q ≤ maxDen) bằng đúng value (sai số dấu phẩy động), hoặc null. */

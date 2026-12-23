@@ -13,6 +13,7 @@
  * Code thuần, không I/O — chỉ được gọi ở server vì kết quả chứa đáp án.
  */
 import { buildSections } from "../exam/blueprint";
+import type { GeneratedMetadata } from "../schemas";
 import type { EngineType, ExamBlueprint, ExamSection } from "../types/exam";
 import type { QuestionType, UnifiedQuestion } from "../types/question";
 import type { Rng } from "./random";
@@ -23,6 +24,11 @@ export interface GeneratedQuestion {
   /** Mã generator đã sinh câu này (ví dụ "gt-1.3"), lưu kèm snapshot. */
   generatorId: string;
   question: UnifiedQuestion;
+  /**
+   * Thông tin để dựng lại đúng câu này khi xử lý báo lỗi. Biết seed là suy ra được
+   * đáp án → chỉ lưu trong answer_snapshot, không gửi xuống client.
+   */
+  metadata?: GeneratedMetadata;
 }
 
 export interface AssembleOptions {

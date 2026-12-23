@@ -66,7 +66,7 @@ export function ReportButton({
         title="Báo lỗi câu hỏi"
       >
         <Icon name="alert" className="size-4" />
-        {!compact && "Báo lỗi"}
+        {!compact && "Báo lỗi câu hỏi"}
       </button>
 
       <dialog

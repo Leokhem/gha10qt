@@ -47,10 +47,10 @@ export const GIAI_TICH_BLUEPRINT: ExamBlueprint = {
 };
 
 /**
- * Đại số tuyến tính — BS0.102.2: 60 phút, 10 điểm theo barem tạm tính 2–4–4:
- *  Phần I   8 câu trắc nghiệm × 0,25 = 2,0 điểm;
+ * Đại số tuyến tính — BS0.102.2: 60 phút, 10 điểm theo barem 4–4–2:
+ *  Phần I   8 câu trắc nghiệm × 0,5 = 4,0 điểm;
  *  Phần II  4 câu đúng/sai × 1,0 (lũy tiến 1 ý 0,1 · 2 ý 0,25 · 3 ý 0,5 · 4 ý 1,0) = 4,0 điểm;
- *  Phần III 4 câu trả lời ngắn × 1,0 = 4,0 điểm.
+ *  Phần III 4 câu trả lời ngắn × 0,5 = 2,0 điểm.
  */
 export const DAI_SO_TUYEN_TINH_BLUEPRINT: ExamBlueprint = {
   durationMinutes: 60,
@@ -60,7 +60,7 @@ export const DAI_SO_TUYEN_TINH_BLUEPRINT: ExamBlueprint = {
       title: "Trắc nghiệm nhiều lựa chọn",
       type: "mcq",
       count: 8,
-      scoring: { kind: "per_question", points: 0.25 },
+      scoring: { kind: "per_question", points: 0.5 },
     },
     {
       key: "II",
@@ -74,10 +74,9 @@ export const DAI_SO_TUYEN_TINH_BLUEPRINT: ExamBlueprint = {
       title: "Trả lời ngắn",
       type: "short_answer",
       count: 4,
-      scoring: { kind: "per_question", points: 1 },
+      scoring: { kind: "per_question", points: 0.5 },
     },
   ],
-  scoringNote: "Barem tạm tính 2–4–4",
 };
 
 function shuffle<T>(items: T[], random: () => number): T[] {

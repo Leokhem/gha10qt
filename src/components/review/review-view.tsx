@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { QuestionNavigator, type NavSection } from "@/components/exam/question-navigator";
 import { ReportButton } from "@/components/exam/report-button";
 import { MathText } from "@/components/math-text";
@@ -126,6 +126,11 @@ export function ReviewView({ data }: { data: ReviewData }) {
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="font-serif text-2xl font-semibold">{data.subject.name}</h1>
+            {data.labels.map((label) => (
+              <Badge key={label} tone="brand">
+                {label}
+              </Badge>
+            ))}
             {data.isPreview && <Badge tone="warning">Xem trước</Badge>}
             {data.scoringNote && (
               <Badge tone="neutral" className="font-medium">
@@ -179,7 +184,7 @@ export function ReviewView({ data }: { data: ReviewData }) {
         </div>
       </Card>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
         <div>
           {/* ---- Bộ lọc ---- */}
           <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2" role="group" aria-label="Lọc câu hỏi">
@@ -202,55 +207,68 @@ export function ReviewView({ data }: { data: ReviewData }) {
 
           {/* ---- Từng câu ---- */}
           <div className="mt-4 space-y-5">
-            {visible.map(({ question, section, number, result: r }) => {
+            {visible.map(({ question, section, number, result: r }, index) => {
               const badge = STATUS_BADGE[r.status];
               const label = `Phần ${section.key} · Câu ${number}`;
               const response = data.answers[question.id];
+              const tally = tallies.find((t) => t.key === section.key);
+              const startsSection = tallies.length > 1 && visible[index - 1]?.section.key !== section.key;
               return (
-                <article
-                  key={question.id}
-                  id={`review-${question.id}`}
-                  className="paper-margin scroll-mt-24 rounded-2xl border border-line bg-white py-6 pr-5 pl-12 sm:pr-7"
-                >
-                  <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <h2 className="text-sm font-bold tracking-wide text-margin uppercase">{label}</h2>
-                    <Badge tone={badge.tone}>{badge.label}</Badge>
-                    <span className="text-sm font-semibold tabular-nums">
-                      {formatScore(r.points)}
-                      <span className="font-normal text-ink-soft">/{formatScore(r.maxPoints)} đ</span>
-                    </span>
-                    <div className="ml-auto">
-                      <ReportButton questionId={question.id} attemptId={data.attemptId} label={label} />
-                    </div>
-                  </header>
-
-                  <MathText block text={question.stem} className="mt-4 font-serif text-[17px] leading-relaxed" />
-
-                  <div className="mt-5">
-                    {question.type === "mcq" && <McqReview question={question} response={response} />}
-                    {question.type === "true_false" && (
-                      <TrueFalseReview question={question} response={response} result={r} />
-                    )}
-                    {question.type === "short_answer" && (
-                      <ShortAnswerReview question={question} response={response} status={r.status} />
-                    )}
-                  </div>
-
-                  {question.solution && (
-                    <details className="group mt-5 rounded-xl border border-brand/20 bg-brand-soft/40" open={r.status !== "correct"}>
-                      <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-semibold text-brand-strong">
-                        <Icon name="book" />
-                        Lời giải chi tiết
-                        <Icon name="chevronRight" className="ml-auto size-4 transition-transform group-open:rotate-90" />
-                      </summary>
-                      <MathText
-                        block
-                        text={question.solution}
-                        className="border-t border-brand/15 px-4 py-4 font-serif leading-relaxed text-ink"
-                      />
-                    </details>
+                <Fragment key={question.id}>
+                  {startsSection && tally && (
+                    <h2 className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line pt-3 pb-2 font-serif text-xl font-semibold">
+                      <span>
+                        Phần {section.key}. {section.title}
+                      </span>
+                      <span className="font-sans text-sm font-semibold tabular-nums text-ink-soft">
+                        {formatScore(tally.score)}/{formatScore(tally.maxScore)} đ
+                      </span>
+                    </h2>
                   )}
-                </article>
+                  <article
+                    id={`review-${question.id}`}
+                    className="paper-margin scroll-mt-24 rounded-2xl border border-line bg-white py-6 pr-5 pl-12 sm:pr-7"
+                  >
+                    <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                      <h3 className="text-sm font-bold tracking-wide text-margin uppercase">{label}</h3>
+                      <Badge tone={badge.tone}>{badge.label}</Badge>
+                      <span className="text-sm font-semibold tabular-nums">
+                        {formatScore(r.points)}
+                        <span className="font-normal text-ink-soft">/{formatScore(r.maxPoints)} đ</span>
+                      </span>
+                      <div className="ml-auto">
+                        <ReportButton questionId={question.id} attemptId={data.attemptId} label={label} />
+                      </div>
+                    </header>
+
+                    <MathText block text={question.stem} className="mt-4 font-serif text-[17px] leading-relaxed" />
+
+                    <div className="mt-5">
+                      {question.type === "mcq" && <McqReview question={question} response={response} />}
+                      {question.type === "true_false" && (
+                        <TrueFalseReview question={question} response={response} result={r} />
+                      )}
+                      {question.type === "short_answer" && (
+                        <ShortAnswerReview question={question} response={response} status={r.status} />
+                      )}
+                    </div>
+
+                    {question.solution && (
+                      <details className="group mt-5 rounded-xl border border-brand/20 bg-brand-soft/40" open={r.status !== "correct"}>
+                        <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-semibold text-brand-strong">
+                          <Icon name="book" />
+                          Lời giải chi tiết
+                          <Icon name="chevronRight" className="ml-auto size-4 transition-transform group-open:rotate-90" />
+                        </summary>
+                        <MathText
+                          block
+                          text={question.solution}
+                          className="border-t border-brand/15 px-4 py-4 font-serif leading-relaxed text-ink"
+                        />
+                      </details>
+                    )}
+                  </article>
+                </Fragment>
               );
             })}
             {visible.length === 0 && <p className="py-10 text-center text-ink-soft">Không có câu nào.</p>}
