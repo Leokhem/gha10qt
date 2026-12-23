@@ -14,13 +14,20 @@ import type { AssembledExam, GeneratedQuestion } from "./engine";
 import { GeneratorError } from "./types";
 import { assertValidQuestion } from "./validate";
 
-const CHAPTER_TITLE: Record<Chapter, string> = {
+export const LINALG_CHAPTER_TITLE: Record<Chapter, string> = {
   matrix_determinant: "Ma trận và định thức",
   linear_system: "Hệ phương trình tuyến tính",
   vector_space: "Không gian vectơ",
   linear_map_eigen: "Ánh xạ tuyến tính và trị riêng",
   euclid: "Không gian Euclid",
 };
+
+/** Đổi một câu của bộ sinh sang UnifiedQuestion hợp lệ; ném GeneratorError nếu không đổi được. */
+export function linalgQuestion(item: GeneratedItem, id: string, subjectSlug: string): UnifiedQuestion {
+  const question = toQuestion(item, id, subjectSlug);
+  assertValidQuestion(question);
+  return question;
+}
 
 function toQuestion(item: GeneratedItem, id: string, subjectSlug: string): UnifiedQuestion {
   const { chapter, difficulty } = item.metadata;
@@ -29,7 +36,7 @@ function toQuestion(item: GeneratedItem, id: string, subjectSlug: string): Unifi
     subjectSlug,
     stem: item.stem,
     solution: item.solution,
-    topic: CHAPTER_TITLE[chapter],
+    topic: LINALG_CHAPTER_TITLE[chapter],
     difficulty: difficulty === "hard" ? (3 as const) : (2 as const),
     tags: [difficulty, chapter],
   };
@@ -85,8 +92,7 @@ export async function assembleLinalgExam({
       throw new GeneratorError(`Phần ${part.key} cần ${part.count} câu nhưng bộ sinh đề tạo ${picked.length} câu.`);
     }
     const questionIds = picked.map((item) => {
-      const question = toQuestion(item, newId(), subjectSlug);
-      assertValidQuestion(question);
+      const question = linalgQuestion(item, newId(), subjectSlug);
       const { templateId, seed: questionSeed, difficulty, part: examPart, isEuclid } = item.metadata;
       generated.push({
         generatorId: templateId,

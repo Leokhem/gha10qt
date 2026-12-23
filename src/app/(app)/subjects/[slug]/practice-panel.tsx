@@ -1,11 +1,13 @@
 "use client";
 
-import { useMemo, useRef, useState, useTransition } from "react";
+import { useMemo, useRef, useState, useTransition, type ReactNode } from "react";
 import { AnswerInput } from "@/components/exam/answer-inputs";
 import { MathText } from "@/components/math-text";
 import { McqReview, ShortAnswerReview, TrueFalseReview } from "@/components/review/answer-review";
 import { Badge, Card, Icon, Skeleton, buttonClass } from "@/components/ui";
 import { answerState, emptyResponse } from "@/lib/exam/answer-state";
+import { DEFAULT_LINALG_OPTIONS, DIFFICULTY_NAME } from "@/lib/exam/linalg-options";
+import { DIFFICULTIES, type Difficulty } from "@/lib/math/linear-algebra/types";
 import type { PracticeChapter, PracticeCheckPayload, PracticeQuestionPayload } from "@/lib/practice/types";
 import type { QuestionResult, QuestionResultStatus } from "@/lib/types/exam";
 import type { QuestionResponse, QuestionType } from "@/lib/types/question";
@@ -37,14 +39,42 @@ function resultDetail(result: QuestionResult): string {
 // Chọn chương / dạng bài
 // ---------------------------------------------------------------------------
 
+function DifficultyPicker({ value, onChange }: { value: Difficulty; onChange: (next: Difficulty) => void }) {
+  return (
+    <fieldset className="border-b border-line px-5 py-3.5">
+      <legend className="sr-only">Độ khó</legend>
+      <div className="grid grid-cols-2 gap-1 rounded-xl bg-paper-deep p-1">
+        {DIFFICULTIES.map((d) => (
+          <label
+            key={d}
+            className="cursor-pointer rounded-lg px-3 py-1.5 text-center text-sm font-semibold text-ink-soft transition-colors hover:text-ink has-checked:bg-white has-checked:text-brand has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-brand"
+          >
+            <input
+              type="radio"
+              name="practice-difficulty"
+              value={d}
+              checked={value === d}
+              onChange={() => onChange(d)}
+              className="sr-only"
+            />
+            {DIFFICULTY_NAME[d]}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 function TopicPicker({
   chapters,
   selected,
   onChange,
+  difficultyPicker,
 }: {
   chapters: PracticeChapter[];
   selected: ReadonlySet<string>;
   onChange: (next: Set<string>) => void;
+  difficultyPicker: ReactNode;
 }) {
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set());
   const total = chapters.reduce((n, c) => n + c.topics.length, 0);
@@ -94,12 +124,15 @@ function TopicPicker({
         </div>
       </div>
 
-      <ul className="divide-y divide-line lg:max-h-[calc(100vh-14rem)] lg:overflow-y-auto">
+      {difficultyPicker}
+
+      <ul className="divide-y divide-line lg:max-h-[calc(100vh-18rem)] lg:overflow-y-auto">
         {chapters.map((chapter) => {
           const ids = chapter.topics.map((t) => t.id);
           const count = ids.filter((id) => selected.has(id)).length;
           const all = count === ids.length;
           const some = count > 0 && !all;
+          const mixedTypes = new Set(chapter.topics.map((t) => t.type)).size > 1;
           const open = expanded.has(chapter.key);
           const listId = `practice-topics-${chapter.key}`;
           return (
@@ -147,7 +180,10 @@ function TopicPicker({
                           className="mt-0.5 size-4 shrink-0 accent-brand"
                         />
                         <span className="w-11 shrink-0 font-mono text-xs leading-5 font-semibold text-brand">{topic.code}</span>
-                        <span className="text-sm leading-snug text-ink">{topic.title}</span>
+                        <span className="min-w-0 text-sm leading-snug text-ink">
+                          {topic.title}
+                          {mixedTypes && <span className="block text-xs text-ink-soft">{TYPE_LABEL[topic.type]}</span>}
+                        </span>
                       </label>
                     </li>
                   ))}
@@ -169,7 +205,16 @@ function TopicPicker({
 // Bảng luyện tập
 // ---------------------------------------------------------------------------
 
-export function PracticePanel({ slug, chapters }: { slug: string; chapters: PracticeChapter[] }) {
+export function PracticePanel({
+  slug,
+  chapters,
+  hasDifficulty,
+}: {
+  slug: string;
+  chapters: PracticeChapter[];
+  hasDifficulty: boolean;
+}) {
+  const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_LINALG_OPTIONS.difficulty);
   const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set());
   const [current, setCurrent] = useState<PracticeQuestionPayload | null>(null);
   const [response, setResponse] = useState<QuestionResponse | null>(null);
@@ -190,7 +235,7 @@ export function PracticePanel({ slug, chapters }: { slug: string; chapters: Prac
     const previous = current?.ticket.generatorId ?? null;
     setError(null);
     startLoading(async () => {
-      const res = await nextPracticeQuestionAction(slug, ids, previous);
+      const res = await nextPracticeQuestionAction(slug, ids, previous, difficulty);
       if (!res.ok) {
         setError(res.error);
         return;
@@ -244,8 +289,13 @@ export function PracticePanel({ slug, chapters }: { slug: string; chapters: Prac
         )}
       </div>
 
-      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
-        <TopicPicker chapters={chapters} selected={selected} onChange={setSelected} />
+      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
+        <TopicPicker
+          chapters={chapters}
+          selected={selected}
+          onChange={setSelected}
+          difficultyPicker={hasDifficulty && <DifficultyPicker value={difficulty} onChange={setDifficulty} />}
+        />
 
         <div ref={areaRef} className="scroll-mt-24" aria-live="polite" aria-busy={busy}>
           {error && (
@@ -303,6 +353,7 @@ export function PracticePanel({ slug, chapters }: { slug: string; chapters: Prac
                   {current.topic.chapterLabel} · Dạng {current.topic.code}
                 </h3>
                 <Badge tone="neutral">{TYPE_LABEL[current.question.type]}</Badge>
+                {current.ticket.difficulty && <Badge tone="brand">{DIFFICULTY_NAME[current.ticket.difficulty]}</Badge>}
               </header>
               <p className="mt-1 text-sm font-semibold text-ink-soft">{current.topic.title}</p>
 

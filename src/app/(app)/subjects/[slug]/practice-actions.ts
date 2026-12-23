@@ -6,6 +6,7 @@
  */
 import { z } from "zod";
 import { checkPracticeAnswer, nextPracticeQuestion, PracticeError } from "@/lib/data/practice";
+import { difficultySchema } from "@/lib/exam/linalg-options";
 import type { PracticeCheckPayload, PracticeQuestionPayload } from "@/lib/practice/types";
 import { practiceTicketSchema, practiceTopicIdsSchema, questionResponseSchema } from "@/lib/schemas";
 
@@ -27,13 +28,16 @@ export async function nextPracticeQuestionAction(
   slug: unknown,
   topicIds: unknown,
   previous: unknown,
+  difficulty: unknown,
 ): Promise<PracticeActionResult<PracticeQuestionPayload>> {
   const s = slugSchema.safeParse(slug);
   if (!s.success) return { ok: false, error: "Môn học không hợp lệ." };
   const ids = practiceTopicIdsSchema.safeParse(topicIds);
   if (!ids.success) return { ok: false, error: "Hãy chọn ít nhất một dạng bài hợp lệ." };
+  const d = difficultySchema.safeParse(difficulty);
+  if (!d.success) return { ok: false, error: "Độ khó không hợp lệ." };
   const prev = previousSchema.catch(null).parse(previous);
-  return run(() => nextPracticeQuestion(s.data, ids.data, prev));
+  return run(() => nextPracticeQuestion(s.data, ids.data, prev, d.data));
 }
 
 export async function checkPracticeAnswerAction(

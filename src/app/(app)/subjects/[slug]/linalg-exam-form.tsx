@@ -7,8 +7,8 @@ import { DEFAULT_LINALG_OPTIONS, DIFFICULTY_LABEL, type EuclidMode } from "@/lib
 import type { Difficulty } from "@/lib/math/linear-algebra/types";
 
 const DIFFICULTY_CHOICES: { value: Difficulty; note: string }[] = [
-  { value: "standard_plus", note: "Số liệu và cỡ ma trận vừa phải." },
-  { value: "hard", note: "Thêm tham số, ma trận lớn hơn, nhiều bước hơn." },
+  { value: "standard_plus", note: "16 câu đúng dạng và thứ tự của đề mẫu, số liệu mới." },
+  { value: "hard", note: "Cùng 16 dạng, ma trận lớn hơn hoặc thêm một bước suy luận." },
 ];
 
 const EUCLID_CHOICES: { value: EuclidMode; label: string; note: string }[] = [

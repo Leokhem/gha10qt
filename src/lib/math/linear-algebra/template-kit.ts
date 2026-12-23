@@ -85,6 +85,8 @@ export interface McqDraft {
    * dạng chính tắc (phân số tối giản, tập hợp sắp thứ tự) để khác chuỗi ⇔ khác giá trị.
    */
   distractors: string[];
+  /** Phương án luôn đứng cuối (D), ví dụ "Tất cả các đáp án còn lại"; phải là `correct` hoặc nằm trong 3 nhiễu đầu. */
+  pinned?: string;
   solution: string[];
 }
 
@@ -100,7 +102,9 @@ export function defineMcq(info: TemplateInfo, draft: Draft<McqDraft>): QuestionT
         const wrong = [...new Set(d.distractors)].filter((x) => x !== d.correct).slice(0, 3);
         return wrong.length === 3 ? { ...d, wrong } : null;
       });
-      const ordered = rng.shuffle([value.correct, ...value.wrong]);
+      const free = rng.shuffle([value.correct, ...value.wrong].filter((x) => x !== value.pinned));
+      const ordered = value.pinned === undefined ? free : [...free, value.pinned];
+      if (ordered.length !== OPTION_KEYS.length) throw new Error(`${info.templateId}: phương án cố định không nằm trong 4 phương án.`);
       return {
         part: "part1_mcq",
         stem: value.stem,
@@ -133,6 +137,8 @@ export interface TrueFalseDraft {
   intro: string[];
   /** Kho mệnh đề (≥ 4); mỗi câu bốc ngẫu nhiên 4 ý. */
   pool: StatementMaker[];
+  /** Kho có đúng 4 ý và giữ nguyên thứ tự a, b, c, d (ý sau dựa vào ý trước). */
+  ordered?: boolean;
 }
 
 /** 14 mẫu có cả ý Đúng lẫn ý Sai. */
@@ -146,7 +152,7 @@ export function defineTrueFalse(info: TemplateInfo, draft: Draft<TrueFalseDraft>
     generate(seed, difficulty) {
       const { rng, value } = runDraft(info, seed, difficulty, draft);
       const pattern = rng.pick(TRUTH_PATTERNS);
-      const makers = rng.shuffle(value.pool).slice(0, STATEMENT_KEYS.length);
+      const makers = value.ordered ? value.pool : rng.shuffle(value.pool).slice(0, STATEMENT_KEYS.length);
       const built = STATEMENT_KEYS.map((key, i) => {
         const s = makers[i](pattern[i]);
         if (s.truth !== pattern[i]) throw new Error(`${info.templateId}: ý ${key} có giá trị chân lý không nhất quán.`);

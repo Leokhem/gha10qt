@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import { DAI_SO_TUYEN_TINH_BLUEPRINT } from "../exam/blueprint";
 import { EUCLID_MODES, LINALG_SLUG, linalgExamLabels, linalgOptionsSchema, type EuclidMode } from "../exam/linalg-options";
 import { gradeAttempt } from "../grading/grade";
+import { SAMPLE_TEMPLATES } from "../math/linear-algebra/exam-generator";
 import { DIFFICULTIES, type Difficulty } from "../math/linear-algebra/types";
 import {
   fullFromSnapshot,
@@ -63,6 +64,18 @@ describe("Ráp đề Đại số tuyến tính 4-4-2", () => {
       });
     }
   }
+
+  it("đề không có Euclid gồm đúng 16 dạng của đề mẫu, đúng thứ tự; bật Euclid thì giữ nguyên thứ tự các câu còn lại", async () => {
+    const order = [...SAMPLE_TEMPLATES.part1, ...SAMPLE_TEMPLATES.part2, ...SAMPLE_TEMPLATES.part3].map((t) => t.templateId);
+    for (const difficulty of DIFFICULTIES) {
+      for (let seed = 0; seed < 20; seed++) {
+        const ids = async (euclid: EuclidMode) => (await build(seed, difficulty, euclid)).generated.map((g) => g.generatorId);
+        assert.deepEqual(await ids("off"), order);
+        const kept = (await ids("mixed")).filter((id) => !id.startsWith("eu_"));
+        assert.deepEqual(kept, order.filter((id) => kept.includes(id)));
+      }
+    }
+  });
 
   it("cùng seed → cùng đề", async () => {
     assert.deepEqual(await build(7, "hard", "mixed"), await build(7, "hard", "mixed"));

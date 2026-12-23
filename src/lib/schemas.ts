@@ -3,6 +3,7 @@
  * exam_config, sections, result) và payload client gửi lên Server Action / API.
  */
 import { z } from "zod";
+import { difficultySchema } from "./exam/linalg-options";
 import {
   ENGINE_TYPES,
   SUBJECT_LANGUAGES,
@@ -268,11 +269,13 @@ export const attemptResultSchema: z.ZodType<AttemptResult> = z.object({
 // Luyện tập theo chương / dạng bài (payload từ client)
 // ---------------------------------------------------------------------------
 
-const generatorId = z.string().regex(/^[a-z]+-[A-Za-z0-9.]+$/).max(40);
+/** "gt-1.3" (Giải tích) hoặc "p1_det_scaling" (Đại số tuyến tính). */
+const generatorId = z.string().regex(/^[a-z][a-z0-9]*[-_][A-Za-z0-9._]+$/).max(40);
 
 export const practiceTicketSchema = z.object({
   generatorId,
   seed: z.number().int().min(0).max(0xffffffff),
+  difficulty: difficultySchema.nullable(),
   fingerprint: z.string().regex(/^[0-9a-f]{8}$/),
 });
 

@@ -15,7 +15,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import path from "node:path";
 import katex from "katex";
-import { CORE_TEMPLATES, generateLinearAlgebraExam } from "../src/lib/math/linear-algebra/exam-generator";
+import { CORE_TEMPLATES, SAMPLE_TEMPLATES, generateLinearAlgebraExam } from "../src/lib/math/linear-algebra/exam-generator";
 import { matchesShortAnswer, normalizeShortAnswer } from "../src/lib/math/linear-algebra/short-answer";
 import {
   DIFFICULTIES,
@@ -364,6 +364,84 @@ function matrixExpression(tex: string, env: Record<string, Mat>): Mat {
   return out;
 }
 
+/**
+ * Biểu thức ma trận có ngoặc: "A^2(B - 2A)B^2", "2(A^2B^3 - 2A^3B^2)^{-1}". Đọc đệ quy và
+ * giữ nguyên thứ tự nhân.
+ */
+function matrixAlgebra(tex: string, env: Record<string, Mat>): Mat {
+  const n = Object.values(env)[0].length;
+  const tokens = plain(tex).replace(/\\left|\\right/g, "").match(/\^\{-?\d+\}|\^\d|\d+|[A-Z()+-]|\S/g) ?? [];
+  let i = 0;
+  const sumOf = (): Mat => {
+    let out = eye(n, O);
+    let sign = I1;
+    if (tokens[i] === "-") { sign = q(-1); i++; }
+    for (;;) {
+      out = addMat(out, scaleMat(productOf(), sign));
+      if (tokens[i] !== "+" && tokens[i] !== "-") return out;
+      sign = tokens[i++] === "-" ? q(-1) : I1;
+    }
+  };
+  const productOf = (): Mat => {
+    let out: Mat = eye(n);
+    let factors = 0;
+    while (tokens[i] !== undefined && !/^[-+)]$/.test(tokens[i])) {
+      const t = tokens[i++];
+      let base: Mat;
+      if (t === "(") { base = sumOf(); check(tokens[i++] === ")", `thiếu ")" trong ${tex}`); }
+      else if (/^\d+$/.test(t)) base = eye(n, number(t));
+      else { base = t === "I" ? eye(n) : env[t]; check(base, `ký hiệu lạ "${t}" trong ${tex}`); }
+      if (tokens[i]?.startsWith("^")) {
+        const e = Number(tokens[i++].replace(/[\^{}]/g, ""));
+        base = e < 0 ? powMat(inverseQ(base), -e) : powMat(base, e);
+      }
+      out = mul(out, base);
+      factors++;
+    }
+    check(factors > 0, `tích rỗng trong ${tex}`);
+    return out;
+  };
+  const result = sumOf();
+  check(i === tokens.length, `thừa ký hiệu trong ${tex}`);
+  return result;
+}
+
+/** Giá trị vectơ của "3a_1 - a_2 + 2x" khi biết từng vectơ. */
+const vectorExpression = (tex: string, env: Record<string, Vec>): Vec => {
+  const p = parse(tex);
+  check([...p.keys()].every((k) => env[k.replace("^1", "")]), `vectơ lạ trong ${tex}`);
+  const names = Object.keys(env);
+  return env[names[0]].map((_, i) => names.reduce((s, name) => s.add(coefOf(p, `${name}^1`).mul(env[name][i])), O));
+};
+
+/** Ma trận của ánh xạ từ công thức `f(x) = (2x_1 + x_2; ...)`. */
+function mapMatrix(stem: string): Mat {
+  const rows = polyTuple(grab(stem, /f\(x\) = (\([^()]*\))/));
+  const n = Number(grab(stem, /f: \\mathbb\{R\}\^(\d)/));
+  return rows.map((p) => {
+    const row = Array.from({ length: n }, (_, j) => coefOf(p, `x_${j + 1}^1`));
+    check(row.filter((x) => !x.zero).length === p.size, "công thức ánh xạ có số hạng lạ");
+    return row;
+  });
+}
+
+/** Các hệ k vectơ tiêu biểu trong R^n: độc lập, có vectơ không, có vectơ tỉ lệ, có tổ hợp tuyến tính... */
+function families(n: number, k: number): Mat[] {
+  const e = (i: number, c = 1): Vec => Array.from({ length: n }, (_, j) => (j === i % n ? q(c) : O));
+  const base = Array.from({ length: k }, (_, i) => e(i));
+  const withLast = (v: Vec) => [...base.slice(0, k - 1), v];
+  return [
+    base,
+    base.map((v, i) => (i === 0 ? v : v.map((x, j) => x.add(base[i - 1][j])))),
+    withLast(e(0, 0)),
+    withLast(e(0, 2)),
+    withLast(Array.from({ length: n }, () => I1)),
+    [e(0), e(0, 2), ...base.slice(2)].slice(0, k),
+    [e(0, 0), ...base.slice(1)],
+    base.map((_, i) => e(0, i + 1)),
+  ];
+}
+
 /** Ma trận đặc (không đường chéo) có định thức cho trước, vài mẫu khác nhau. */
 const samplesWithDet = (n: number, d: Q): Mat[] =>
   [1, 2, 3].map((k) => {
@@ -519,6 +597,72 @@ const MCQ: Record<string, OptionJudge> = {
     for (let t = -40; t <= 40; t++) if (isDiagonalizable(at(A, "m", q(t)))) values.push(t);
     check(values.length === 1, "số giá trị m chéo hóa được khác 1");
     return (o) => sameCondition(condition(o, "m"), true, values);
+  },
+  dm_det_shift: ({ stem }) => {
+    const value = detQ(matrixAlgebra(grab(stem, /Giá trị của \\det\\left\((.*?)\\right\) là/), { A: mat(stem) }));
+    return (o) => number(plain(o)).eq(value);
+  },
+  dm_rank_choice: ({ stem, options }) => {
+    const r = Number(grab(stem, /có hạng bằng (\d)/));
+    const listed = Object.values(options);
+    const others = listed.filter((o) => o.includes("pmatrix"));
+    check(others.length === 3 && options.D === "Tất cả các đáp án còn lại", "phương án D phải là 'Tất cả các đáp án còn lại'");
+    const hits = others.filter((o) => rankQ(mat(o)) === r).length;
+    check(hits === 1 || hits === 3, `có ${hits} ma trận hạng ${r}`);
+    return (o) => (o === options.D ? hits === 3 : hits === 1 && rankQ(mat(o)) === r);
+  },
+  dm_cramer_matrix: () => (o) => {
+    const M = mat(o);
+    return M[0].length === M.length + 1 && !detQ(M.map((r) => r.slice(0, -1))).zero;
+  },
+  dm_general_solution: ({ stem }) => {
+    const names = stem.includes("x_5") ? ["x_1", "x_2", "x_3", "x_4", "x_5"] : ["x_1", "x_2", "x_3", "x_4"];
+    const { A, b } = numericSystem(system(stem, names));
+    check(A.length === 3 && rankQ(A) === 3, "hạng của hệ khác 3");
+    return (o) => {
+      const parts = /^x = (\(.*\)),\\; (.*) \\in \\mathbb\{R\}$/.exec(plain(o));
+      check(parts, `phương án lạ ${o}`);
+      const x = polyTuple(parts[1]);
+      const free = parts[2].split(", ");
+      check(x.every((p) => [...varsOf(p)].every((v) => free.includes(v))), "biến không khai báo là ẩn tự do");
+      const solves = A.every((r, i) => eqPoly(x.reduce<Poly>((s, p, j) => addPoly(s, p, r[j]), new Map()), constPoly(b[i])));
+      return solves && rankQ(free.map((v) => x.map((c) => coefOf(c, `${v}^1`)))) === names.length - 3;
+    };
+  },
+  dm_vector_combination: ({ stem }) => {
+    const a = named(stem, "a").map(asQ);
+    const [left, right] = grab(stem, /biết (.*?), là$/).split(" = ");
+    return (o) => {
+      const env = { x: vec(plain(o)), ...Object.fromEntries(a.map((v, i) => [`a_${i + 1}`, v])) };
+      return eqVec(vectorExpression(left, env), vectorExpression(right, env));
+    };
+  },
+  dm_coordinates: ({ stem }) => {
+    if (!stem.includes("(b)")) {
+      const a = named(stem, "a").map(asQ);
+      check(rankQ(a) === 3, "(a) không phải cơ sở");
+      const x = asQ(namedOne(stem, "x"));
+      return (o) => eqVec(mulVec(tr(a), vec(plain(o))), x);
+    }
+    const T = [1, 2, 3].map((i) => { const x = new RegExp(`\\$b_${i} = ([^$]+)\\$`).exec(stem); check(x, "thiếu b_i"); const p = parse(x[1]); return [1, 2, 3].map((j) => coefOf(p, `a_${j}^1`)); });
+    check(rankQ(T) === 3, "(b) không phải cơ sở");
+    const x = vec(grab(stem, /có tọa độ (\([^()]*\)) theo cơ sở \(a\)/));
+    return (o) => eqVec(mulVec(tr(T), vec(plain(o))), x);
+  },
+  dm_map_value: ({ stem }) => {
+    const A = mapMatrix(stem);
+    const twice = stem.includes("f\\left(f(");
+    const u = vec(grab(stem, twice ? /Vectơ f\\left\(f(\(.*?\))\\right\) là/ : /Vectơ f(\(.*?\)) là/));
+    const value = twice ? mulVec(A, mulVec(A, u)) : mulVec(A, u);
+    return (o) => eqVec(vec(plain(o)), value);
+  },
+  dm_linearity: ({ stem }) => {
+    const args = (tex: string) => { const p = parse(tex); return [coefOf(p, "x^1"), coefOf(p, "y^1")]; };
+    const known = [...plain(stem).matchAll(/f\(([^()]*)\) = (\([^()]*\))/g)].map((x) => [args(x[1]), vec(x[2])]);
+    check(known.length === 2, "cần đúng 2 dữ kiện");
+    const fxy = mul(inverseQ(known.map((k) => k[0])), known.map((k) => k[1]));
+    const [target] = mul([args(grab(stem, /Khi đó f\(([^()]*)\) là/))], fxy);
+    return (o) => eqVec(vec(plain(o)), target);
   },
   eu_p1_norm_combination: ({ stem }) => {
     const text = plain(stem);
@@ -722,6 +866,78 @@ const TF: Record<string, (item: TrueFalseItem) => StatementRule[]> = {
       [/^Giá trị lớn nhất của q\(x\) trên mặt cầu đơn vị \\\|x\\\| = 1 bằng (\S+)\.$/, (v) => Math.max(...eigen) === Number(v)],
     ];
   },
+  dm_two_matrices: ({ stem }) => {
+    const [A, B] = mats(stem);
+    const env = { A, B };
+    return [
+      [/^\\det ([AB]) = (\S+)\.$/, (name, v) => detQ(env[name as "A" | "B"]).eq(number(v))],
+      [/^\\det\\left\((.*)\\right\) = (\S+)\.$/, (e, v) => detQ(matrixAlgebra(e, env)).eq(number(v))],
+      [/^([A-Z].*) = ([A-Z].*)\.$/, (l, r) => eqMat(matrixAlgebra(l, env), matrixAlgebra(r, env))],
+    ];
+  },
+  dm_system_five_unknowns: ({ stem }) => {
+    const names = ["x_1", "x_2", "x_3", "x_4", "x_5"];
+    const { A, b } = numericSystem(system(stem, names));
+    const augmented = A.map((r, i) => [...r, b[i]]);
+    const canonical = (M: Mat) => gauss(M).R.filter((r) => r.some((x) => !x.zero));
+    const reduced = canonical(augmented);
+    check(systemKind(A, b) === "infinite" && gauss(A).pivots.join() === "0,1,2", "x_4, x_5 không phải ẩn tự do");
+    return [
+      [/ta có thể thu được ma trận (.*)\.$/, (M) => eqMat(canonical(mat(M)), reduced)],
+      [/^Hệ phương trình có vô số nghiệm với (\d) ẩn tự do\.$/, (v) => 5 - rankQ(A) === Number(v)],
+      [/^x = (\(.*\)) là một nghiệm của hệ phương trình thuần nhất tương ứng với hệ đã cho\.$/, (x) => mulVec(A, vec(x)).every((y) => y.zero)],
+      [/đều thỏa mãn x_1 \+ x_2 \+ x_3 \+ x_4 \+ x_5 = (.*)\.$/, (e) => {
+        // Đẳng thức đúng với mọi nghiệm ⇔ thêm nó vào hệ không làm tăng hạng.
+        const p = parse(e);
+        const row = [...names.map((n) => I1.sub(coefOf(p, `${n}^1`))), coefOf(p, "")];
+        return rankQ([...augmented, row]) === rankQ(augmented);
+      }],
+    ];
+  },
+  dm_vector_theory: ({ stem }) => {
+    const n = Number(grab(stem, /\\mathbb\{R\}\^(\d)/));
+    const S = "\\\\mathbb\\{R\\}\\^\\d";
+    const F = "\\\\\\{([^{}]*)\\\\\\}";
+    const re = (text: string) => new RegExp(`^${text.replace(/S/g, () => S).replace(/F/g, () => F)}\\.$`);
+    const free = (f: Mat) => rankQ(f) === f.length;
+    const spans = (f: Mat) => rankQ(f) === n;
+    const zero = (v: Vec) => v.every((x) => x.zero);
+    const every = Array.from({ length: n + 2 }, (_, k) => families(n, k + 1)).flat();
+    const full = families(n, n);
+    const sub = (f: Mat, list: string) => f.slice(0, list.split(", ").length);
+    const inSpan = (f: Mat, i: number) => { const rest = f.filter((_, k) => k !== i); return rankQ(rest) === rankQ(f); };
+    const kind = (f: Mat, word: string) => (word === "độc lập" ? free(f) : !free(f));
+    /** Mệnh đề "Nếu p thì c" trên các hệ n vectơ tiêu biểu. */
+    const implies = (p: (f: Mat) => boolean, c: (f: Mat) => boolean) => { check(full.some(p), "giả thiết không bao giờ xảy ra"); return full.filter(p).every(c); };
+    return [
+      [re("Mọi cơ sở của S đều có (\\d) vectơ"), (k) => every.filter((f) => free(f) && spans(f)).every((f) => f.length === Number(k))],
+      [re("Có một cơ sở của S gồm (\\d) vectơ"), (k) => every.some((f) => free(f) && spans(f) && f.length === Number(k))],
+      [re("Mọi hệ gồm (\\d) vectơ (độc lập tuyến tính|khác vectơ không) trong S đều là cơ sở của S"), (k, w) => families(n, Number(k)).filter((f) => (w.startsWith("độc") ? free(f) : !f.some(zero))).every((f) => free(f) && spans(f))],
+      [re("Mọi hệ sinh của S đều có (ít nhất|đúng) (\\d) vectơ"), (w, k) => every.filter(spans).every((f) => (w === "đúng" ? f.length === Number(k) : f.length >= Number(k)))],
+      [re("Mọi hệ vectơ (độc lập tuyến tính )?trong S không thể có quá (\\d) vectơ"), (w, k) => every.filter((f) => !w || free(f)).every((f) => f.length <= Number(k))],
+      [re("Mọi hệ gồm (\\d) vectơ trong S đều phụ thuộc tuyến tính"), (k) => !families(n, Number(k)).some(free)],
+      [re("Có một hệ gồm (\\d) vectơ trong S độc lập tuyến tính"), (k) => families(n, Number(k)).some(free)],
+      [re("Mọi hệ gồm (\\d) vectơ trong S đều (không phải )?là hệ sinh của S"), (k, no) => families(n, Number(k)).every((f) => spans(f) === !no)],
+      [re("Nếu hệ vectơ F (độc lập|phụ thuộc) tuyến tính thì hệ F cũng (độc lập|phụ thuộc) tuyến tính"), (a, u, b, v) => implies((f) => kind(sub(f, a), u), (f) => kind(sub(f, b), v))],
+      [re("Nếu hệ vectơ F chứa vectơ không thì hệ phụ thuộc tuyến tính"), () => implies((f) => f.some(zero), (f) => !free(f))],
+      [re("Nếu hệ vectơ F phụ thuộc tuyến tính thì hệ chứa vectơ không"), () => implies((f) => !free(f), (f) => f.some(zero))],
+      [re("Nếu hệ vectơ F phụ thuộc tuyến tính thì (có ít nhất một|mỗi) vectơ của hệ (?:đều )?biểu diễn tuyến tính được qua các vectơ còn lại"), (_, w) => implies((f) => !free(f), (f) => (w === "mỗi" ? f.every((__, i) => inSpan(f, i)) : f.some((__, i) => inSpan(f, i))))],
+      [re("Nếu hệ vectơ F độc lập tuyến tính thì hạng của hệ bằng (\\d)"), (a, k) => implies((f) => free(sub(f, a)), (f) => rankQ(sub(f, a)) === Number(k))],
+      [re("Nếu hệ vectơ F có hạng bằng (\\d) thì hệ độc lập tuyến tính"), (a, k) => implies((f) => rankQ(sub(f, a)) === Number(k), (f) => free(sub(f, a)))],
+      [re("Nếu hệ vectơ F độc lập tuyến tính và a_\\d (khác vectơ không|không biểu diễn tuyến tính được qua hệ đó) thì hệ F độc lập tuyến tính"), (a, w, b) => implies((f) => free(sub(f, a)) && (w.startsWith("khác") ? !zero(f[n - 1]) : !inSpan(f, n - 1)), (f) => free(sub(f, b)))],
+    ];
+  },
+  dm_map_eigen: ({ stem }) => {
+    const A = mapMatrix(stem);
+    const eigen = unique(eigenvalues(A));
+    const [low, high] = [eigen[0], eigen[eigen.length - 1]];
+    return [
+      [/^a_\{(\d)(\d)\} \+ a_\{(\d)(\d)\} = (\S+)\.$/, (i, j, k, l, v) => A[+i - 1][+j - 1].add(A[+k - 1][+l - 1]).eq(number(v))],
+      [/^Tổng các giá trị riêng \*\*phân biệt\*\* của (A(?:\^\d)?) là (\S+)\.$/, (e, v) => unique(eigenvalues(matrixAlgebra(e, { A }))).reduce((s, t) => s + t, 0) === Number(v)],
+      [/^x = (\(.*\)) là một vectơ riêng ứng với giá trị riêng lớn nhất của A\.$/, (x) => { const v = vec(x); return v.some((y) => !y.zero) && mulVec(shift(A, high), v).every((y) => y.zero); }],
+      [/^Các vectơ riêng ứng với giá trị riêng nhỏ nhất của A hợp với vectơ không tạo thành một không gian con (\d) chiều\.$/, (d) => 3 - rankQ(shift(A, low)) === Number(d)],
+    ];
+  },
 };
 
 // =============================================================================
@@ -800,6 +1016,43 @@ const SHORT: Record<string, (item: ShortAnswerItem) => Q> = {
       vs.map((v) => x.reduce((s, p, i) => s.sub(coefOf(p, "").mul(v[i])), O)),
     ));
   },
+  dm_inverse_fraction: ({ stem }) => {
+    const B = inverseQ(mat(stem));
+    const expr = grab(stem, /(?:Tổng|Giá trị của biểu thức) (.*?) là \\dfrac\{m\}\{n\}/);
+    const terms = [...expr.matchAll(/\s*([-+]?)\s*(\d*)b_\{(\d)(\d)\}/g)];
+    check(terms.length === 3 && terms.map((t) => t[0]).join("") === expr, `biểu thức lạ ${expr}`);
+    const value = total(terms.map(([, sign, k, i, j]) => B[+i - 1][+j - 1].mul(q((sign === "-" ? -1 : 1) * Number(k || 1)))));
+    const sumOf = value.n + value.d;
+    return new Q(sumOf < 0 ? -sumOf : sumOf);
+  },
+  dm_fixed_unknown: ({ stem }) => {
+    const names = ["x_1", "x_2", "x_3", "x_4"];
+    const { A, b } = numericSystem(system(stem, names));
+    check(A.length === 4 && systemKind(A, b) === "infinite", "hệ không có vô số nghiệm");
+    const target = parse(/T = /.test(plain(stem)) ? grab(stem, /biểu thức T = (.*?) nhận/) : grab(stem, /vô số nghiệm và (x_\d) là ẩn/));
+    const row = names.map((n) => coefOf(target, `${n}^1`));
+    // Biểu thức không đổi trên tập nghiệm ⇔ hàng hệ số của nó thuộc không gian hàng của A.
+    check(rankQ([...A, row]) === rankQ(A), "biểu thức phụ thuộc ẩn tự do");
+    if (row.filter((x) => !x.zero).length === 1) names.forEach((_, i) => check(!row[i].zero || rankQ([...A, eye(4)[i]]) > rankQ(A), "có hai ẩn cùng không đổi"));
+    return dotQ(row, solveUnique([...gauss(A).R.filter((r) => r.some((x) => !x.zero)), [O, O, O, I1]], [...gauss(A.map((r, i) => [...r, b[i]])).R.slice(0, 3).map((r) => r[4]), q(7)]));
+  },
+  dm_transition_det: ({ stem }) => {
+    const MA = tr(named(stem, "a").map(asQ));
+    const hard = stem.includes("[x]_b");
+    check(plain(stem).includes(`[x]_a = T[x]_${hard ? "b" : "e"}`), "đề không nêu quy ước");
+    const MB = hard ? tr(named(stem, "b").map(asQ)) : eye(3);
+    // Cột j của T là tọa độ theo (a) của vectơ thứ j của cơ sở nguồn.
+    return detQ(tr(tr(MB).map((v) => solveUnique(MA, v))));
+  },
+  dm_preimage: ({ stem }) => {
+    const A = mat(stem);
+    const names = A[0].map((_, i) => `x_${i + 1}`);
+    const image = vec(grab(stem, /thỏa mãn f\(x\) = (\([^()]*\))/));
+    const [, left, right, ask] = /\) và (.*?) = (-?\d+)\. Tìm (x_\d)\.$/.exec(plain(stem)) ?? [];
+    check(ask, "đề lạ");
+    const p = parse(left);
+    return solveUnique([...A, names.map((n) => coefOf(p, `${n}^1`))], [...image, number(right)])[names.indexOf(ask)];
+  },
 };
 
 // =============================================================================
@@ -855,12 +1108,16 @@ function verifyLatex(text: string, render: boolean): string[] {
 function numericMatrix(tex: string): Mat | null {
   const store: Mat[] = [];
   const put = (M: Mat) => `@${store.push(M) - 1}@`;
+  // Một bộ tọa độ có phép tính bên trong: "(2 \\cdot 3 + 1; 4)".
+  if (/^\s*(?:\\left)?\(/.test(tex)) {
+    try { const v = vec(tex); if (v.length > 1) return v.map((x) => [x]); } catch { /* dạng khác */ }
+  }
   const cells = (body: string) => body.split("\\\\").map((r) => r.split("&").map(number));
   try {
     const text = tex
       .replace(/\\left\(\\begin\{array\}\{[c|]+\}([\s\S]*?)\\end\{array\}\\right\)/g, (_, body: string) => put(cells(body)))
       .replace(/\\begin\{pmatrix\}([\s\S]*?)\\end\{pmatrix\}/g, (_, body: string) => put(cells(body)))
-      .replace(/(?:\\left)?\([^()@]*,[^()@]*\)/g, (t) => put(vec(t).map((x) => [x])))
+      .replace(/(?:\\left)?\([^()@]*[,;][^()@]*\)/g, (t) => put(vec(t).map((x) => [x])))
       .replace(/\s+/g, "");
     if (store.length === 0 || !/^(?:[-+]?[^@+]*?(?:@\d+@)+)+$/.test(text)) return null;
     let out: Mat | null = null;
@@ -979,7 +1236,7 @@ function verifyItem(item: GeneratedItem, template: QuestionTemplate, seed: numbe
 interface Report { label: string; ok: boolean; detail: string }
 
 const flatten = (set: TemplateSet): QuestionTemplate[] => [...set.part1, ...set.part2, ...set.part3];
-const allTemplates = async () => [...flatten(CORE_TEMPLATES), ...flatten((await import("../src/lib/math/linear-algebra/euclid")).EUCLID_TEMPLATES)];
+const allTemplates = async () => [...flatten(SAMPLE_TEMPLATES), ...flatten(CORE_TEMPLATES), ...flatten((await import("../src/lib/math/linear-algebra/euclid")).EUCLID_TEMPLATES)];
 
 /** Các bản sao bị làm sai đáp án — bộ kiểm chứng PHẢI phát hiện được. */
 function corrupted(item: GeneratedItem): GeneratedItem[] {
@@ -1038,6 +1295,9 @@ async function verifyExams(difficulty: Difficulty, includeEuclid: boolean, runs:
       check(exam.part1_mcq.length === 8 && exam.part2_tf.length === 4 && exam.part3_short.length === 4, "sai cấu trúc 8–4–4");
       check(exam.totalPoints === 10, `tổng điểm ${exam.totalPoints}`);
       check(new Set(items.map((x) => x.metadata.templateId)).size === 16, "lặp templateId trong đề");
+      const order = flatten(SAMPLE_TEMPLATES).map((t) => t.templateId);
+      const kept = items.filter((x) => !x.metadata.isEuclid).map((x) => x.metadata.templateId);
+      check(kept.join() === order.filter((id) => kept.includes(id)).join(), "sai dạng hoặc sai thứ tự so với đề mẫu");
       check(items.every((x) => x.metadata.difficulty === difficulty), "sai độ khó");
       const euclid = items.filter((x) => x.metadata.isEuclid || x.metadata.chapter === "euclid" || x.metadata.templateId.startsWith("eu_"));
       check(includeEuclid ? euclid.length === 4 : euclid.length === 0, `có ${euclid.length} câu Euclid`);
@@ -1064,8 +1324,10 @@ function verifyStatic(): Report[] {
   run("Số lượng template lõi", () => {
     const { part1, part2, part3 } = CORE_TEMPLATES;
     check(part1.length >= 12 && part2.length >= 8 && part3.length >= 8, "chưa đủ 12/8/8");
-    check(flatten(CORE_TEMPLATES).every((t) => !t.isEuclid), "template Euclid nằm trong nhóm lõi");
-    return `${part1.length} / ${part2.length} / ${part3.length}`;
+    const sample = SAMPLE_TEMPLATES;
+    check(sample.part1.length === 8 && sample.part2.length === 4 && sample.part3.length === 4, "đề mẫu phải đủ 8/4/4");
+    check([...flatten(CORE_TEMPLATES), ...flatten(sample)].every((t) => !t.isEuclid), "template Euclid nằm trong nhóm lõi");
+    return `đề mẫu 8 / 4 / 4, mở rộng ${part1.length} / ${part2.length} / ${part3.length}`;
   });
   run("euclid.ts không bị import tĩnh", () => {
     for (const file of readdirSync(LIB)) check(!/from\s+["'][^"']*euclid["']/.test(readFileSync(path.join(LIB, file), "utf8")), `${file} import tĩnh euclid`);

@@ -162,7 +162,8 @@ ma trận, thiếu thì bù từ ngân hàng). Bộ generator đăng ký theo sl
   (tích phân xác định & suy rộng loại 1), Dạng 1.8 tăng lên 2 câu (1 đổi biến phi tuyến + 1 từng phần).
   Mỗi câu sinh ngược từ đáp án đẹp, 3 phương án nhiễu lấy từ lỗi sai phổ biến, lời giải từng bước bằng LaTeX.
 - ĐSTT: đề 4–4–2 lấy từ `src/lib/math/linear-algebra` qua `src/lib/generators/linalg-exam.ts`, có hai mức
-  `standard_plus` / `hard`. Tài khoản có `include_euclid` được chọn gộp Euclid (4/16 câu), bỏ Euclid hoặc luyện riêng
+  `standard_plus` / `hard`. 16 câu theo đúng dạng và thứ tự của đề mẫu 2 tín chỉ (`sample-exam.ts`), mỗi câu trả lời ngắn là
+  một số. Tài khoản có `include_euclid` được chọn gộp Euclid (4/16 câu), bỏ Euclid hoặc luyện riêng
   Euclid; server kiểm tra lại quyền khi tạo đề. Xem trước giao diện này bằng `PREVIEW_INCLUDE_EUCLID=true`.
 - Viết bộ generator cho môn mới: tạo
   `src/lib/generators/<môn>/`, khai báo `GeneratorSuite`, đăng ký trong `GENERATOR_SUITES`, rồi
@@ -187,8 +188,13 @@ phủ 100% đề nên thiếu câu là lỗi cấu hình thay vì bù câu mẫu
 
 ### Luyện tập theo chương / dạng bài
 
-Ở `/subjects/[slug]` của môn đang mở: tích chọn chương (Giải tích: Chương 1–4) hoặc Phần (ĐSTT: Phần I–III), hoặc từng
+Ở `/subjects/[slug]` của môn đang mở: tích chọn chương (Giải tích: Chương 1–4) hoặc chủ đề (ĐSTT: Chủ đề 1–4), hoặc từng
 dạng; làm từng câu không bấm giờ, **Kiểm tra** để chấm bằng `gradeQuestion` (cùng barem với phòng thi) và xem lời giải từng
 bước, rồi **Sinh câu mới** không giới hạn. Không cần bảng mới: server trả phần public của câu kèm vé
-`{ generatorId, seed, fingerprint }`; khi chấm, server sinh lại đúng câu đó từ vé (`src/lib/practice`) nên đáp án và lời
+`{ generatorId, seed, difficulty, fingerprint }`; khi chấm, server sinh lại đúng câu đó từ vé (`src/lib/practice`) nên đáp án và lời
 giải chỉ rời server sau khi bấm Kiểm tra. Không lưu điểm luyện tập.
+
+ĐSTT có ba nhóm: **Đề mẫu** (M.1–M.16, đúng Câu 1–16 của đề thi), **Chủ đề 1–4** (32 dạng mở rộng của
+`src/lib/math/linear-algebra`) — hai nhóm này chọn được Bình thường+ / Khó — và **Trả lời ngắn** (5 dạng của
+`src/lib/generators/dstt`, nhập số, ma trận, vectơ, điều kiện, nghiệm tổng quát). Tài khoản có
+`include_euclid` thấy thêm chuyên đề Không gian Euclid (8 dạng); server cũng từ chối dạng Euclid nếu tài khoản không có quyền.

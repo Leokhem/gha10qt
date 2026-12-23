@@ -23,15 +23,22 @@ export interface LinalgExamOptions {
 
 export const DEFAULT_LINALG_OPTIONS: LinalgExamOptions = { difficulty: "standard_plus", euclid: "off" };
 
+export const difficultySchema = z.enum(DIFFICULTIES as [Difficulty, ...Difficulty[]]);
+
 /** Trường không gửi lên → mặc định; giá trị lạ → không hợp lệ. */
 export const linalgOptionsSchema: z.ZodType<LinalgExamOptions, unknown> = z.object({
-  difficulty: z.enum(DIFFICULTIES as [Difficulty, ...Difficulty[]]).default(DEFAULT_LINALG_OPTIONS.difficulty),
+  difficulty: difficultySchema.default(DEFAULT_LINALG_OPTIONS.difficulty),
   euclid: z.enum(EUCLID_MODES).default(DEFAULT_LINALG_OPTIONS.euclid),
 });
 
+export const DIFFICULTY_NAME: Record<Difficulty, string> = {
+  standard_plus: "Bình thường+",
+  hard: "Khó",
+};
+
 export const DIFFICULTY_LABEL: Record<Difficulty, string> = {
-  standard_plus: "Đề Bình thường+",
-  hard: "Đề Khó",
+  standard_plus: `Đề ${DIFFICULTY_NAME.standard_plus}`,
+  hard: `Đề ${DIFFICULTY_NAME.hard}`,
 };
 
 /** Nhãn của một đề đã sinh, suy ra từ tag câu hỏi; đề không thuộc bộ sinh này → []. */

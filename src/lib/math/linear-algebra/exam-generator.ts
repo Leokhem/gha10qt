@@ -1,6 +1,9 @@
 /**
  * Ráp đề Đại số tuyến tính hoàn chỉnh: 8 trắc nghiệm + 4 đúng/sai + 4 trả lời ngắn = 10 điểm.
  *
+ * 16 câu ra đúng dạng và đúng thứ tự Câu 1–16 của đề mẫu (`./sample-exam`); mỗi lần tạo đề
+ * chỉ đổi số liệu và phương án. Các template ở part1–part3 dành cho phần luyện tập.
+ *
  * Mặc định chỉ dùng 4 chương lõi. Module Không gian Euclid (`./euclid`) không được import
  * tĩnh ở bất kỳ đâu và chỉ được nạp khi `includeEuclid === true` — vì vậy hàm là async.
  */
@@ -8,9 +11,9 @@ import { createRng, randomSeed, type Rng } from "../../generators/random";
 import { PART1_TEMPLATES } from "./part1";
 import { PART2_TEMPLATES } from "./part2";
 import { PART3_TEMPLATES } from "./part3";
+import { SAMPLE_TEMPLATES } from "./sample-exam";
 import {
   CORE_CHAPTERS,
-  type Chapter,
   type Difficulty,
   type GeneratedItem,
   type McqItem,
@@ -20,6 +23,9 @@ import {
   type TrueFalseItem,
 } from "./types";
 
+export { SAMPLE_TEMPLATES };
+
+/** Kho dạng bài mở rộng ngoài đề mẫu, dùng để luyện tập theo dạng. */
 export const CORE_TEMPLATES: TemplateSet = {
   part1: PART1_TEMPLATES,
   part2: PART2_TEMPLATES,
@@ -57,30 +63,21 @@ export interface LinearAlgebraExam {
 }
 
 /**
- * Chọn `count` template khác nhau, rải đều các chương lõi (chênh nhau tối đa 1 câu),
- * cộng thêm `euclidQuota` câu Euclid nếu có. Xếp theo thứ tự chương.
+ * Các câu của đề mẫu theo đúng thứ tự. Khi có Euclid, mỗi câu Euclid thay một câu của đề mẫu
+ * (mỗi chương mất nhiều nhất 1 câu) và nằm cuối phần.
  */
-function pickTemplates<Q extends GeneratedItem>(
+function mixTemplates<Q extends GeneratedItem>(
   rng: Rng,
-  core: readonly QuestionTemplate<Q>[],
+  sample: readonly QuestionTemplate<Q>[],
   euclid: readonly QuestionTemplate<Q>[],
-  count: number,
   euclidQuota: number,
 ): QuestionTemplate<Q>[] {
   const extra = rng.shuffle(euclid).slice(0, euclidQuota);
-  const queues = new Map<Chapter, QuestionTemplate<Q>[]>(
-    CORE_CHAPTERS.map((chapter) => [chapter, rng.shuffle(core.filter((t) => t.chapter === chapter))]),
-  );
-  const picked: QuestionTemplate<Q>[] = [];
-  while (picked.length < count - extra.length) {
-    const before = picked.length;
-    for (const chapter of rng.shuffle(CORE_CHAPTERS)) {
-      const next = picked.length < count - extra.length ? queues.get(chapter)?.pop() : undefined;
-      if (next) picked.push(next);
-    }
-    if (picked.length === before) throw new Error(`Không đủ template khác nhau cho ${count} câu.`);
-  }
-  return [...CORE_CHAPTERS.flatMap((chapter) => picked.filter((t) => t.chapter === chapter)), ...extra];
+  const dropped = rng
+    .shuffle(CORE_CHAPTERS)
+    .slice(0, extra.length)
+    .map((chapter) => rng.pick(sample.filter((t) => t.chapter === chapter)));
+  return [...sample.filter((t) => !dropped.includes(t)), ...extra];
 }
 
 /** Chọn `count` template, dùng đều các template có sẵn (lặp lại khi `count` lớn hơn số template). */
@@ -117,15 +114,14 @@ export async function generateLinearAlgebraExam({
     });
 
   const pick = <Q extends GeneratedItem>(
-    core: readonly QuestionTemplate<Q>[],
+    sample: readonly QuestionTemplate<Q>[],
     extra: readonly QuestionTemplate<Q>[] = [],
-    count: number,
     quota: number,
-  ) => (euclidOnly ? repeatTemplates(rng, extra, count) : pickTemplates(rng, core, extra, count, quota));
+  ) => (euclidOnly ? repeatTemplates(rng, extra, sample.length) : mixTemplates(rng, sample, extra, quota));
 
-  const part1_mcq = build(pick(CORE_TEMPLATES.part1, euclid?.part1, 8, EUCLID_QUOTA.part1));
-  const part2_tf = build(pick(CORE_TEMPLATES.part2, euclid?.part2, 4, EUCLID_QUOTA.part2));
-  const part3_short = build(pick(CORE_TEMPLATES.part3, euclid?.part3, 4, EUCLID_QUOTA.part3));
+  const part1_mcq = build(pick(SAMPLE_TEMPLATES.part1, euclid?.part1, EUCLID_QUOTA.part1));
+  const part2_tf = build(pick(SAMPLE_TEMPLATES.part2, euclid?.part2, EUCLID_QUOTA.part2));
+  const part3_short = build(pick(SAMPLE_TEMPLATES.part3, euclid?.part3, EUCLID_QUOTA.part3));
 
   return {
     seed,

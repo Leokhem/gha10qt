@@ -6,11 +6,12 @@ import { Suspense } from "react";
 import { Badge, Card, Icon, Skeleton, buttonClass } from "@/components/ui";
 import { canUseEuclid } from "@/lib/data/auth";
 import { listMyAttempts } from "@/lib/data/exams";
+import { getPracticeCatalog } from "@/lib/data/practice";
 import { getSubjectBySlug } from "@/lib/data/subjects";
 import { blueprintMaxScore } from "@/lib/exam/blueprint";
 import { formatDateTime, formatDuration, formatScore, scoringLabel } from "@/lib/exam/format";
 import { LINALG_SLUG } from "@/lib/exam/linalg-options";
-import { practiceChapters } from "@/lib/practice/practice";
+import { publicChapters } from "@/lib/practice/practice";
 import type { BlueprintPart, EngineType, Subject } from "@/lib/types/exam";
 import { LinalgExamForm } from "./linalg-exam-form";
 import { PracticePanel } from "./practice-panel";
@@ -56,7 +57,7 @@ async function SubjectDetail({ params }: { params: Promise<{ slug: string }> }) 
 
   const blueprint = subject.examConfig;
   const active = subject.status === "active" && blueprint !== null;
-  const chapters = active ? practiceChapters(slug) : null;
+  const practice = active ? await getPracticeCatalog(slug) : null;
   const attempts = active ? await listMyAttempts({ subjectSlug: slug }) : [];
   const ongoing = attempts.find((a) => a.isLive);
   const isLinalg = slug === LINALG_SLUG;
@@ -119,7 +120,7 @@ async function SubjectDetail({ params }: { params: Promise<{ slug: string }> }) 
           </Link>
         </Card>
       ) : (
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
           <Card className="overflow-hidden">
             <div className="border-b border-line px-6 py-4">
               <div className="flex flex-wrap items-center gap-2">
@@ -186,14 +187,14 @@ async function SubjectDetail({ params }: { params: Promise<{ slug: string }> }) 
                   <StartExamForm slug={subject.slug} />
                 )}
               </div>
-              {chapters && (
+              {practice && (
                 <a
                   href="#luyen-tap"
                   className="mt-4 flex items-center gap-2 rounded-xl border border-dashed border-brand/30 px-3.5 py-2.5 text-sm text-ink-soft transition-colors hover:border-brand/50 hover:bg-brand-soft/40 hover:text-ink"
                 >
                   <Icon name="spark" className="size-4 shrink-0 text-brand" />
                   <span>
-                    Muốn luyện riêng từng chương, không bấm giờ?{" "}
+                    Muốn luyện riêng từng dạng bài, không bấm giờ?{" "}
                     <span className="font-semibold text-brand">Luyện tập theo dạng ↓</span>
                   </span>
                 </a>
@@ -235,7 +236,9 @@ async function SubjectDetail({ params }: { params: Promise<{ slug: string }> }) 
         </div>
       )}
 
-      {chapters && <PracticePanel slug={subject.slug} chapters={chapters} />}
+      {practice && (
+        <PracticePanel slug={subject.slug} chapters={publicChapters(practice)} hasDifficulty={practice.hasDifficulty} />
+      )}
     </>
   );
 }

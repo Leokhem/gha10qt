@@ -1,6 +1,6 @@
 /**
  * Chế độ Luyện tập theo chương / dạng bài: danh mục chương/dạng, sinh câu tất
- * định theo vé (generator + seed), và chấm bằng bộ chấm của phòng thi — đáp án
+ * định theo vé (dạng + seed + độ khó), và chấm bằng bộ chấm của phòng thi — đáp án
  * của chính câu sinh ra phải được chấm "correct" ở mọi dạng.
  */
 import assert from "node:assert/strict";
@@ -8,16 +8,19 @@ import { describe, it } from "node:test";
 import { DAI_SO_TUYEN_TINH_BLUEPRINT, GIAI_TICH_BLUEPRINT } from "../exam/blueprint";
 import type { QuestionGenerator } from "../generators/types";
 import { assertValidQuestion } from "../generators/validate";
+import { DIFFICULTIES } from "../math/linear-algebra/types";
 import { stripAnswer } from "../questions/mapper";
+import { practiceTopicIdsSchema } from "../schemas";
 import type { QuestionResponse, ShortAnswerResponse, UnifiedQuestion } from "../types/question";
 import {
   PRACTICE_SLOTS,
-  buildPracticeQuestion,
   findPracticeTopic,
+  fromQuestionGenerator,
   gradePracticeAnswer,
+  loadPracticeCatalog,
   pickPracticeTopic,
-  practiceChapters,
   practiceScoring,
+  publicChapters,
   questionFingerprint,
 } from "./practice";
 
@@ -27,6 +30,12 @@ const SUBJECTS = [
 ] as const;
 
 const SEEDS_PER_TOPIC = 24;
+
+async function catalogOf(slug: string, euclid = false) {
+  const catalog = await loadPracticeCatalog(slug, { euclid });
+  assert.ok(catalog);
+  return catalog;
+}
 const seedFor = (topic: string, round: number) => {
   let h = 2166136261;
   for (const ch of topic) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
@@ -75,9 +84,8 @@ function correctResponse(q: UnifiedQuestion): QuestionResponse {
 }
 
 describe("practice — danh mục chương / dạng bài", () => {
-  it("Giải tích: 4 chương, 24 dạng (8 – 5 – 6 – 5)", () => {
-    const chapters = practiceChapters("giai-tich");
-    assert.ok(chapters);
+  it("Giải tích: 4 chương, 24 dạng (8 – 5 – 6 – 5)", async () => {
+    const chapters = publicChapters(await catalogOf("giai-tich"));
     assert.deepEqual(
       chapters.map((c) => [c.label, c.topics.length]),
       [
@@ -93,24 +101,60 @@ describe("practice — danh mục chương / dạng bài", () => {
     assert.ok(chapters.every((c) => c.topics.every((t) => t.type === "mcq")));
   });
 
-  it("Đại số tuyến tính: Phần I – II – III với 8 – 4 – 5 dạng, đúng loại câu", () => {
-    const chapters = practiceChapters("dai-so-tuyen-tinh");
-    assert.ok(chapters);
+  it("Đại số tuyến tính: 16 dạng đề mẫu, 4 chủ đề mở rộng (9 – 8 – 7 – 8), 5 dạng trả lời ngắn", async () => {
+    const chapters = publicChapters(await catalogOf("dai-so-tuyen-tinh"));
     assert.deepEqual(
-      chapters.map((c) => [c.label, c.topics.length, [...new Set(c.topics.map((t) => t.type))]]),
+      chapters.map((c) => [c.label, c.title, c.topics.length]),
       [
-        ["Phần I", 8, ["mcq"]],
-        ["Phần II", 4, ["true_false"]],
-        ["Phần III", 5, ["short_answer"]],
+        ["Đề mẫu", "16 dạng câu của đề thi", 16],
+        ["Chủ đề 1", "Ma trận và định thức", 9],
+        ["Chủ đề 2", "Hệ phương trình tuyến tính", 8],
+        ["Chủ đề 3", "Không gian vectơ", 7],
+        ["Chủ đề 4", "Ánh xạ tuyến tính và trị riêng", 8],
+        ["Trả lời ngắn", "Nhập số, ma trận, vectơ, điều kiện", 5],
       ],
+    );
+    for (const c of chapters) {
+      const types = c.key === "N" ? ["short_answer"] : ["mcq", "true_false", "short_answer"];
+      assert.deepEqual(new Set(c.topics.map((t) => t.type)), new Set(types), c.label);
+      assert.deepEqual(c.topics.map((t) => t.code), c.topics.map((_, i) => `${c.key}.${i + 1}`));
+    }
+    // M.n đúng là Câu n của đề thi 8 – 4 – 4.
+    assert.deepEqual(
+      chapters[0].topics.map((t) => t.type),
+      [...Array(8).fill("mcq"), ...Array(4).fill("true_false"), ...Array(4).fill("short_answer")],
     );
   });
 
-  it("môn chưa có generator không có chế độ luyện tập; dạng của môn khác bị từ chối", () => {
-    assert.equal(practiceChapters("triet-hoc-mac-lenin"), null);
-    assert.equal(findPracticeTopic("dai-so-tuyen-tinh", "gt-1.1"), null);
-    assert.equal(findPracticeTopic("giai-tich", "dstt-I.1"), null);
-    assert.equal(findPracticeTopic("giai-tich", "gt-3.2")?.chapter.label, "Chương 3");
+  it("Không gian Euclid chỉ có trong danh mục khi được phép; mặc định không lộ dạng nào", async () => {
+    const core = await catalogOf("dai-so-tuyen-tinh");
+    assert.doesNotMatch(JSON.stringify(publicChapters(core)), /euclid|eu_p/i);
+    assert.equal(findPracticeTopic(core, "eu_p1_projection"), null);
+
+    const full = await catalogOf("dai-so-tuyen-tinh", true);
+    assert.equal(full.chapters.length, core.chapters.length + 1);
+    const euclid = full.chapters.at(-1);
+    assert.deepEqual([euclid?.title, euclid?.generators.length], ["Không gian Euclid", 8]);
+    assert.equal(findPracticeTopic(full, "eu_p1_projection")?.generator.code, "E.3");
+    // Cờ Euclid không ảnh hưởng môn khác.
+    assert.equal(await loadPracticeCatalog("giai-tich", { euclid: true }), await loadPracticeCatalog("giai-tich"));
+  });
+
+  it("mã dạng không trùng và đi qua được schema của vé", async () => {
+    for (const slug of ["giai-tich", "dai-so-tuyen-tinh"]) {
+      const ids = publicChapters(await catalogOf(slug, true)).flatMap((c) => c.topics.map((t) => t.id));
+      assert.equal(new Set(ids).size, ids.length);
+      assert.deepEqual(practiceTopicIdsSchema.parse(ids), ids);
+    }
+    assert.equal(practiceTopicIdsSchema.safeParse(["p1_det_scaling; drop"]).success, false);
+  });
+
+  it("môn chưa có generator không có chế độ luyện tập; dạng của môn khác bị từ chối", async () => {
+    assert.equal(await loadPracticeCatalog("triet-hoc-mac-lenin"), null);
+    const giaiTich = await catalogOf("giai-tich");
+    assert.equal(findPracticeTopic(await catalogOf("dai-so-tuyen-tinh"), "gt-1.1"), null);
+    assert.equal(findPracticeTopic(giaiTich, "p1_det_scaling"), null);
+    assert.equal(findPracticeTopic(giaiTich, "gt-3.2")?.chapter.label, "Chương 3");
   });
 });
 
@@ -126,48 +170,52 @@ describe("practice — chọn dạng cho câu tiếp theo", () => {
 
 describe("practice — sinh câu tất định và chấm bằng bộ chấm hiện có", () => {
   for (const { slug, blueprint } of SUBJECTS) {
-    const chapters = practiceChapters(slug) ?? [];
-    for (const topic of chapters.flatMap((c) => c.topics)) {
-      it(`${slug} · Dạng ${topic.code}: ${SEEDS_PER_TOPIC} câu hợp lệ, sinh lại y hệt, đáp án được chấm đúng`, () => {
-        const found = findPracticeTopic(slug, topic.id);
-        assert.ok(found);
+    it(`${slug}: mọi dạng × ${SEEDS_PER_TOPIC} câu hợp lệ, sinh lại y hệt, đáp án được chấm đúng`, async () => {
+      const catalog = await catalogOf(slug, true);
+      for (const topic of catalog.chapters.flatMap((c) => c.generators)) {
         const scoring = practiceScoring(blueprint, topic.type);
-        const fingerprints = new Set<string>();
-        for (let round = 0; round < SEEDS_PER_TOPIC; round++) {
-          const seed = seedFor(topic.id, round);
-          const where = `${topic.id} seed=${seed}`;
-          const q = buildPracticeQuestion(slug, found.generator, seed);
-          assertValidQuestion(q);
-          assert.equal(q.type, topic.type, where);
-          assert.equal(q.subjectSlug, slug, where);
-          assert.ok(q.solution && q.solution.trim().length > 0, `${where}: thiếu lời giải`);
+        const difficulties = topic.hasDifficulty ? DIFFICULTIES : DIFFICULTIES.slice(0, 1);
+        for (const difficulty of difficulties) {
+          const fingerprints = new Set<string>();
+          for (let round = 0; round < SEEDS_PER_TOPIC; round++) {
+            const seed = seedFor(topic.id, round);
+            const where = `${topic.id} ${difficulty} seed=${seed}`;
+            const q = topic.build(seed, difficulty);
+            assertValidQuestion(q);
+            assert.equal(q.type, topic.type, where);
+            assert.equal(q.subjectSlug, slug, where);
+            assert.ok(q.solution && q.solution.trim().length > 0, `${where}: thiếu lời giải`);
 
-          // Vé (generator + seed) → sinh lại đúng câu đó khi chấm.
-          const again = buildPracticeQuestion(slug, found.generator, seed);
-          assert.deepEqual(again, q, `${where}: sinh lại không giống`);
-          assert.equal(questionFingerprint(again), questionFingerprint(q));
-          fingerprints.add(questionFingerprint(q));
+            // Vé (dạng + seed + độ khó) → sinh lại đúng câu đó khi chấm.
+            const again = topic.build(seed, difficulty);
+            assert.deepEqual(again, q, `${where}: sinh lại không giống`);
+            fingerprints.add(questionFingerprint(q));
 
-          // Phần gửi xuống client không có đáp án / lời giải.
-          const pub = stripAnswer(q) as Record<string, unknown>;
-          assert.ok(!("answerKey" in pub) && !("solution" in pub), `${where}: lộ đáp án`);
+            // Phần gửi xuống client không có đáp án / lời giải.
+            const pub = stripAnswer(q) as Record<string, unknown>;
+            assert.ok(!("answerKey" in pub) && !("solution" in pub), `${where}: lộ đáp án`);
 
-          const right = gradePracticeAnswer(q, correctResponse(q), scoring);
-          assert.equal(right.status, "correct", `${where}: đáp án đúng bị chấm ${right.status}`);
-          assert.equal(right.points, right.maxPoints, where);
-
-          const blank = gradePracticeAnswer(q, undefined, scoring);
-          assert.equal(blank.status, "unanswered", where);
+            const right = gradePracticeAnswer(q, correctResponse(q), scoring);
+            assert.equal(right.status, "correct", `${where}: đáp án đúng bị chấm ${right.status}`);
+            assert.equal(right.points, right.maxPoints, where);
+            assert.equal(gradePracticeAnswer(q, undefined, scoring).status, "unanswered", where);
+          }
+          assert.ok(fingerprints.size > SEEDS_PER_TOPIC / 2, `${topic.id} ${difficulty}: quá ít câu khác nhau`);
         }
-        assert.ok(fingerprints.size > SEEDS_PER_TOPIC / 2, `${topic.id}: các seed khác nhau cho quá ít câu khác nhau`);
-      });
-    }
+      }
+    });
   }
 
-  it("chấm sai / đúng một phần như phòng thi", () => {
-    const gt = findPracticeTopic("giai-tich", "gt-3.1");
+  it("đổi độ khó trong vé → câu sinh lại khác vân tay nên bị từ chối khi chấm", async () => {
+    const topic = findPracticeTopic(await catalogOf("dai-so-tuyen-tinh"), "p1_det_scaling")?.generator;
+    assert.ok(topic);
+    assert.notEqual(questionFingerprint(topic.build(7, "hard")), questionFingerprint(topic.build(7, "standard_plus")));
+  });
+
+  it("chấm sai / đúng một phần như phòng thi", async () => {
+    const gt = findPracticeTopic(await catalogOf("giai-tich"), "gt-3.1");
     assert.ok(gt);
-    const mcq = buildPracticeQuestion("giai-tich", gt.generator, 123);
+    const mcq = gt.generator.build(123, "standard_plus");
     assert.equal(mcq.type, "mcq");
     if (mcq.type === "mcq") {
       const wrong = (["A", "B", "C", "D"] as const).find((k) => k !== mcq.answerKey.correct) ?? "A";
@@ -175,9 +223,9 @@ describe("practice — sinh câu tất định và chấm bằng bộ chấm hi�
       assert.equal(r.status, "incorrect");
     }
 
-    const tf = findPracticeTopic("dai-so-tuyen-tinh", "dstt-II.1");
+    const tf = findPracticeTopic(await catalogOf("dai-so-tuyen-tinh"), "p2_det_properties");
     assert.ok(tf);
-    const q = buildPracticeQuestion("dai-so-tuyen-tinh", tf.generator, 456);
+    const q = tf.generator.build(456, "standard_plus");
     assert.equal(q.type, "true_false");
     if (q.type === "true_false") {
       const values = { ...q.answerKey.correct, a: !q.answerKey.correct.a };
@@ -212,7 +260,8 @@ describe("practice — sinh câu tất định và chấm bằng bộ chấm hi�
         };
       },
     };
-    for (let seed = 0; seed < PRACTICE_SLOTS * 2; seed++) buildPracticeQuestion("giai-tich", fake, seed);
+    const generator = fromQuestionGenerator(fake, "giai-tich");
+    for (let seed = 0; seed < PRACTICE_SLOTS * 2; seed++) generator.build(seed, "standard_plus");
     assert.deepEqual(slots, Array.from({ length: PRACTICE_SLOTS * 2 }, (_, i) => i % PRACTICE_SLOTS));
     assert.equal(PRACTICE_SLOTS % 2, 0);
     assert.equal(PRACTICE_SLOTS % 3, 0);

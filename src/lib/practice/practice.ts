@@ -1,21 +1,35 @@
 /**
  * Chế độ Luyện tập theo chương / dạng bài (Practice Mode) — phần lõi thuần, không I/O.
  *
- *  - Danh mục chương/dạng suy ra từ bộ generator của môn: Giải tích nhóm theo
- *    Chương 1–4 (Dạng 1.1 … 4.5), Đại số tuyến tính theo Phần I–III (Dạng I.1 … III.5).
- *  - Mỗi câu luyện tập được sinh TẤT ĐỊNH từ (generator, seed): server trả cho
- *    client phần public + "vé" { generatorId, seed, fingerprint }; khi chấm,
- *    server sinh lại đúng câu đó từ vé rồi chấm bằng `gradeQuestion` — không cần
- *    lưu trạng thái, chạy được cả khi chưa có Supabase.
+ *  - Giải tích: 24 dạng nhóm theo Chương 1–4 (generator `giai-tich`).
+ *  - Đại số tuyến tính: 16 dạng theo đề mẫu (đúng Câu 1–16 của đề thi), các dạng mở rộng của
+ *    bộ sinh vô hạn (`math/linear-algebra`) theo 4 chủ đề — đều có hai mức độ khó — và 5 dạng
+ *    trả lời ngắn nhập ma trận, vectơ, điều kiện, nghiệm tổng quát (`generators/dstt`).
+ *    Không gian Euclid chỉ được nạp khi `euclid: true`.
+ *  - Mỗi câu luyện tập được sinh TẤT ĐỊNH từ (dạng, seed, độ khó): server trả cho client
+ *    phần public + "vé" { generatorId, seed, difficulty, fingerprint }; khi chấm, server
+ *    sinh lại đúng câu đó từ vé rồi chấm bằng `gradeQuestion` — không cần lưu trạng thái,
+ *    chạy được cả khi chưa có Supabase.
  *
  * Chỉ gọi ở server: câu sinh ra chứa đáp án và lời giải.
  */
-import { DSTT_GENERATORS } from "../generators/dstt";
+import { LINALG_SLUG } from "../exam/linalg-options";
 import { generateQuestion } from "../generators/engine";
+import { DSTT_GENERATORS } from "../generators/dstt";
 import { GIAI_TICH_GENERATORS } from "../generators/giai-tich";
+import { LINALG_CHAPTER_TITLE, linalgQuestion } from "../generators/linalg-exam";
 import { createRng, uuidFromRng } from "../generators/random";
-import type { QuestionGenerator } from "../generators/types";
+import { GeneratorError, type QuestionGenerator } from "../generators/types";
 import { gradeQuestion } from "../grading/grade";
+import { CORE_TEMPLATES, SAMPLE_TEMPLATES } from "../math/linear-algebra/exam-generator";
+import {
+  CORE_CHAPTERS,
+  type Chapter,
+  type Difficulty,
+  type ExamPart,
+  type QuestionTemplate,
+  type TemplateSet,
+} from "../math/linear-algebra/types";
 import { toQuestionColumns } from "../questions/mapper";
 import type { ExamBlueprint, QuestionResult, SectionScoring } from "../types/exam";
 import type { QuestionResponse, QuestionType, UnifiedQuestion } from "../types/question";
@@ -24,56 +38,170 @@ import type { PracticeChapter, PracticeTopic } from "./types";
 /** Số "slot" để luân phiên biến thể của generator (generator dùng slot % 2 hoặc slot % 3). */
 export const PRACTICE_SLOTS = 6;
 
-interface ChapterDef extends Omit<PracticeChapter, "topics"> {
-  generators: QuestionGenerator[];
+export interface PracticeGenerator extends PracticeTopic {
+  /** Dạng có chia độ khó không; nếu không, `difficulty` bị bỏ qua khi sinh câu. */
+  hasDifficulty: boolean;
+  /**
+   * Sinh câu tất định: cùng (seed, difficulty) → cùng câu hỏi, cùng UUID, cùng đáp án.
+   * Ném GeneratorError nếu không sinh được câu hợp lệ.
+   */
+  build(seed: number, difficulty: Difficulty): UnifiedQuestion;
 }
 
-/** Gom generator theo tiền tố mã dạng ("3.2" → "3", "III.2" → "III"), giữ thứ tự xuất hiện. */
-function groupByPrefix(
-  generators: readonly QuestionGenerator[],
-  chapters: Record<string, { label: string; title: string }>,
-): ChapterDef[] {
-  const out = new Map<string, ChapterDef>();
-  for (const generator of generators) {
-    const key = generator.code.split(".")[0];
-    const info = chapters[key];
-    if (!info) throw new Error(`Chưa đặt tên chương cho dạng ${generator.code} (${generator.id})`);
-    const chapter = out.get(key) ?? { key, ...info, generators: [] };
-    chapter.generators.push(generator);
-    out.set(key, chapter);
-  }
-  return [...out.values()];
+type ChapterInfo = Omit<PracticeChapter, "topics">;
+
+export interface PracticeCatalog {
+  /** Có dạng nào chia độ khó không (để hiện ô chọn độ khó). */
+  hasDifficulty: boolean;
+  chapters: (ChapterInfo & { generators: PracticeGenerator[] })[];
 }
 
-const DEFINITIONS: Readonly<Record<string, ChapterDef[]>> = {
-  "giai-tich": groupByPrefix(GIAI_TICH_GENERATORS, {
-    "1": { label: "Chương 1", title: "Hàm số một biến" },
-    "2": { label: "Chương 2", title: "Hàm nhiều biến" },
-    "3": { label: "Chương 3", title: "Phương trình vi phân" },
-    "4": { label: "Chương 4", title: "Phương trình sai phân" },
-  }),
-  "dai-so-tuyen-tinh": groupByPrefix(DSTT_GENERATORS, {
-    I: { label: "Phần I", title: "Trắc nghiệm nhiều lựa chọn" },
-    II: { label: "Phần II", title: "Trắc nghiệm đúng / sai" },
-    III: { label: "Phần III", title: "Trả lời ngắn" },
-  }),
+/** UUID của câu lấy từ luồng ngẫu nhiên riêng, không ảnh hưởng tham số câu hỏi. */
+const idRngFor = (seed: number) => createRng((seed ^ 0x9e3779b9) >>> 0);
+
+// ---------------------------------------------------------------------------
+// Giải tích
+// ---------------------------------------------------------------------------
+
+export function fromQuestionGenerator(generator: QuestionGenerator, subjectSlug: string): PracticeGenerator {
+  const { id, code, title, type } = generator;
+  return {
+    id,
+    code,
+    title,
+    type,
+    hasDifficulty: false,
+    build(seed) {
+      const idRng = idRngFor(seed);
+      return generateQuestion(generator, seed % PRACTICE_SLOTS, {
+        rng: createRng(seed),
+        newId: () => uuidFromRng(idRng),
+        subjectSlug,
+      });
+    },
+  };
+}
+
+const GIAI_TICH_CHAPTERS: ChapterInfo[] = [
+  { key: "1", label: "Chương 1", title: "Hàm số một biến" },
+  { key: "2", label: "Chương 2", title: "Hàm nhiều biến" },
+  { key: "3", label: "Chương 3", title: "Phương trình vi phân" },
+  { key: "4", label: "Chương 4", title: "Phương trình sai phân" },
+];
+
+const GIAI_TICH_CATALOG: PracticeCatalog = {
+  hasDifficulty: false,
+  chapters: GIAI_TICH_CHAPTERS.map((chapter) => ({
+    ...chapter,
+    generators: GIAI_TICH_GENERATORS.filter((g) => g.code.split(".")[0] === chapter.key).map((g) =>
+      fromQuestionGenerator(g, "giai-tich"),
+    ),
+  })),
 };
 
-const toTopic = (g: QuestionGenerator): PracticeTopic => ({ id: g.id, code: g.code, title: g.title, type: g.type });
+// ---------------------------------------------------------------------------
+// Đại số tuyến tính
+// ---------------------------------------------------------------------------
 
-/** Danh mục chương / dạng bài của môn; null nếu môn chưa hỗ trợ luyện tập theo dạng. */
-export function practiceChapters(subjectSlug: string): PracticeChapter[] | null {
-  const defs = DEFINITIONS[subjectSlug];
-  if (!defs) return null;
-  return defs.map(({ generators, ...chapter }) => ({ ...chapter, topics: generators.map(toTopic) }));
+const PART_TYPE: Record<ExamPart, QuestionType> = {
+  part1_mcq: "mcq",
+  part2_tf: "true_false",
+  part3_short: "short_answer",
+};
+
+function fromTemplate(template: QuestionTemplate, code: string): PracticeGenerator {
+  return {
+    id: template.templateId,
+    code,
+    title: template.title,
+    type: PART_TYPE[template.part],
+    hasDifficulty: true,
+    build(seed, difficulty) {
+      try {
+        return linalgQuestion(template.generate(seed, difficulty), uuidFromRng(idRngFor(seed)), LINALG_SLUG);
+      } catch (error) {
+        if (error instanceof GeneratorError) throw error;
+        throw new GeneratorError(error instanceof Error ? error.message : String(error));
+      }
+    },
+  };
 }
 
-/** Generator của một dạng (chỉ trong danh mục luyện tập của đúng môn đó). */
-export function findPracticeTopic(
+/** Các template của `set`, chỉ lấy một chương nếu có `chapter`. */
+function linalgChapter(info: ChapterInfo, set: TemplateSet, chapter?: Chapter): PracticeCatalog["chapters"][number] {
+  const templates: QuestionTemplate[] = [...set.part1, ...set.part2, ...set.part3];
+  return {
+    ...info,
+    generators: templates
+      .filter((t) => chapter === undefined || t.chapter === chapter)
+      .map((t, i) => fromTemplate(t, `${info.key}.${i + 1}`)),
+  };
+}
+
+// "Chủ đề" thay vì "Chương": giáo trình chia 6 chương, không khớp số thứ tự ở đây.
+const LINALG_CORE = CORE_CHAPTERS.map((chapter, i) =>
+  linalgChapter(
+    { key: String(i + 1), label: `Chủ đề ${i + 1}`, title: LINALG_CHAPTER_TITLE[chapter] },
+    CORE_TEMPLATES,
+    chapter,
+  ),
+);
+
+/** M.1–M.16 ứng với Câu 1–16 của đề thi. */
+const LINALG_SAMPLE = linalgChapter({ key: "M", label: "Đề mẫu", title: "16 dạng câu của đề thi" }, SAMPLE_TEMPLATES);
+
+/** Trả lời ngắn không phải một số; các generator này chỉ có một mức độ khó. */
+const LINALG_SHORT: PracticeCatalog["chapters"][number] = {
+  key: "N",
+  label: "Trả lời ngắn",
+  title: "Nhập số, ma trận, vectơ, điều kiện",
+  generators: DSTT_GENERATORS.filter((g) => g.type === "short_answer").map((g, i) => ({
+    ...fromQuestionGenerator(g, LINALG_SLUG),
+    code: `N.${i + 1}`,
+  })),
+};
+
+const LINALG_CHAPTERS = [LINALG_SAMPLE, ...LINALG_CORE, LINALG_SHORT];
+
+/** Module Euclid không được import tĩnh ở bất kỳ đâu (xem `exam-generator.ts`). */
+async function linalgCatalog(euclid: boolean): Promise<PracticeCatalog> {
+  if (!euclid) return { hasDifficulty: true, chapters: LINALG_CHAPTERS };
+  const { EUCLID_TEMPLATES } = await import("../math/linear-algebra/euclid");
+  const info = { key: "E", label: "Chuyên đề", title: LINALG_CHAPTER_TITLE.euclid };
+  return { hasDifficulty: true, chapters: [...LINALG_CHAPTERS, linalgChapter(info, EUCLID_TEMPLATES, "euclid")] };
+}
+
+// ---------------------------------------------------------------------------
+// Danh mục
+// ---------------------------------------------------------------------------
+
+/**
+ * Danh mục luyện tập của môn; null nếu môn chưa hỗ trợ luyện tập theo dạng.
+ * `euclid` chỉ được bật khi tài khoản có quyền (người gọi kiểm tra).
+ */
+export async function loadPracticeCatalog(
   subjectSlug: string,
+  { euclid = false }: { euclid?: boolean } = {},
+): Promise<PracticeCatalog | null> {
+  if (subjectSlug === "giai-tich") return GIAI_TICH_CATALOG;
+  if (subjectSlug === LINALG_SLUG) return linalgCatalog(euclid);
+  return null;
+}
+
+/** Phần danh mục gửi được xuống client (bỏ hàm sinh câu). */
+export function publicChapters(catalog: PracticeCatalog): PracticeChapter[] {
+  return catalog.chapters.map(({ generators, ...chapter }) => ({
+    ...chapter,
+    topics: generators.map(({ id, code, title, type }) => ({ id, code, title, type })),
+  }));
+}
+
+/** Tìm một dạng trong danh mục đã nạp; dạng ngoài danh mục (môn khác, thiếu quyền) → null. */
+export function findPracticeTopic(
+  catalog: PracticeCatalog,
   generatorId: string,
-): { generator: QuestionGenerator; chapter: Omit<PracticeChapter, "topics"> } | null {
-  for (const { generators, ...chapter } of DEFINITIONS[subjectSlug] ?? []) {
+): { generator: PracticeGenerator; chapter: ChapterInfo } | null {
+  for (const { generators, ...chapter } of catalog.chapters) {
     const generator = generators.find((g) => g.id === generatorId);
     if (generator) return { generator, chapter };
   }
@@ -86,20 +214,6 @@ export function pickPracticeTopic(topicIds: readonly string[], previous: string 
   const candidates = topicIds.length > 1 && previous ? topicIds.filter((id) => id !== previous) : topicIds;
   const pool = candidates.length > 0 ? candidates : topicIds;
   return pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))];
-}
-
-/**
- * Sinh câu luyện tập tất định: cùng (môn, generator, seed) → cùng câu hỏi, cùng UUID,
- * cùng đáp án. Ném GeneratorError nếu generator không sinh được câu hợp lệ.
- */
-export function buildPracticeQuestion(subjectSlug: string, generator: QuestionGenerator, seed: number): UnifiedQuestion {
-  const rng = createRng(seed);
-  const idRng = createRng((seed ^ 0x9e3779b9) >>> 0);
-  return generateQuestion(generator, seed % PRACTICE_SLOTS, {
-    rng,
-    newId: () => uuidFromRng(idRng),
-    subjectSlug,
-  });
 }
 
 /** Băm FNV-1a 32 bit (hex) phần public của câu hỏi. */

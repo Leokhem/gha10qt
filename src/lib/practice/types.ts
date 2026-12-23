@@ -2,24 +2,25 @@
  * Kiểu dữ liệu của chế độ Luyện tập theo chương / dạng bài — an toàn để import
  * từ Client Component (chỉ là kiểu, không kéo generator vào bundle trình duyệt).
  */
+import type { Difficulty } from "../math/linear-algebra/types";
 import type { QuestionResult } from "../types/exam";
 import type { PublicQuestion, QuestionType, UnifiedQuestion } from "../types/question";
 
 /** Một dạng bài = một generator của môn. */
 export interface PracticeTopic {
-  /** Mã generator, ví dụ "gt-3.2" hoặc "dstt-III.2". */
+  /** Mã generator, ví dụ "gt-3.2" hoặc "dm_det_shift". */
   id: string;
-  /** Mã dạng trong đặc tả, ví dụ "3.2" hoặc "III.2". */
+  /** Mã dạng hiển thị, ví dụ "3.2" hoặc "M.1". */
   code: string;
   title: string;
   type: QuestionType;
 }
 
-/** Một chương (Giải tích) hoặc một Phần (Đại số tuyến tính). */
+/** Một chương (Giải tích) hoặc một chủ đề (Đại số tuyến tính). */
 export interface PracticeChapter {
-  /** "1".."4" hoặc "I".."III". */
+  /** "1".."4"; môn ĐSTT có thêm "M" (đề mẫu), "N" (trả lời ngắn), "E" (Không gian Euclid). */
   key: string;
-  /** "Chương 3", "Phần III". */
+  /** "Chương 3", "Chủ đề 2". */
   label: string;
   title: string;
   topics: PracticeTopic[];
@@ -32,6 +33,8 @@ export interface PracticeChapter {
 export interface PracticeTicket {
   generatorId: string;
   seed: number;
+  /** Độ khó đã dùng để sinh câu; null với dạng không chia độ khó. */
+  difficulty: Difficulty | null;
   /** Băm nội dung câu hỏi — phát hiện câu sinh lại khác câu đã hiển thị (sau khi cập nhật generator). */
   fingerprint: string;
 }
